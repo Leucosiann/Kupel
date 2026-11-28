@@ -11,8 +11,7 @@ import sys
 def github_slug(heading: str) -> str:
     text = heading.strip().lower()
     text = re.sub(r"[^\w\s-]", "", text)
-    text = re.sub(r"\s+", "-", text)
-    return text
+    return text.replace(" ", "-")
 
 
 def main() -> int:

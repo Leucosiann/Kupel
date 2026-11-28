@@ -1,50 +1,180 @@
-# OSINT Araştırma Skill'i
+<div align="center">
 
-AI agent'lar için tasarlanmış, **odaktan bağımsız (focus-agnostic) saf skill** tabanlı Açık Kaynak İstihbaratı (OSINT) araştırma iskeleti. Kavramsal omurgasını [REA (`morluto/rea`)](https://github.com/morluto/rea) projesinin kanıt ve modülerlik disiplininden alır; ağır CLI/MCP yazılım katmanı eklemeden önce **saf skill olarak gerçek vakalarda çalışan temiz bir çekirdek** kurmayı hedefler.
+[English](README.md) · **Türkçe**
 
-## Neden Klasik OSINT Listelerinden Farklı?
+# Kupel
 
-- **İlk Temas Triyajı (First-Contact Triage):** Masaya konulan ham ipucunu (domain, kullanıcı adı, ekran görüntüsü, fotoğraf, kurum adı) körlemesine aramaya atlamadan önce gözlemlenebilir parçalara ayırır ve doğru modüllere yönlendirir.
-- **4'lü Epistemik Ayrım:** **Gözlem (`Observed`)**, **Türetme (`Derived`)**, **Çıkarım (`Inferred`)** ve **Bilinmez (`Unknown`)** katmanlarını kesin biçimde ayırır; her bulgu `[E#]` etiketi ve UTC zaman damgasıyla izlenir.
-- **5 Seviyeli Kaynak Otoritesi (`A1`–`A5`):** Resmi protokol/sicilleri (`A1`), birincil yayınları (`A2`), arşivleri (`A3`), ikincil derleyici/aynaları (`A4`) ve doğrulanmamış paylaşımları (`A5`) birbirinden ayırır; döngüsel habercilik (*citogenesis*) ve AI arama özeti halüsinasyonlarına karşı koruma içerir.
-- **Kapsam ≠ Yokluk:** `Partial`, `Blocked` veya `Not Checked` kapsam hiçbir zaman yokluk kanıtı sayılmaz.
-- **Katı Kimlik Eşleştirme (Entity Resolution):** İsim/kullanıcı adı çakışmalarını, tek yönlü taklit hesapları ve çok-kiracılı CDN/PaaS sertifikalarını kesin bağlarla karıştırmaz.
-- **Erişim Engeli Yedek Merdiveni (Fallback Ladder):** Login duvarı, paywall, WAF veya CAPTCHA asla aşılmaya çalışılmaz; engel `Blocked` olarak kaydedilir ve yasal/pasif alternatif pivotlara geçilir.
-- **Aşamalı Yükleme (Progressive Disclosure):** Kısa ana `SKILL.md` (<150 satır) sadece gereken `references/*.md` dosyasını okutur.
+### AI Ajanları İçin Odaktan Bağımsız OSINT Araştırma Skill'i
 
-## Dizin Yapısı
+**Ajanınıza canlı doğrulanmış açık kaynak API'ları, opsiyonel yerel OSINT CLI reçeteleri ve kanıt temelli bir soruşturma omurgası kazandırın — zorunlu kurulum olmadan.**
+
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.7.0-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_%7C_Codex_%7C_Cursor-111827?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Zorunlu Bağımlılık Yok](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-s%C4%B1f%C4%B1r_zorunlu-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
+[![Canlı Testler](https://img.shields.io/badge/canl%C4%B1_ajan_testi-6%2F6_ba%C5%9Far%C4%B1l%C4%B1-0EA5E9?style=flat-square)](docs/VALIDATION.md)
+
+[Hızlı Başlangıç](#hızlı-başlangıç) · [Nasıl Çalışır?](#nasıl-çalışır) · [Modüller ve Yetenekler](#modüller-ve-yetenekler) · [Opsiyonel Yerel Araçlar](#opsiyonel-yerel-araçlar-bring-your-own-tools) · [Canlı Doğrulama](#canlı-doğrulama-özeti) · [Yol Haritası](#yol-haritası) · [Dokümantasyon](#dokümantasyon)
+
+</div>
+
+---
+
+## Neden Kupel?
+
+Çoğu OSINT prompt veya rehber seti iki uçtan birine savrulur: ya yarısı ölmüş dev bir yer imi listesine dönüşür ya da modeli gereksiz kurallarla kilitleyip halüsinasyon, isim çakışması veya Cloudflare CDN IP'sini gerçek sunucu sanma gibi hatalara açık bırakır.
+
+Kavramsal omurgasını [REA (`morluto/rea`)](https://github.com/morluto/rea) projesinin modüler ve kanıt odaklı disiplininden alıp OSINT'in gerçekliğine uyarlayan **Kupel**, AI'ı kısıtlayan bir kelepçe değil **yetenek ve kaynak çarpanı** olarak tasarlanmıştır:
+
+- **Canlı Doğrulanmış Açık Kaynak & API Katalogları:** Her alan modülünde canlı test edilmiş ücretsiz/açık API uç noktaları, protokol sorguları, veri setleri ve arama şablonları (§7 Toolbox) bulunur; ajan tahmin etmek yerine doğrudan birincil kaynağa gider.
+- **Opsiyonel Yerel Araç Katmanı (Bring-Your-Own-Tools):** Sıfır kurulumla doğrudan web/API üzerinden çalışır; makinede `exiftool`, `ffmpeg`, `yt-dlp`, `subfinder`, `maigret`, `gau` gibi hazır CLI araçları kuruluysa tek komutluk tarayıcı (`check_tools.py`) ile bunları otomatik kullanır.
+- **Kanıt Öncelikli Epistemik Omurga:** **Gözlem (`Observed`)**, **Türetme (`Derived`)**, **Çıkarım (`Inferred`)** ve **Bilinmez (`Unknown`)** katmanlarını `[E#]` etiketleri, UTC zaman damgası ve 5 seviyeli kaynak otoritesi (`A1`–`A5`) ile ayırır; döngüsel habercilik ve AI arama özeti halüsinasyonlarını yakalar.
+- **Gerçek OSINT Engellerine Hazır:** *Kapsam ≠ Yokluk*, 5 kararlı **Entity Resolution** (isim/handle çakışması ve çok-kiracılı CDN/PaaS ayıklama) ve login duvarı / `403` / CAPTCHA / `502` durumları için **Erişim Engeli Yedek Merdiveni (Fallback Ladder)** içerir.
+- **Aşamalı Yükleme (Progressive Disclosure):** Kompakt `SKILL.md` (`154` satır), yalnızca eldeki girdinin gerektirdiği `references/*.md` modüllerini bağlama yükler.
+
+---
+
+## Nasıl Çalışır?
+
+```mermaid
+flowchart LR
+    A["Ham Girdi (Seed)<br/>Domain / Handle / Fotoğraf / Kurum / URL"] --> B["İlk Temas Triyajı &<br/>Araç Keşfi (check_tools.py)"]
+    B --> C["İlgili Modülleri Yükle<br/>Aşamalı Yükleme"]
+    C --> D["Doğrulanmış Açık API'lar &<br/>Kurulu Yerel CLI'larla Topla"]
+    D --> E{"Engel / Belirsizlik /<br/>Çakışma Var mı?"}
+    E -- "Evet" --> F["Fallback Merdiveni &<br/>Entity Resolution"]
+    F --> D
+    E -- "Hayır" --> G["Kanıtlı Rapor<br/>[E#] + Otorite + Bilinmezler Defteri"]
+```
+
+---
+
+## Hızlı Başlangıç
+
+### 1. Repoyu Klonlayın
+
+Kupel standart `.agents/skills/<name>/SKILL.md` yapısını kullanır; **Antigravity**, **Claude Code**, **Codex**, **Cursor** ve `skills.sh` uyumlu ajanlar tarafından otomatik keşfedilir:
+
+```bash
+git clone https://github.com/Leucosiann/Kupel.git
+cd Kupel
+```
+
+### 2. Kurulu Opsiyonel Araçları Kontrol Edin (Salt Okunur)
+
+```bash
+python .agents/skills/osint/scripts/check_tools.py
+```
+
+### 3. Örnek İstemler
+
+- **Teknik Altyapı:** *"`example.org` alan adının kamuya açık altyapısını, barındırma/CDN mimarisini, sertifika ayak izini, yasal işletmecisini ve web arşivi geçmişini haritala."*
+- **Kimlik & Eşleştirme:** *"`X` kullanıcı adının, `X.org` alan adının ve açık platformlardaki `X` profillerinin aynı varlığa ait olup olmadığını çakışma ve login duvarlarını gözeterek doğrula."*
+- **Görsel Konum & Zaman:** *"`foto.png` görselini incele: en az 3 bağımsız nirengi noktasıyla konumunu doğrula, çekim yılını sınırla ve görünen tabela/linkleri teyit et."*
+- **Kurumsal & Sicil İncelemesi:** *"`X` vakfı/kurumu ile ticari iştiraklerini ayıran yasal varlıkları, sicil numaralarını, sahiplik/yönetişim bağlarını ve alan adı sınırlarını çıkar."*
+- **Web Arşivi Adli Analizi:** *"`example.org` için sahiplik sürekliliğini arşiv geçmişiyle test et, büyük platform geçişlerini tarihle ve silinmiş eski URL içeriklerini ham `id_` replay ile kurtar."*
+
+---
+
+## Modüller ve Yetenekler
+
+| Modül | Odak / Arketip | Öne Çıkan Doğrulanmış Kaynaklar, API'lar ve Yetenekler |
+| :--- | :--- | :--- |
+| **[`infrastructure.md`](.agents/skills/osint/references/infrastructure.md)** | Yapısal / Teknik | DoH DNS (`A`..`CAA`/`DS`/`_atproto`), thin→registrar RDAP, `crt.sh` & CertSpotter CT, **Shodan InternetDB**, **URLScan**, HackerTarget, RIPEstat, PeeringDB, npm/PyPI/Crates/Docker Hub, CDN/PaaS ayrımı |
+| **[`selectors-and-people.md`](.agents/skills/osint/references/selectors-and-people.md)** | Belirsiz / Kimlik | Entropi & çakışma savunması, GitHub API + `.patch` commit e-postası, **Keybase** & OpenPGP HKP, Bluesky/Mastodon/WebFinger, HN Algolia, Stack Exchange, Gravatar, ORCID/OpenAlex, **WhatsMyName** JSON, WordPress API, soft vs. hard authwall |
+| **[`media-and-location.md`](.agents/skills/osint/references/media-and-location.md)** | Görsel / Bağlamsal | SHA-256 & EXIF/PDF/video metaverisi, görsel ayrıştırma, ≥3 nirengili konum hunisi, hazır **Overpass QL** şablonu, Photon/Nominatim, Wikimedia GeoSearch, **Open-Meteo Geçmiş Hava Durumu API**, güneş geometrisi, oklüzyon uyarısı |
+| **[`organizations.md`](.agents/skills/osint/references/organizations.md)** | Kurumlar & Vakıflar | **GLEIF LEI** + Level 2 konsolidasyon ağaçları, **SEC EDGAR** REST/EFTS, IRS EO BMF & TEOS XML (`Range`), ProPublica, UK Companies House & Charity Commission, **EU VIES VAT**, **LittleSis**, **USASpending (`POST`)**, borsaya kote PSC muafiyeti & TR-1/13D, taranmış PDF fallback'i |
+| **[`archives-historical.md`](.agents/skills/osint/references/archives-historical.md)** | Web Arşivleri & Tarihçe | Wayback CDX (`collapse=digest`, `warc/revisit` filtresi), gzip-güvenli ham `id_` replay + `X-Archive-Orig-*` başlıkları, Availability API, **Common Crawl** Index & WARC byte-range, URLScan DOM geçmişi, süreklilik testi |
+| **[`local-tools.md`](.agents/skills/osint/references/local-tools.md)** | Yerel CLI Reçeteleri | **28 CLI aracı** ve **4 Python kütüphanesi** için etkileşimsiz JSON/sessiz çalıştırma komutları (`local-only` / `passive` / `target-touching`) ve API yedekleri |
+| **[`epistemics-and-verification.md`](.agents/skills/osint/references/epistemics-and-verification.md)** | Çekirdek Omurga | 4 epistemik durum, `A1`–`A5` otorite skalası, AI özeti halüsinasyon kuralı, 5 kararlı Entity Resolution, çelişki çözümü, 7 engelli Fallback Merdiveni |
+| **[`pivot-and-workflows.md`](.agents/skills/osint/references/pivot-and-workflows.md)** | Çapraz Akışlar | Modüller arası pivot matrisi + 5 odaksız rehber akış (`triage-seed`, `map-entity-footprint`, `resolve-identity`, `verify-media-or-claim`, `compare-over-time`) |
+
+---
+
+## Opsiyonel Yerel Araçlar (Bring-Your-Own-Tools)
+
+Kupel hiçbir yazılımı izinsiz kurmaz ve araçlar eksik olduğunda çalışmayı durdurmaz. Toplu subdomain taraması, video/EXIF adli incelemesi veya taranmış PDF OCR için en yüksek getirili **Tier 1** araçlarla başlayabilirsiniz (28 aracın tamamı için Windows/macOS/Linux kurulum komutları: [docs/LOCAL-TOOLS.md](docs/LOCAL-TOOLS.md)):
+
+| Tier 1 Aracı | Görevi | Mod |
+| :--- | :--- | :--- |
+| **`exiftool`** | Fotoğraf/video/PDF/Office için derin metadata JSON çıkarımı | Yerel |
+| **`ffmpeg` / `ffprobe`** | Videodan kare çıkarma ve akış/kapsayıcı metaverisi JSON | Yerel |
+| **`yt-dlp`** | Videoyu indirmeden zengin platform metaverisi JSON çekme | Pasif |
+| **`subfinder`** | Çok kaynaklı hızlı pasif subdomain keşfi | Pasif |
+| **`maigret`** | Yüzlerce sitede kullanıcı adı taraması ve JSON profil dökümü | Pasif |
+
+---
+
+## Canlı Doğrulama Özeti
+
+Kâğıt üstü senaryolar yerine **6 bağımsız canlı ajan testi** (ve **37 açık API uç noktasının canlı erişim kontrolü**) çalıştırılmış, yakalanan tüm gerçek sürtünmeler skill'e geri işlenmiştir:
+
+| # | Test Edilen Alan | Kamuya Açık Hedef | Öne Çıkan Doğrulanmış Sonuç |
+| :-: | :--- | :--- | :--- |
+| 1 | Altyapı (`infrastructure.md`) | `bellingcat.com` | 2006'daki ilgisiz eski sahibi (`Cliff One`) ayırdı, Cloudflare proxy'sini ve `crt.sh` gecikmesini yakaladı, `A2 ↔ A2` GitHub bağını ve UK dormant şirketi doğruladı |
+| 2 | Kimlik & Eşleştirme (`selectors-and-people.md`) | `gralhix` / `Sofia Santos` | **2 AI arama özeti halüsinasyonunu yakaladı** (`@Gralhix` X inaktif; boş `github.com/Gralhix` birleştirilmedi), 20 Automattic SAN'ını eledi, UK avukat isim çakışmasını ayırdı |
+| 3 | Kör Görsel Konum (`media-and-location.md`) | Ham fotoğraf *(çözüm araması yasak)* | 5 nirengi noktasıyla Lizbon Vasco da Gama girişini (`~38.7677° N, 9.0961° W`), `2019` yılını ve bulanık posterdeki `www.tutankamon.pt` linkini kör olarak buldu |
+| 4 | Modül Dışı Omurga *(`organizations.md` öncesi)* | `Signal Technology Foundation` | ProPublica 1 yıllık API gecikmesini aşıp doğrudan `A1` TY2025 IRS Form 990 XML'ini çekti; tek üyeli kontrolü ve `A2 ↔ A2` vs. teknik `A1` ayrımını netleştirdi |
+| 5 | ABD Dışı Kurumsal (`organizations.md`) | `Raspberry Pi` Vakfı & `Holdings plc` | 5 GLEIF LEI'yi (Guernsey EBT & süresi dolmuş MidCo dahil) ve halka arz sonrası tam hisse oranını (`%41,28` / `%44,27`) çıkardı; bilanço çelişkisini ve 3 günlük RNS gecikmesini yakaladı |
+| 6 | 25 Yıllık Web Arşivi (`archives-historical.md`) | `owasp.org` & eski wiki yolları | 25 yıllık kesintisiz sahipliği (`2001`–`2026`), Ocak 2020 66 saatlik MediaWiki→GitHub Pages geçişini ve Eylül 2026 Vercel/Next.js göçünü 4 kaynakla doğruladı |
+
+Tüm test detayları ve `v0.1.0 → v0.7.0` düzeltmeleri [docs/VALIDATION.md](docs/VALIDATION.md) dosyasındadır.
+
+---
+
+## Depo Yapısı
 
 ```text
-.agents/skills/osint/
-├── SKILL.md                                # Giriş noktası: araç keşfi, triyaj, döngü, yönlendirme
+.
+├── README.md                                        # Proje özeti (İngilizce)
+├── README.tr.md                                     # Proje özeti ve rehber (Türkçe)
+├── docs/
+│   ├── ARCHITECTURE.md                              # Mimari kayıt, REA karşılaştırması & geçiş yolu
+│   ├── LOCAL-TOOLS.md                               # Opsiyonel yerel araçlar kurulum rehberi (Tier 1–3)
+│   ├── REVIEW.md                                    # Hedef vs. gerçekleşme denetimi
+│   ├── TODO.md                                      # Kaynak ve yetenek odaklı yol haritası
+│   └── VALIDATION.md                                # Canlı ajan değerlendirme kayıtları
 ├── scripts/
-│   └── check_tools.py                      # Sıfır bağımlılıklı yerel CLI & Python hazırbulunuşluk tarayıcısı
-├── references/
-│   ├── epistemics-and-verification.md      # Epistemoloji, otorite, entity resolution, fallback
-│   ├── pivot-and-workflows.md              # Çapraz pivot matrisi + 5 odaksız workflow
-│   ├── local-tools.md                      # Opsiyonel yerel CLI reçeteleri (--json/-silent) & API yedekleri
-│   ├── infrastructure.md                   # Arketip 1: Yapısal / Teknik (DNS, RDAP, CT, Web)
-│   ├── selectors-and-people.md             # Arketip 2: Belirsiz / Kimlik (Handle, Profil, Eşleştirme)
-│   ├── media-and-location.md               # Arketip 3: Görsel / Bağlamsal (Medya, Geolocation, Chronolocation)
-│   ├── organizations.md                    # Faz 2 Aile 1: Kurumsal / Kâr Amacı Gütmeyen Siciller & Yönetişim
-│   └── archives-historical.md              # Faz 2 Aile 2: Web Arşivleri, CDX Fark Analizi & Tarihsel Süreklilik
-└── resources/
-    ├── module-template.md                  # Faz 2 yeni aileler için standart modül şablonu
-    └── report-template.md                  # Kompakt kanıt ve bilinmezler raporu şablonu
+│   └── validate_skill.py                            # Otomatik link, anchor & frontmatter doğrulayıcısı
+└── .agents/
+    └── skills/
+        └── osint/
+            ├── SKILL.md                             # Kompakt giriş noktası (154 satır)
+            ├── scripts/
+            │   └── check_tools.py                   # Sıfır bağımlılıklı CLI & Python tarayıcısı
+            ├── references/                          # 8 isteğe bağlı modül (5 alan + 3 çapraz omurga)
+            └── resources/                           # Yeni modül şablonu & kompakt rapor şablonu
 ```
+
+---
+
+## Yol Haritası
+
+Sıradaki planlı genişlemeler ([docs/TODO.md](docs/TODO.md)):
+
+- **Aşama 3 — Yeni Kaynak Zengin Aileler:** `financial-crypto.md` (anahtarsız Bitcoin/EVM API'ları & açık finans), `transport-telemetry.md` (ADS-B havacılık & açık AIS denizcilik), `breaches-and-exposure.md` (HIBP kataloğu, KEV/CVE/OSV, maruziyet kaynakları) ve `academic-legal-patents.md` (OpenAlex, CrossRef, patentler, mahkeme kayıtları).
+- **Aşama 4 — Çok Dilli Arama & Tak-Çıkar Bölge Paketleri:** `references/regions/tr.md`, `eu.md`, `us.md` yerel sicil uç noktaları ve çok alfabeli arama kalıpları.
+- **Aşama 5 — Hızlandırıcı Yardımcı Betikler & Çoklu Model Testleri:** Tekrarlayan pasif sorgular için hafif Python yardımcıları (`wayback_fetch.py`, `domain_triage.py`, `media_meta.py`) ve farklı model boyutlarında testler.
+
+---
+
+## Yeni Aile Ekleme ve Doğrulama
+
+1. [`.agents/skills/osint/resources/module-template.md`](.agents/skills/osint/resources/module-template.md) şablonunu `.agents/skills/osint/references/<aile>.md` olarak kopyalayın (canlı test edilmiş §7 Toolbox ile birlikte).
+2. [`.agents/skills/osint/SKILL.md`](.agents/skills/osint/SKILL.md) yönlendirme tablosuna bir satır ekleyip frontmatter `description` alanını güncelleyin.
+3. [`.agents/skills/osint/references/pivot-and-workflows.md`](.agents/skills/osint/references/pivot-and-workflows.md) pivot matrisine çapraz bağlantıları ekleyin.
+4. Commit öncesi tüm linkleri, `#başlık` anchor'larını ve frontmatter'ı doğrulayın:
+
+```bash
+python scripts/validate_skill.py
+```
+
+---
 
 ## Dokümantasyon
 
-- [Mimari ve Tasarım Kaydı (ARCHITECTURE.md)](docs/ARCHITECTURE.md) — REA karşılaştırması, 3 zıt arketipli dikey dilim stratejisi, Faz 2 genişleme yol haritası ve ileride CLI/MCP'ye geçiş yolu.
-- [Opsiyonel Yerel Araçlar Rehberi (LOCAL-TOOLS.md)](docs/LOCAL-TOOLS.md) — Bring-Your-Own-Tools Kademe 1–3 kurulum komutları (Windows/macOS/Linux) ve `check_tools.py` kontrolü.
-- [Canlı Doğrulama Raporu (VALIDATION.md)](docs/VALIDATION.md) — 6 gerçek, kamuya açık OSINT vakası (altyapı, kimlik, kör görsel konum/zaman, ABD/UK kurumsal sicilleri ve 25 yıllık web arşivi adli analizi) üzerinde canlı ajan testleri ve v0.1.0 → v0.4.1 iyileştirmeleri.
-- [Proje Değerlendirmesi ve Eksik Analizi (REVIEW.md)](docs/REVIEW.md) — Amaçlananlar vs. yapılanlar karşılaştırması ve satır-satır denetim bulguları.
-- [Kaynak ve Yetenek Odaklı Yapılacaklar Listesi (TODO.md)](docs/TODO.md) — AI'ı kısıtlamadan kullanabileceği somut açık kaynakları, ücretsiz API uç noktalarını ve araçları genişleten önceliklendirilmiş iş listesi.
-
-## Yeni Kategori Aileleri Nasıl Eklenir?
-
-Çekirdek iskelet doğrulandıktan sonra yeni aileler (`organizations`, `archives-historical`, `financial-crypto`, `transport-telemetry`, `regional-registries`) tek bir standart akışla eklenir:
-1. `.agents/skills/osint/resources/module-template.md` şablonunu kopyalayıp `.agents/skills/osint/references/<aile>.md` dosyasını oluştur.
-2. `.agents/skills/osint/SKILL.md` yönlendirme tablosuna tek satır ekle.
-3. `.agents/skills/osint/references/pivot-and-workflows.md` pivot matrisine çapraz bağlantıları ekle.
-4. En az bir gerçek, kamuya açık test vakasında canlı doğrulama yap.
+- [Mimari ve Tasarım Kaydı (ARCHITECTURE.md)](docs/ARCHITECTURE.md)
+- [Opsiyonel Yerel Araçlar Rehberi (LOCAL-TOOLS.md)](docs/LOCAL-TOOLS.md)
+- [Canlı Doğrulama Raporu (VALIDATION.md)](docs/VALIDATION.md)
+- [Proje Değerlendirmesi ve Eksik Analizi (REVIEW.md)](docs/REVIEW.md)
+- [Kaynak ve Yetenek Odaklı Yapılacaklar Listesi (TODO.md)](docs/TODO.md)
+- [English README](README.md)

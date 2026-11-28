@@ -1,62 +1,181 @@
-# OSINT Investigation Skill
+<div align="center">
 
-A focus-agnostic, pure-skill Open-Source Intelligence (OSINT) investigation framework for AI agents—inspired by the epistemic and modular discipline of [REA (`morluto/rea`)](https://github.com/morluto/rea), built lightweight for pure skill execution first.
+**English** · [Türkçe](README.tr.md)
 
-## What Makes It Different
+# Kupel
 
-Most OSINT prompts degrade into bloated tool/bookmark lists or hallucinated guesses. This skill enforces an **evidence-first investigation spine**:
+### Focus-Agnostic OSINT Investigation Skill for AI Agents
 
-- **First-Contact Seed Triage:** Decomposes raw, ambiguous, or multi-layered inputs (domains, handles, screenshots, documents, organization names) before choosing passive probes.
-- **4-Way Epistemic Separation:** Strictly separates **Observed**, **Derived**, **Inferred**, and **Unknown** facts with sequential `[E#]` citations and UTC timestamps.
-- **5-Tier Source Authority (`A1`–`A5`):** Grades authoritative protocols/registries (`A1`) vs. primary publications (`A2`) vs. archives (`A3`) vs. aggregators/mirrors (`A4`) vs. unverified reposts (`A5`), with explicit circular-reporting and AI-search-summary guardrails.
-- **Coverage ≠ Absence:** `Partial`, `Blocked`, or `Not Checked` never equals proof of non-existence.
-- **Strict Entity Resolution:** Prevents false conflation (common names, handle collisions, unidirectional impersonation, multi-tenant CDNs/PaaS certificates).
-- **Access-Wall Fallback Ladder:** Never bypasses login walls, paywalls, or CAPTCHAs; logs the blocker and pivots passively to lawful open alternatives.
-- **Progressive Disclosure:** Compact entry file (`SKILL.md`, <150 lines) routes on demand to focused `references/*.md` modules.
+**Give your agent live-verified open-source APIs, optional local OSINT CLIs, and an evidence-first investigation spine—with zero mandatory setup.**
 
-## Structure
+[![Version](https://img.shields.io/badge/version-v0.7.0-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_%7C_Codex_%7C_Cursor-111827?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Zero Mandatory Deps](https://img.shields.io/badge/dependencies-zero_required-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
+[![Live Evals](https://img.shields.io/badge/live_agent_evals-6%2F6_passed-0EA5E9?style=flat-square)](docs/VALIDATION.md)
+
+[Quick Start](#quick-start) · [How It Works](#how-it-works) · [Modules & Capabilities](#modules--capabilities) · [Optional Local Tools](#optional-local-tools-bring-your-own-tools) · [Live Validation](#live-validation-highlights) · [Roadmap](#roadmap) · [Documentation](#documentation)
+
+</div>
+
+---
+
+## Why Kupel?
+
+Most OSINT prompt packs fail in one of two ways: they either turn into bloated, half-dead bookmark dumps, or they drown the model in restrictive rules while letting it hallucinate handles, conflate names, or mistake a Cloudflare CDN IP for a real server.
+
+Inspired by the modular, evidence-first discipline of [REA (`morluto/rea`)](https://github.com/morluto/rea) and adapted specifically for open-source intelligence, **Kupel** works as a **capability multiplier** rather than a handcuff:
+
+- **Live-Verified Sources & APIs First:** Every domain module ships a §7 Toolbox of real, smoke-tested free/open APIs, protocol queries, datasets, and search patterns so the agent reaches primary sources directly instead of guessing.
+- **Bring-Your-Own-Tools (Optional Local CLIs):** Runs out of the box with zero installs via public APIs, and automatically leverages installed local OSINT CLIs (`exiftool`, `ffmpeg`, `yt-dlp`, `subfinder`, `maigret`, `gau`, etc.) via a fast one-call readiness probe (`check_tools.py`).
+- **Evidence-First Epistemic Spine:** Separates **Observed**, **Derived**, **Inferred**, and **Unknown** facts with sequential `[E#]` tags, UTC timestamps, and 5-tier source authority (`A1`–`A5`)—catching circular reporting and AI search-summary hallucinations.
+- **Built for Real OSINT Failure Modes:** Enforces **Coverage ≠ Absence**, 5-verdict **Entity Resolution** (preventing name/handle collisions and multi-tenant CDN/PaaS conflation), and a **Fallback Ladder** for login walls, `403`/WAF blocks, CAPTCHAs, and `502` outages.
+- **Progressive Disclosure:** Compact `SKILL.md` (`154` lines) loads only the specific `references/*.md` module(s) required for the seed at hand.
+
+---
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A["Raw Seed(s)<br/>Domain / Handle / Photo / Org / URL"] --> B["First-Contact Triage<br/>& Tool Discovery (check_tools.py)"]
+    B --> C["Load Relevant Module(s)<br/>Progressive Disclosure"]
+    C --> D["Collect via Verified Open APIs<br/>& Optional Installed CLIs"]
+    D --> E{"Gate / Blocker /<br/>Ambiguity?"}
+    E -- "Yes" --> F["Fallback Ladder &<br/>Entity Resolution"]
+    F --> D
+    E -- "No" --> G["Evidence-Backed Report<br/>[E#] + Authority + Unknowns Ledger"]
+```
+
+---
+
+## Quick Start
+
+### 1. Clone into an Agent-Compatible Workspace
+
+Kupel follows the standard `.agents/skills/<name>/SKILL.md` layout and is automatically discovered by **Antigravity**, **Claude Code**, **Codex**, **Cursor**, and `skills.sh`-compatible clients:
+
+```bash
+git clone https://github.com/Leucosiann/Kupel.git
+cd Kupel
+```
+
+### 2. Check Optional Local Tool Readiness (Read-Only)
+
+```bash
+python .agents/skills/osint/scripts/check_tools.py
+```
+
+### 3. Example Prompts to Try
+
+- **Technical Infrastructure:** *"Map the public infrastructure, hosting/CDN architecture, certificate footprint, legal operator, and archive history of `example.org`."*
+- **Identity & Entity Resolution:** *"Resolve whether handle `X`, domain `X.org`, and public social/code profiles using `X` belong to the same entity—handling collisions and login walls cleanly."*
+- **Visual Geolocation & Chronolocation:** *"Inspect `path/to/photo.png`: triangulate its location with ≥3 independent landmarks, bound the capture year, and verify visible signage."*
+- **Corporate & Registry Research:** *"Identify the exact legal entities, registry IDs, ownership/governance links, and domain boundaries separating organization `X` from its commercial subsidiary."*
+- **Web Archive Forensics:** *"Verify domain continuity for `example.org` across its full archive history, pinpoint major platform migrations, and recover deleted legacy paths using raw `id_` replays."*
+
+---
+
+## Modules & Capabilities
+
+| Module | Focus / Archetype | Key Live-Verified Sources, APIs & Capabilities |
+| :--- | :--- | :--- |
+| **[`infrastructure.md`](.agents/skills/osint/references/infrastructure.md)** | Structural / Technical | DoH DNS (`A`..`CAA`/`DS`/`_atproto`), thin→registrar RDAP, `crt.sh` & CertSpotter CT, **Shodan InternetDB**, **URLScan**, HackerTarget, RIPEstat, PeeringDB, npm/PyPI/Crates/Docker Hub, CDN/PaaS classification |
+| **[`selectors-and-people.md`](.agents/skills/osint/references/selectors-and-people.md)** | Ambiguous / Identity | Entropy & collision defense, GitHub API + `.patch` commit emails, **Keybase** & OpenPGP HKP, Bluesky/Mastodon/WebFinger, HN Algolia, Stack Exchange, Gravatar, ORCID/OpenAlex, **WhatsMyName** JSON, WordPress API, soft vs. hard authwalls |
+| **[`media-and-location.md`](.agents/skills/osint/references/media-and-location.md)** | Visual / Contextual | SHA-256 & EXIF/PDF/video metadata, visual decomposition, ≥3-landmark geolocation funnel, **Overpass QL** templates, Photon/Nominatim, Wikimedia GeoSearch, **Open-Meteo Historical Weather API**, solar geometry, occlusion guard |
+| **[`organizations.md`](.agents/skills/osint/references/organizations.md)** | Corporate & Charity | **GLEIF LEI** + Level 2 parent trees, **SEC EDGAR** REST/EFTS, IRS EO BMF & TEOS XML (`Range`), ProPublica, UK Companies House & Charity Commission, **EU VIES VAT**, **LittleSis**, **USASpending (`POST`)**, listed-issuer PSC exemptions & TR-1/13D, scanned-PDF fallbacks |
+| **[`archives-historical.md`](.agents/skills/osint/references/archives-historical.md)** | Web Archives & History | Wayback CDX (`collapse=digest`, `warc/revisit` filter), gzip-safe raw `id_` replay + `X-Archive-Orig-*` headers, Availability API, **Common Crawl** Index & WARC byte-range, URLScan DOM history, domain continuity checks |
+| **[`local-tools.md`](.agents/skills/osint/references/local-tools.md)** | Local CLI Playbook | Non-interactive JSON/quiet recipes for **28 CLIs** & **4 Python libs** (`local-only` / `passive` / `target-touching`) with direct API fallbacks |
+| **[`epistemics-and-verification.md`](.agents/skills/osint/references/epistemics-and-verification.md)** | Core Spine | 4 epistemic states, `A1`–`A5` authority scale, AI-summary guardrails, 5-verdict Entity Resolution, contradiction handling, 7-blocker Fallback Ladder |
+| **[`pivot-and-workflows.md`](.agents/skills/osint/references/pivot-and-workflows.md)** | Cross-Domain Playbooks | Cross-module pivot matrix + 5 focus-agnostic workflows (`triage-seed`, `map-entity-footprint`, `resolve-identity`, `verify-media-or-claim`, `compare-over-time`) |
+
+---
+
+## Optional Local Tools (Bring-Your-Own-Tools)
+
+Kupel never installs software behind your back and never breaks when tools are absent. If you want faster bulk enumeration, video/EXIF forensics, or scanned-PDF OCR, start with the **Tier 1 Essentials** (full Windows/macOS/Linux commands for all 28 CLIs in [docs/LOCAL-TOOLS.md](docs/LOCAL-TOOLS.md)):
+
+| Tier 1 Tool | Role | Mode |
+| :--- | :--- | :--- |
+| **`exiftool`** | Deep EXIF/XMP/IPTC/PDF/Office metadata JSON | Local-only |
+| **`ffmpeg` / `ffprobe`** | Video keyframe extraction & container/stream JSON | Local-only |
+| **`yt-dlp`** | Full video/social metadata JSON without downloading | Passive |
+| **`subfinder`** | Fast multi-source passive subdomain discovery | Passive |
+| **`maigret`** | Cross-platform username dossier & JSON profile tags | Passive |
+
+---
+
+## Live Validation Highlights
+
+Rather than relying on paper dry-runs, Kupel has been empirically tested on **6 fresh, independent live agent runs** (plus **37 live endpoint smoke checks**), feeding every observed friction point back into the skill:
+
+| # | Focus Tested | Public Target | Key Verified Outcome |
+| :-: | :--- | :--- | :--- |
+| 1 | Infrastructure (`infrastructure.md`) | `bellingcat.com` | Separated unrelated 2006 registrant (`Cliff One`), verified Cloudflare proxy, caught `crt.sh` lag & wildcard blind spot, established `A2 ↔ A2` GitHub tie & UK dormant entity |
+| 2 | Identity & Resolution (`selectors-and-people.md`) | `gralhix` / `Sofia Santos` | Caught **2 AI search-summary hallucinations** (`@Gralhix` X inactive; empty `github.com/Gralhix` kept `Unresolved`), excluded 20 Automattic SANs, disambiguated UK barrister collision |
+| 3 | Blind Geolocation (`media-and-location.md`) | Blind raw photo (no walkthroughs) | Triangulated 5 landmarks to Centro Comercial Vasco da Gama (`~38.7677° N, 9.0961° W`), bounded year `2019`, recovered blurred poster URL `www.tutankamon.pt` |
+| 4 | Out-of-Module Spine *(before `organizations.md`)* | `Signal Technology Foundation` | Bypassed ProPublica 1-yr API lag by range-fetching `A1` TY2025 IRS Form 990 XML directly; surfaced sole-member control & exact `A2 ↔ A2` vs. absent `A1` cross-domain tie |
+| 5 | Non-US Corporate (`organizations.md`) | `Raspberry Pi` Foundation & `Holdings plc` | Mapped 5 GLEIF LEIs (incl. Guernsey EBT & lapsed MidCo LEI), reconciled exact post-IPO stake (`41.28%` / `44.27%` concert party), caught cross-filing contradiction & 3-day RNS-vs-CH lag |
+| 6 | 25-Yr Web Archives (`archives-historical.md`) | `owasp.org` & legacy wiki paths | Proved 25-year continuity (`2001`–`2026`), pinpointed 66h Jan 2020 MediaWiki→GitHub Pages cutover + Sept 2026 Vercel/Next.js migration, exposed 2 live policy/license contradictions |
+
+Full details and exact `v0.1.0 → v0.7.0` fixes are documented in [docs/VALIDATION.md](docs/VALIDATION.md).
+
+---
+
+## Repository Structure
 
 ```text
-.agents/skills/osint/
-├── SKILL.md                                # Entry point: tool discovery, triage, loop, routing
+.
+├── README.md                                        # Project overview (English)
+├── README.tr.md                                     # Proje özeti ve rehber (Türkçe)
+├── docs/
+│   ├── ARCHITECTURE.md                              # Design record, REA comparison & graduation path
+│   ├── LOCAL-TOOLS.md                               # Optional Bring-Your-Own-Tools install guide (Tier 1–3)
+│   ├── REVIEW.md                                    # Goals vs. implementation audit (TR)
+│   ├── TODO.md                                      # Capability & source expansion roadmap (TR)
+│   └── VALIDATION.md                                # Live agent evaluation logs & refinements
 ├── scripts/
-│   └── check_tools.py                      # Zero-dependency local CLI & Python readiness probe
-├── references/
-│   ├── epistemics-and-verification.md      # Epistemic tiers, entity resolution, fallbacks
-│   ├── pivot-and-workflows.md              # Cross-domain pivot matrix + 5 guided workflows
-│   ├── local-tools.md                      # Optional Bring-Your-Own-Tools CLI recipes & fallbacks
-│   ├── infrastructure.md                   # Archetype 1: Structural / Technical
-│   ├── selectors-and-people.md             # Archetype 2: Ambiguous / Identity
-│   ├── media-and-location.md               # Archetype 3: Visual / Contextual / Geolocation
-│   ├── organizations.md                    # Phase 2 Family 1: Corporate / Nonprofit Registries
-│   └── archives-historical.md              # Phase 2 Family 2: Web Archives & Historical Timelines
-└── resources/
-    ├── module-template.md                  # Blueprint for adding new families
-    └── report-template.md                  # Compact evidence & unknowns ledger template
+│   └── validate_skill.py                            # Automated link, anchor & frontmatter validator
+└── .agents/
+    └── skills/
+        └── osint/
+            ├── SKILL.md                             # Concise entry point (154 lines)
+            ├── scripts/
+            │   └── check_tools.py                   # Zero-dependency CLI & Python readiness probe
+            ├── references/                          # 8 on-demand modules (5 domain + 3 cross-cutting)
+            └── resources/                           # Module blueprint & compact report template
 ```
+
+---
+
+## Roadmap
+
+Next planned capability expansions (tracked in [docs/TODO.md](docs/TODO.md)):
+
+- **Phase 3 — New Source-Rich Families:** `financial-crypto.md` (key-free Bitcoin/EVM APIs & open grants), `transport-telemetry.md` (ADS-B aviation & open AIS maritime), `breaches-and-exposure.md` (HIBP catalog, KEV/CVE/OSV, exposure feeds), and `academic-legal-patents.md` (OpenAlex, CrossRef, patents, court dockets).
+- **Phase 4 — Cross-Lingual & Pluggable Regional Packs:** `references/regions/tr.md`, `eu.md`, `us.md` with local registry endpoints and multi-script search patterns.
+- **Phase 5 — Lightweight Helper Scripts & Multi-Model Evals:** Zero-dependency passive helper scripts (`wayback_fetch.py`, `domain_triage.py`, `media_meta.py`) and cross-model benchmarks.
+
+---
+
+## Extending & Validating
+
+To add a new OSINT family:
+1. Copy [`.agents/skills/osint/resources/module-template.md`](.agents/skills/osint/resources/module-template.md) into `.agents/skills/osint/references/<family>.md` (including a live-tested §7 Toolbox).
+2. Add one routing row and update frontmatter `description` in [`.agents/skills/osint/SKILL.md`](.agents/skills/osint/SKILL.md).
+3. Add cross-domain pivot edges in [`.agents/skills/osint/references/pivot-and-workflows.md`](.agents/skills/osint/references/pivot-and-workflows.md).
+4. Validate links, `#heading` anchors, and frontmatter before committing:
+
+```bash
+python scripts/validate_skill.py
+```
+
+---
 
 ## Documentation
 
-- [Architecture & Design Record](docs/ARCHITECTURE.md) — REA comparison, vertical-slice design, Phase 2 extension roadmap, and optional future CLI/MCP graduation path.
-- [Optional Local Tools Guide](docs/LOCAL-TOOLS.md) — Bring-Your-Own-Tools Tier 1–3 install commands (Windows/macOS/Linux) and `check_tools.py` readiness probe.
-- [Live Validation Report](docs/VALIDATION.md) — Empirical agent evaluations across 6 real OSINT scenarios (infrastructure, identity, blind geolocation, US & UK corporate/charity registries, and 25-year web archive forensics) and exact v0.1.0 → v0.4.1 refinements.
-- [Project Review & Gap Analysis (TR)](docs/REVIEW.md) — Comparison of project goals vs. current implementation, line-by-line audit findings, and gap analysis.
-- [Capability & Source Roadmap / TODO (TR)](docs/TODO.md) — Actionable TODO list focused on expanding concrete APIs, open sources, and tools available to the LLM without over-restricting it.
-- [Türkçe Özet ve Rehber](README.tr.md) — Turkish overview of the architecture, usage, and extension path.
-
-## Using the Skill
-
-Because the skill follows the standard `.agents/skills/<name>/SKILL.md` layout, compatible agents (Antigravity, Claude Code, Codex, Cursor, `skills.sh`) discover it automatically from this workspace.
-
-Example prompts:
-- *"Investigate the public infrastructure, legal operator, and archive history of `example.org` passively."*
-- *"Resolve whether handle `X`, domain `X.org`, and public profiles using `X` belong to the same entity."*
-- *"Analyze this photo (`path/to/photo.png`): geolocate it with landmark triangulation, bound the capture year, and verify visible signage."*
-
-## Extending to New Families
-
-To add a Phase 2 family (e.g., `organizations`, `archives-historical`, `financial-crypto`, `transport-telemetry`, `regional-registries`):
-1. Copy `.agents/skills/osint/resources/module-template.md` into `.agents/skills/osint/references/<family>.md`.
-2. Add one routing row in `.agents/skills/osint/SKILL.md`.
-3. Add cross-domain pivot edges in `.agents/skills/osint/references/pivot-and-workflows.md`.
-4. Validate empirically on a real, lawful public case before marking stable.
+- [Architecture & Design Record](docs/ARCHITECTURE.md)
+- [Optional Local Tools Guide](docs/LOCAL-TOOLS.md)
+- [Live Validation Report](docs/VALIDATION.md)
+- [Project Review & Gap Analysis (TR)](docs/REVIEW.md)
+- [Capability & Source Roadmap / TODO (TR)](docs/TODO.md)
+- [Türkçe README](README.tr.md)
