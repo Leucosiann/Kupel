@@ -42,14 +42,22 @@ REA's cryptographic `ev_<sha256>` IDs and retained-view pointers work because a 
 ├── README.tr.md                                     # Turkish overview & usage guide
 ├── docs/
 │   ├── ARCHITECTURE.md                              # This design record & extension roadmap
+│   ├── LOCAL-TOOLS.md                               # Optional Bring-Your-Own-Tools install guide (Tier 1–3)
+│   ├── REVIEW.md                                    # Project review & gap analysis
+│   ├── TODO.md                                      # Capability & source-focused roadmap
 │   └── VALIDATION.md                                # Live agent evaluation results & iterations
+├── scripts/
+│   └── validate_skill.py                            # Automated link, anchor & frontmatter validator
 └── .agents/
     └── skills/
         └── osint/
-            ├── SKILL.md                             # Entry point: boundaries, triage, loop, routing
+            ├── SKILL.md                             # Entry point: tool discovery, triage, loop, routing
+            ├── scripts/
+            │   └── check_tools.py                   # Zero-dependency local CLI & Python readiness probe
             ├── references/
             │   ├── epistemics-and-verification.md   # Epistemic rules, entity resolution, fallbacks
             │   ├── pivot-and-workflows.md           # Cross-domain pivot matrix + 5 guided workflows
+            │   ├── local-tools.md                   # Non-interactive CLI recipes & API fallbacks
             │   ├── infrastructure.md                # Archetype 1: Structural / Technical
             │   ├── selectors-and-people.md          # Archetype 2: Ambiguous / Identity
             │   ├── media-and-location.md            # Archetype 3: Visual / Contextual

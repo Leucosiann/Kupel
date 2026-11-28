@@ -24,6 +24,8 @@ Tüm 5 modüle **canlı test edilerek doğrulanmış** (ölü `bgpview.io` ve `t
 - [x] **2.3. `media-and-location.md`** — Photon/Nominatim, Overpass QL kesişim şablonu + OSM v0.6 bbox, Wikimedia GeoSearch, Open-Meteo Historical Weather API, YouTube oEmbed/thumbnail, PlonkIt/GeoTips, SunCalc + yerel CLI/Python araçları (`exiftool`, `ffprobe`, `pypdf`, `tesseract`, `zbarimg`, `yt-dlp`).
 - [x] **2.4. `organizations.md`** — GLEIF LEI, SEC EDGAR REST & EFTS (`User-Agent` notuyla), IRS EO BMF/TEOS & ProPublica, UK Companies House/Charity Commission, EU VIES VAT, LittleSis API, USASpending (`POST` JSON), EU TED, OpenSanctions/CourtListener (web vs. API token ayrımı), Google Patents/WIPO/EUIPO.
 - [x] **2.5. `archives-historical.md`** — Wayback CDX + Availability + tam flag seti (`id_`/`if_`/`im_`/`js_`/`cs_`), Common Crawl Index + WARC byte-range, URLScan, Archive.today/Ghostarchive/Perma.cc, Software Heritage (anonim bot-check uyarısıyla) + `curl --compressed`/WARC CLI araçları.
+- [x] **2.6. Opsiyonel Yerel Araç Katmanı (Bring-Your-Own-Tools — `v0.7.0`)**
+  - **Ne yapıldı:** Sıfır bağımlılıklı [check_tools.py](../.agents/skills/osint/scripts/check_tools.py) ortam hazırbulunuşluk tarayıcısı (`--json` / `--family` / `--versions`), ajana özel etkileşimsiz CLI reçeteleri ([local-tools.md](../.agents/skills/osint/references/local-tools.md)) ve Windows/macOS/Linux 3 kademeli kurulum rehberi ([LOCAL-TOOLS.md](LOCAL-TOOLS.md)) eklendi.
 
 ---
 

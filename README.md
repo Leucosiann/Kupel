@@ -18,23 +18,27 @@ Most OSINT prompts degrade into bloated tool/bookmark lists or hallucinated gues
 
 ```text
 .agents/skills/osint/
-├── SKILL.md                                # Entry point: boundaries, triage, loop, routing
+├── SKILL.md                                # Entry point: tool discovery, triage, loop, routing
+├── scripts/
+│   └── check_tools.py                      # Zero-dependency local CLI & Python readiness probe
 ├── references/
 │   ├── epistemics-and-verification.md      # Epistemic tiers, entity resolution, fallbacks
 │   ├── pivot-and-workflows.md              # Cross-domain pivot matrix + 5 guided workflows
+│   ├── local-tools.md                      # Optional Bring-Your-Own-Tools CLI recipes & fallbacks
 │   ├── infrastructure.md                   # Archetype 1: Structural / Technical
 │   ├── selectors-and-people.md             # Archetype 2: Ambiguous / Identity
 │   ├── media-and-location.md               # Archetype 3: Visual / Contextual / Geolocation
 │   ├── organizations.md                    # Phase 2 Family 1: Corporate / Nonprofit Registries
 │   └── archives-historical.md              # Phase 2 Family 2: Web Archives & Historical Timelines
 └── resources/
-    ├── module-template.md                  # Blueprint for adding Phase 2 families
+    ├── module-template.md                  # Blueprint for adding new families
     └── report-template.md                  # Compact evidence & unknowns ledger template
 ```
 
 ## Documentation
 
 - [Architecture & Design Record](docs/ARCHITECTURE.md) — REA comparison, vertical-slice design, Phase 2 extension roadmap, and optional future CLI/MCP graduation path.
+- [Optional Local Tools Guide](docs/LOCAL-TOOLS.md) — Bring-Your-Own-Tools Tier 1–3 install commands (Windows/macOS/Linux) and `check_tools.py` readiness probe.
 - [Live Validation Report](docs/VALIDATION.md) — Empirical agent evaluations across 6 real OSINT scenarios (infrastructure, identity, blind geolocation, US & UK corporate/charity registries, and 25-year web archive forensics) and exact v0.1.0 → v0.4.1 refinements.
 - [Project Review & Gap Analysis (TR)](docs/REVIEW.md) — Comparison of project goals vs. current implementation, line-by-line audit findings, and gap analysis.
 - [Capability & Source Roadmap / TODO (TR)](docs/TODO.md) — Actionable TODO list focused on expanding concrete APIs, open sources, and tools available to the LLM without over-restricting it.

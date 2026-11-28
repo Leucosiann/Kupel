@@ -9,7 +9,7 @@ description: >-
   auditing unknowns from publicly accessible evidence. Skip for private internal
   codebase analysis or tasks requiring unauthorized access.
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # OSINT Investigation Framework
@@ -24,14 +24,15 @@ URLs, and technical terms.
 
 ## Tool Discovery & Operating Principles
 
-- **Use every available capability.** Before falling back to generic web search,
-  leverage what the environment offers: direct HTTP/JSON API calls (`python`,
-  `curl`), protocol utilities (`dig`/`Resolve-DnsName`, `whois`, `openssl`),
-  local media/forensic tools (`exiftool`, `ffprobe`, `pypdf`, `tesseract`,
-  `yt-dlp`), installed OSINT CLIs (`subfinder`, `httpx`, `amass`, `maigret`,
-  `sherlock`, `whatweb`, `nuclei`), web search, or browser inspection when
-  appropriate. If a specialized CLI is absent, hit the equivalent public API
-  directly.
+- **Use every available capability.** Before guessing which local CLIs exist,
+  run `python .agents/skills/osint/scripts/check_tools.py --family <family> --json`
+  (or without `--family` once per session) to see installed tools and Python
+  libraries in one call, and consult [references/local-tools.md](references/local-tools.md)
+  for clean non-interactive JSON invocation flags. Leverage installed CLIs
+  (`subfinder`, `dnsx`, `httpx`, `maigret`, `exiftool`, `ffprobe`, `yt-dlp`,
+  `gau`, `tesseract`, etc.) over brittle ad-hoc scrapers; if a CLI is absent,
+  never install software unprompted—hit the equivalent open HTTP/JSON API
+  directly from each module's `§7 Toolbox`.
 - **Match the user's scope.** Default to passive, unauthenticated open-source
   collection (DNS, RDAP, CT logs, public APIs, archives, registries, search);
   only run intrusive/active probing or interact with targets when explicitly
@@ -71,6 +72,7 @@ load unrelated modules.
 | Image, video, audio, document metadata (PDF/Office), reverse visual search, geolocation, chronolocation | [references/media-and-location.md](references/media-and-location.md) |
 | Company, nonprofit/charity, corporate registry, ownership/UBO/PSC, governance, officers, trademarks, filings | [references/organizations.md](references/organizations.md) |
 | Deleted/edited pages, Wayback/CDX diffing, Common Crawl, historical continuity (`T1` vs. `T2`) | [references/archives-historical.md](references/archives-historical.md) |
+| Detecting & invoking installed local OSINT CLI tools cleanly (`--json` / `-silent` flags & mode rules) | [references/local-tools.md](references/local-tools.md) |
 | Entity merging/disambiguation, conflicting sources, access-wall fallbacks, authority disputes, or full evidence reports | [references/epistemics-and-verification.md](references/epistemics-and-verification.md) |
 | Multi-hop pivoting across ≥2 archetypes or optional structured playbooks (`triage`, `map`, `resolve`, `verify`, `compare`) | [references/pivot-and-workflows.md](references/pivot-and-workflows.md) |
 | Full structured investigation deliverable | [resources/report-template.md](resources/report-template.md) |

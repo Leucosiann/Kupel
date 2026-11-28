@@ -16,10 +16,13 @@ AI agent'lar için tasarlanmış, **odaktan bağımsız (focus-agnostic) saf ski
 
 ```text
 .agents/skills/osint/
-├── SKILL.md                                # Giriş noktası: sınırlar, triyaj, döngü, yönlendirme
+├── SKILL.md                                # Giriş noktası: araç keşfi, triyaj, döngü, yönlendirme
+├── scripts/
+│   └── check_tools.py                      # Sıfır bağımlılıklı yerel CLI & Python hazırbulunuşluk tarayıcısı
 ├── references/
 │   ├── epistemics-and-verification.md      # Epistemoloji, otorite, entity resolution, fallback
 │   ├── pivot-and-workflows.md              # Çapraz pivot matrisi + 5 odaksız workflow
+│   ├── local-tools.md                      # Opsiyonel yerel CLI reçeteleri (--json/-silent) & API yedekleri
 │   ├── infrastructure.md                   # Arketip 1: Yapısal / Teknik (DNS, RDAP, CT, Web)
 │   ├── selectors-and-people.md             # Arketip 2: Belirsiz / Kimlik (Handle, Profil, Eşleştirme)
 │   ├── media-and-location.md               # Arketip 3: Görsel / Bağlamsal (Medya, Geolocation, Chronolocation)
@@ -33,6 +36,7 @@ AI agent'lar için tasarlanmış, **odaktan bağımsız (focus-agnostic) saf ski
 ## Dokümantasyon
 
 - [Mimari ve Tasarım Kaydı (ARCHITECTURE.md)](docs/ARCHITECTURE.md) — REA karşılaştırması, 3 zıt arketipli dikey dilim stratejisi, Faz 2 genişleme yol haritası ve ileride CLI/MCP'ye geçiş yolu.
+- [Opsiyonel Yerel Araçlar Rehberi (LOCAL-TOOLS.md)](docs/LOCAL-TOOLS.md) — Bring-Your-Own-Tools Kademe 1–3 kurulum komutları (Windows/macOS/Linux) ve `check_tools.py` kontrolü.
 - [Canlı Doğrulama Raporu (VALIDATION.md)](docs/VALIDATION.md) — 6 gerçek, kamuya açık OSINT vakası (altyapı, kimlik, kör görsel konum/zaman, ABD/UK kurumsal sicilleri ve 25 yıllık web arşivi adli analizi) üzerinde canlı ajan testleri ve v0.1.0 → v0.4.1 iyileştirmeleri.
 - [Proje Değerlendirmesi ve Eksik Analizi (REVIEW.md)](docs/REVIEW.md) — Amaçlananlar vs. yapılanlar karşılaştırması ve satır-satır denetim bulguları.
 - [Kaynak ve Yetenek Odaklı Yapılacaklar Listesi (TODO.md)](docs/TODO.md) — AI'ı kısıtlamadan kullanabileceği somut açık kaynakları, ücretsiz API uç noktalarını ve araçları genişleten önceliklendirilmiş iş listesi.
