@@ -9,7 +9,7 @@ description: >-
   auditing unknowns from publicly accessible evidence. Skip for private internal
   codebase analysis or tasks requiring unauthorized access.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # OSINT Investigation Framework
@@ -69,9 +69,10 @@ load unrelated modules.
 | Full structured investigation deliverable | [resources/report-template.md](resources/report-template.md) |
 
 *(Note: Skip `infrastructure.md` when only historical page/archive recovery is
-needed without DNS/RDAP/CT/hosting analysis. Skip `pivot-and-workflows.md` for
-single-archetype tasks or when the user already supplied fixed questions rather
-than open-ended multi-hop exploration.)*
+needed without DNS/RDAP/CT/hosting analysis, and skip `organizations.md` when
+only comparing first-party web legal notices without statutory registry checks.
+Skip `pivot-and-workflows.md` for single-archetype tasks or when the user
+already supplied fixed questions rather than open-ended multi-hop exploration.)*
 
 For domains not yet covered by a dedicated module (such as crypto ledgers,
 aviation/maritime telemetry, or jurisdiction-specific portals), apply the core

@@ -34,10 +34,11 @@ Before downloading raw HTML snapshots, map the capture distribution cheaply:
   - Bound scope with `matchType=exact|prefix|host|domain`, `from=YYYYMMDD`,
     `to=YYYYMMDD`, `filter=statuscode:200` (or inspect `3xx`/`4xx` separately
     to detect redirect/deletion dates), and `fl=timestamp,original,statuscode,mimetype,digest,length`.
-  - **Deduplicate unchanged captures:** Use `collapse=digest` (exact content
-    hash changes) or `collapse=timestamp:6` (monthly sampling) to avoid
-    downloading hundreds of identical pages and to pinpoint **exact edit
-    boundaries**.
+  - **Deduplicate unchanged captures & handle revisits:** Use `collapse=digest`
+    (exact content hash changes) or `collapse=timestamp:6` (monthly sampling) to
+    pinpoint **exact edit boundaries**. Add `filter=!mimetype:warc/revisit` when
+    tracking status-code transitions (`warc/revisit` rows report `statuscode=-`
+    and can mask whether the capture was `200` or `301`).
   - **Summary-first rule:** On high-volume sites, inspect capture counts, date
     span, status-code transitions, and unique `digest` transitions before
     fetching full snapshots.
@@ -48,15 +49,25 @@ Before downloading raw HTML snapshots, map the capture distribution cheaply:
   throttles.
 
 ### Step 2 — Retrieve Unmodified Raw Content (`A3 (of A2)`)
-- **Prefer raw replay (`id_` modifier):** In Wayback Machine, fetch
+- **Prefer raw replay (`id_` modifier) & inspect `X-Archive-Orig-*` headers:**
+  In Wayback Machine, fetch
   `https://web.archive.org/web/<YYYYMMDDhhmmss>id_/<original_url>` instead of
   the default toolbar URL. The `id_` flag returns unmodified archived bytes
-  without Wayback's banner injection or rewritten outbound `href` links
-  (critical when extracting verbatim URLs, tracking IDs, legal footers, or
-  file hashes).
-- **Check exact redirect chains and status codes:** Inspect `301`/`302`
-  captures separately from `200` captures; a sudden shift from `200` to `301`
-  or parked-page HTML often marks a domain migration, rebrand, or sale.
+  without Wayback's banner injection or rewritten outbound HTML links.
+  - **Decompress raw gzip payloads:** Wayback `id_` frequently serves raw
+    `gzip`-compressed bytes (`Content-Encoding: gzip`, magic `\x1f\x8b`); use
+    `curl --compressed` or inspect/decompress before parsing so raw HTML is not
+    misread as empty/garbled.
+  - **Capture `X-Archive-Orig-*` headers:** Log `X-Archive-Orig-Server`,
+    `X-Archive-Orig-X-Powered-By`, `X-Archive-Orig-Via`, `X-Archive-Orig-CF-Ray`,
+    `X-Archive-Orig-X-GitHub-Request-Id`, `X-Archive-Orig-Content-Security-Policy`,
+    and `Memento-Datetime` — these are primary infrastructure-migration proofs.
+- **Check exact redirect chains (disable auto-redirect):** Inspect `301`/`302`
+  captures separately with auto-redirects disabled. Even with `id_`, Wayback
+  rewrites `Location:` to `/web/<ts>id_/<target>` and inserts `302` timestamp-
+  resolution hops; distinguish Wayback's `302` lookup hops from origin redirect
+  headers (`X-Archive-Orig-Location`). A shift from `200` to `301` or parked
+  HTML often marks a migration, rebrand, or sale.
 - **Preserve capture provenance:** Always log the exact archive URL, verbatim
   `original` URL (HTTP vs. HTTPS, apex vs. `www`, trailing slash/query), HTTP
   status code, and capture UTC timestamp.
@@ -132,14 +143,16 @@ When HTML archives are sparse, incomplete, or excluded:
 
 ## 5. Access-Wall and Dead-End Fallbacks
 
-- **Wayback CDX API returns `503`, `429`, or times out:**
-  1. Narrow the query (`from`/`to` year range, `limit`, `collapse=timestamp:6`,
+- **Wayback CDX / replay returns `503`, `429`, timeouts, or TCP connection refusals:**
+  1. **Pace requests sequentially** (~1–2s spacing) — concurrent bursts against
+     `web.archive.org` frequently trigger immediate TCP connection refusals.
+  2. Narrow the query (`from`/`to` year range, `limit`, `collapse=timestamp:6`,
      exact URL instead of wide wildcard `domain` match).
-  2. Fall back to the lightweight Wayback Availability API
+  3. Fall back to the lightweight Wayback Availability API
      (`https://archive.org/wayback/available?url=...&timestamp=YYYYMMDD`).
-  3. Pivot to **Common Crawl CDX Index** (`index.commoncrawl.org/collinfo.json`
-     → latest/relevant crawl index), Memento TimeMaps, or open search-engine
-     quotes of distinctive text/URLs.
+  4. Pivot to **Common Crawl CDX Index** (`index.commoncrawl.org/collinfo.json`
+     — if one slice returns `502`/`504`, try adjacent `CC-MAIN-*` crawl IDs),
+     Memento TimeMaps, or open search-engine quotes of distinctive text/URLs.
 - **Wayback returns `403` / URL excluded from archive:**
   - Log as `Blocked (archive exclusion)`. Pivot to Common Crawl, archive.today,
     Perma.cc, national web archives, third-party quoting articles/RSS mirrors,

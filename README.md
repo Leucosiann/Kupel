@@ -35,7 +35,7 @@ Most OSINT prompts degrade into bloated tool/bookmark lists or hallucinated gues
 ## Documentation
 
 - [Architecture & Design Record](docs/ARCHITECTURE.md) — REA comparison, vertical-slice design, Phase 2 extension roadmap, and optional future CLI/MCP graduation path.
-- [Live Validation Report](docs/VALIDATION.md) — Empirical agent evaluations across 5 real OSINT scenarios (US & UK jurisdictions, blind geolocation, and corporate/charity ecosystems) and exact v0.1.0 → v0.3.1 refinements.
+- [Live Validation Report](docs/VALIDATION.md) — Empirical agent evaluations across 6 real OSINT scenarios (infrastructure, identity, blind geolocation, US & UK corporate/charity registries, and 25-year web archive forensics) and exact v0.1.0 → v0.4.1 refinements.
 - [Türkçe Özet ve Rehber](README.tr.md) — Turkish overview of the architecture, usage, and extension path.
 
 ## Using the Skill

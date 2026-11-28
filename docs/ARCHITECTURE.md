@@ -81,7 +81,7 @@ Once the core skeleton is empirically validated on live exercises, additional mu
 | Planned Family | Status | Archetype Alignment | Core Scope |
 | :--- | :---: | :--- | :--- |
 | `organizations` | **Implemented (`v0.3.1`)** | Structural + Identity | Corporate/nonprofit registries, filings, officers/PSC/UBO, trademarks/patents, procurement, sanctions/PEP |
-| `archives-historical` | **Implemented (`v0.4.0`)** | Structural + Provenance | Deep archival diffing, Wayback/CDX (`id_` raw replay), Common Crawl, historical DNS/CT/continuity timelines |
+| `archives-historical` | **Implemented (`v0.4.1`)** | Structural + Provenance | Deep archival diffing, Wayback/CDX (`id_` raw replay, `X-Archive-Orig-*`), Common Crawl, historical DNS/CT/continuity timelines |
 | `financial-crypto` | Planned | Structural + Graph | Public blockchain ledgers, address clustering/tagging, exchange/bridge pivots, public grants/filings |
 | `transport-telemetry` | Planned | Structural + Geospatial | Aviation (ADS-B, tail/ICAO hex registries), Maritime (AIS, MMSI/IMO, port calls), rail/logistics |
 | `regional-registries` | Planned | Pluggable Locale Packs | Jurisdiction-specific open registries, transliteration/script variants, local naming & ID conventions |
