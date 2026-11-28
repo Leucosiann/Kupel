@@ -34,7 +34,8 @@ AI agent'lar için tasarlanmış, **odaktan bağımsız (focus-agnostic) saf ski
 
 - [Mimari ve Tasarım Kaydı (ARCHITECTURE.md)](docs/ARCHITECTURE.md) — REA karşılaştırması, 3 zıt arketipli dikey dilim stratejisi, Faz 2 genişleme yol haritası ve ileride CLI/MCP'ye geçiş yolu.
 - [Canlı Doğrulama Raporu (VALIDATION.md)](docs/VALIDATION.md) — 6 gerçek, kamuya açık OSINT vakası (altyapı, kimlik, kör görsel konum/zaman, ABD/UK kurumsal sicilleri ve 25 yıllık web arşivi adli analizi) üzerinde canlı ajan testleri ve v0.1.0 → v0.4.1 iyileştirmeleri.
-- [Proje Değerlendirmesi ve Eksik Analizi (REVIEW.md)](docs/REVIEW.md) — Amaçlananlar vs. yapılanlar karşılaştırması, satır-satır denetim bulguları ve gerekçeli geliştirme yol haritası.
+- [Proje Değerlendirmesi ve Eksik Analizi (REVIEW.md)](docs/REVIEW.md) — Amaçlananlar vs. yapılanlar karşılaştırması ve satır-satır denetim bulguları.
+- [Kaynak ve Yetenek Odaklı Yapılacaklar Listesi (TODO.md)](docs/TODO.md) — AI'ı kısıtlamadan kullanabileceği somut açık kaynakları, ücretsiz API uç noktalarını ve araçları genişleten önceliklendirilmiş iş listesi.
 
 ## Yeni Kategori Aileleri Nasıl Eklenir?
 

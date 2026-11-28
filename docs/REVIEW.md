@@ -4,6 +4,8 @@
 - **İncelenen Sürüm:** `v0.4.1` (Commit `a41f303`)
 - **Kapsam:** Başlangıç hedefleri ile mevcut uygulamanın karşılaştırılması, satır-satır iç tutarlılık denetimi, metodolojik/operasyonel boşluklar ve gerekçeli geliştirme önerileri.
 
+> **Stratejik Yönelim Notu:** Bu değerlendirmenin çıktısı olarak hazırlanan aksiyon planı ([TODO.md](TODO.md)), **AI'ı kurallarla kısıtlama değil; doğrudan kullanabileceği açık kaynakları, API uç noktalarını ve araçları vererek yetenek alanını genişletme** ilkesine göre yapılandırılmıştır.
+
 ---
 
 ## 1. Amaçlananlar vs. Yapılanlar (Hedef–Gerçekleşme Matrisi)

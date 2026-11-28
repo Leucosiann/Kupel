@@ -36,7 +36,8 @@ Most OSINT prompts degrade into bloated tool/bookmark lists or hallucinated gues
 
 - [Architecture & Design Record](docs/ARCHITECTURE.md) — REA comparison, vertical-slice design, Phase 2 extension roadmap, and optional future CLI/MCP graduation path.
 - [Live Validation Report](docs/VALIDATION.md) — Empirical agent evaluations across 6 real OSINT scenarios (infrastructure, identity, blind geolocation, US & UK corporate/charity registries, and 25-year web archive forensics) and exact v0.1.0 → v0.4.1 refinements.
-- [Project Review & Gap Analysis (TR)](docs/REVIEW.md) — Comparison of project goals vs. current implementation, line-by-line audit findings, and prioritized roadmap with rationale.
+- [Project Review & Gap Analysis (TR)](docs/REVIEW.md) — Comparison of project goals vs. current implementation, line-by-line audit findings, and gap analysis.
+- [Capability & Source Roadmap / TODO (TR)](docs/TODO.md) — Actionable TODO list focused on expanding concrete APIs, open sources, and tools available to the LLM without over-restricting it.
 - [Türkçe Özet ve Rehber](README.tr.md) — Turkish overview of the architecture, usage, and extension path.
 
 ## Using the Skill
