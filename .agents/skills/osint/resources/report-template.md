@@ -28,7 +28,7 @@ focused questions, a shorter inline summary using the same epistemic labels
 ## 3. Analytical Conclusions & Entity/Pivot Links (Inferred / Resolved)
 
 - **<Conclusion>** (`Inferred` — *Probable* / *Candidate*): <Reasoning tying `[E#]` + `[E#]`; note any counter-evidence checked>.
-- *(Optional for multi-entity tasks — include a compact **Entity Resolution Matrix** table with columns: Target Entity | Tie Strength Tier | Supporting `[E#]` | Contradiction Check | Verdict (`Confirmed Same Entity` / `Probable` / `Unresolved` / `Confirmed Distinct`) — and a **Blocker / Fallback Matrix** when multiple access walls occur.)*
+- *(Optional for multi-entity tasks — include a compact **Entity Resolution Matrix** table with columns: Target Entity | Tie Strength Tier | Supporting `[E#]` | Contradiction Check | Verdict (`Confirmed Same Entity` / `Confirmed Related Entities` / `Probable` / `Unresolved` / `Confirmed Distinct`) — and a **Blocker / Fallback Matrix** when multiple access walls occur.)*
 
 ## 4. Evidence Ledger
 

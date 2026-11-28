@@ -9,31 +9,38 @@ description: >-
   auditing unknowns from publicly accessible evidence. Skip for private internal
   codebase analysis or tasks requiring unauthorized access.
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
 ---
 
 # OSINT Investigation Framework
 
-Use this skill whenever conclusions depend on publicly accessible open-source
-evidence across technical, identity, organizational, media, archival, or
-geospatial sources. Respond in the user's language while preserving verbatim
-source spellings, identifiers, URLs, and technical terms.
+Use this skill whenever conclusions depend on open-source evidence across
+technical, identity, organizational, archival, media, or geospatial sources.
+Its job is to **expand what you can query and combine**—surfacing high-signal
+public APIs, protocols, datasets, search patterns, and local tools—while
+keeping observations, inferences, and unknowns clearly separated. Respond in
+the user's language while preserving verbatim source spellings, identifiers,
+URLs, and technical terms.
 
-## Operational Boundaries
+## Tool Discovery & Operating Principles
 
-- **Passive and lawful first.** Collect only from publicly accessible sources
-  and standard protocol queries (DNS, RDAP, CT logs, public HTTP, archives,
-  search engines, public registries). Do not interact with human targets, create
-  sockpuppet accounts, probe private/authenticated surfaces, or perform
-  intrusive active scanning unless explicitly authorized in scope.
-- **Never bypass controls.** Do not defeat login walls, paywalls, CAPTCHAs,
-  rate limits, or access controls. Record the blocker as a bounded `Blocked`
-  coverage limit and pivot passively via the Fallback Ladder.
+- **Use every available capability.** Before falling back to generic web search,
+  leverage what the environment offers: direct HTTP/JSON API calls (`python`,
+  `curl`), protocol utilities (`dig`/`Resolve-DnsName`, `whois`, `openssl`),
+  local media/forensic tools (`exiftool`, `ffprobe`, `pypdf`, `tesseract`,
+  `yt-dlp`), installed OSINT CLIs (`subfinder`, `httpx`, `amass`, `maigret`,
+  `sherlock`, `whatweb`, `nuclei`), web search, or browser inspection when
+  appropriate. If a specialized CLI is absent, hit the equivalent public API
+  directly.
+- **Match the user's scope.** Default to passive, unauthenticated open-source
+  collection (DNS, RDAP, CT logs, public APIs, archives, registries, search);
+  only run intrusive/active probing or interact with targets when explicitly
+  part of the user's authorized scope.
+- **Handle gates gracefully.** Do not bypass login walls, paywalls, CAPTCHAs,
+  or access controls. Log the blocker (`Blocked`) and pivot immediately to open
+  alternative sources via the Fallback Ladder.
 - **No fabrication.** Never invent URLs, DNS records, coordinates, timestamps,
   or tool results. If a source cannot be fetched or verified, mark it `Unknown`.
-- **Minimize target exposure.** Keep queries targeted; avoid leaking sensitive
-  investigation context into third-party public search logs or scanners when a
-  local or direct passive lookup answers the question.
 
 ## First-Contact Seed Triage
 
@@ -88,9 +95,9 @@ loop and epistemic rules here plus [references/epistemics-and-verification.md](r
    summarize counts and patterns before drilling into specific items.
 3. **Log Evidence:** Assign sequential tags (`[E1]`, `[E2]`, ...) with exact
    source, UTC observation date/time, authority tier (`A1`–`A5`), and coverage.
-4. **Pivot Deliberately:** Follow only leads that answer an open question. Set
-   a depth bound (default: 2 hops from seed) so investigations do not drift
-   into unrelated entities. Keep observed links distinct from inferred links.
+4. **Pivot Deliberately:** Follow leads as deep as the open questions require,
+   avoiding drift into unrelated entities. Keep observed links distinct from
+   inferred links so multi-hop chains stay traceable.
 5. **Handle Dead Ends Passively:** When a source returns a login wall, 404,
    redacted WHOIS, CDN IP, rate limit, or zero hits, record the coverage limit
    and apply the Fallback Ladder in

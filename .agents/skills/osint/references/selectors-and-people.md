@@ -103,7 +103,8 @@ Before merging any two candidate accounts `A` and `B`, explicitly test BOTH:
 
 Assign an explicit verdict from
 [epistemics-and-verification.md](epistemics-and-verification.md#entity-resolution-verdicts):
-`Confirmed Same Entity` | `Probable Same Entity` | `Unresolved / Candidate` |
+`Confirmed Same Entity` | `Confirmed Related Entities` |
+`Probable Same Entity` | `Unresolved / Candidate` |
 `Confirmed Distinct Entities`.
 
 ---

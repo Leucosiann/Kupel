@@ -83,7 +83,8 @@ belong to the same underlying actor.
    geographies/roles, impersonation/parody markers, recycled handles).
 5. **Deliver an explicit verdict** using
    [epistemics-and-verification.md](epistemics-and-verification.md#4-entity-resolution-framework):
-   `Confirmed Same Entity` | `Probable Same Entity` | `Unresolved / Candidate` |
+   `Confirmed Same Entity` | `Confirmed Related Entities` |
+   `Probable Same Entity` | `Unresolved / Candidate` |
    `Confirmed Distinct Entities`, citing both supporting and contradicting `[E#]`.
 
 ---
