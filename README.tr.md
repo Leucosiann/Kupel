@@ -1,0 +1,42 @@
+# OSINT Araştırma Skill'i
+
+AI agent'lar için tasarlanmış, **odaktan bağımsız (focus-agnostic) saf skill** tabanlı Açık Kaynak İstihbaratı (OSINT) araştırma iskeleti. Kavramsal omurgasını [REA (`morluto/rea`)](https://github.com/morluto/rea) projesinin kanıt ve modülerlik disiplininden alır; ağır CLI/MCP yazılım katmanı eklemeden önce **saf skill olarak gerçek vakalarda çalışan temiz bir çekirdek** kurmayı hedefler.
+
+## Neden Klasik OSINT Listelerinden Farklı?
+
+- **İlk Temas Triyajı (First-Contact Triage):** Masaya konulan ham ipucunu (domain, kullanıcı adı, ekran görüntüsü, fotoğraf, kurum adı) körlemesine aramaya atlamadan önce gözlemlenebilir parçalara ayırır ve doğru modüllere yönlendirir.
+- **4'lü Epistemik Ayrım:** **Gözlem (`Observed`)**, **Türetme (`Derived`)**, **Çıkarım (`Inferred`)** ve **Bilinmez (`Unknown`)** katmanlarını kesin biçimde ayırır; her bulgu `[E#]` etiketi ve UTC zaman damgasıyla izlenir.
+- **5 Seviyeli Kaynak Otoritesi (`A1`–`A5`):** Resmi protokol/sicilleri (`A1`), birincil yayınları (`A2`), arşivleri (`A3`), ikincil derleyici/aynaları (`A4`) ve doğrulanmamış paylaşımları (`A5`) birbirinden ayırır; döngüsel habercilik (*citogenesis*) ve AI arama özeti halüsinasyonlarına karşı koruma içerir.
+- **Kapsam ≠ Yokluk:** `Partial`, `Blocked` veya `Not Checked` kapsam hiçbir zaman yokluk kanıtı sayılmaz.
+- **Katı Kimlik Eşleştirme (Entity Resolution):** İsim/kullanıcı adı çakışmalarını, tek yönlü taklit hesapları ve çok-kiracılı CDN/PaaS sertifikalarını kesin bağlarla karıştırmaz.
+- **Erişim Engeli Yedek Merdiveni (Fallback Ladder):** Login duvarı, paywall, WAF veya CAPTCHA asla aşılmaya çalışılmaz; engel `Blocked` olarak kaydedilir ve yasal/pasif alternatif pivotlara geçilir.
+- **Aşamalı Yükleme (Progressive Disclosure):** Kısa ana `SKILL.md` (<150 satır) sadece gereken `references/*.md` dosyasını okutur.
+
+## Dizin Yapısı
+
+```text
+.agents/skills/osint/
+├── SKILL.md                                # Giriş noktası: sınırlar, triyaj, döngü, yönlendirme
+├── references/
+│   ├── epistemics-and-verification.md      # Epistemoloji, otorite, entity resolution, fallback
+│   ├── pivot-and-workflows.md              # Çapraz pivot matrisi + 5 odaksız workflow
+│   ├── infrastructure.md                   # Arketip 1: Yapısal / Teknik (DNS, RDAP, CT, Web)
+│   ├── selectors-and-people.md             # Arketip 2: Belirsiz / Kimlik (Handle, Profil, Eşleştirme)
+│   └── media-and-location.md               # Arketip 3: Görsel / Bağlamsal (Medya, Geolocation, Chronolocation)
+└── resources/
+    ├── module-template.md                  # Faz 2 yeni aileler için standart modül şablonu
+    └── report-template.md                  # Kompakt kanıt ve bilinmezler raporu şablonu
+```
+
+## Dokümantasyon
+
+- [Mimari ve Tasarım Kaydı (ARCHITECTURE.md)](docs/ARCHITECTURE.md) — REA karşılaştırması, 3 zıt arketipli dikey dilim stratejisi, Faz 2 genişleme yol haritası ve ileride CLI/MCP'ye geçiş yolu.
+- [Canlı Doğrulama Raporu (VALIDATION.md)](docs/VALIDATION.md) — 4 gerçek, kamuya açık OSINT vakası (özel modülü olmayan kurumsal sicil testi dahil) üzerinde yapılan canlı ajan testleri, yakalanan hatalar ve v0.1.0 → v0.2.0 iyileştirmeleri.
+
+## Yeni Kategori Aileleri Nasıl Eklenir?
+
+Çekirdek iskelet doğrulandıktan sonra yeni aileler (`organizations`, `archives-historical`, `financial-crypto`, `transport-telemetry`, `regional-registries`) tek bir standart akışla eklenir:
+1. `.agents/skills/osint/resources/module-template.md` şablonunu kopyalayıp `.agents/skills/osint/references/<aile>.md` dosyasını oluştur.
+2. `.agents/skills/osint/SKILL.md` yönlendirme tablosuna tek satır ekle.
+3. `.agents/skills/osint/references/pivot-and-workflows.md` pivot matrisine çapraz bağlantıları ekle.
+4. En az bir gerçek, kamuya açık test vakasında canlı doğrulama yap.

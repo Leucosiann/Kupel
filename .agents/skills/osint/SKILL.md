@@ -1,0 +1,142 @@
+---
+name: osint
+description: >-
+  Conduct focus-agnostic Open-Source Intelligence (OSINT) investigations across
+  technical infrastructure, digital selectors and public personas, media, documents,
+  and geolocation. Use when verifying claims, mapping public footprints, pivoting
+  between open-source leads, correlating entities, or auditing unknowns from
+  publicly accessible evidence. Skip for private internal codebase analysis or
+  tasks requiring unauthorized access.
+metadata:
+  version: "0.2.0"
+---
+
+# OSINT Investigation Framework
+
+Use this skill whenever conclusions depend on publicly accessible open-source
+evidence across technical, identity, organizational, media, archival, or
+geospatial sources. Respond in the user's language while preserving verbatim
+source spellings, identifiers, URLs, and technical terms.
+
+## Operational Boundaries
+
+- **Passive and lawful first.** Collect only from publicly accessible sources
+  and standard protocol queries (DNS, RDAP, CT logs, public HTTP, archives,
+  search engines, public registries). Do not interact with human targets, create
+  sockpuppet accounts, probe private/authenticated surfaces, or perform
+  intrusive active scanning unless explicitly authorized in scope.
+- **Never bypass controls.** Do not defeat login walls, paywalls, CAPTCHAs,
+  rate limits, or access controls. Record the blocker as a bounded `Blocked`
+  coverage limit and pivot passively via the Fallback Ladder.
+- **No fabrication.** Never invent URLs, DNS records, coordinates, timestamps,
+  or tool results. If a source cannot be fetched or verified, mark it `Unknown`.
+- **Minimize target exposure.** Keep queries targeted; avoid leaking sensitive
+  investigation context into third-party public search logs or scanners when a
+  local or direct passive lookup answers the question.
+
+## First-Contact Seed Triage
+
+Before running broad searches, inspect the raw seed the user supplied:
+
+1. **Extract literal observables.** Record exact spelling, format, casing,
+   timestamps, domains, handles, embedded text, or file metadata without
+   normalizing away information.
+2. **Recognize multi-layered seeds.** A single input often spans multiple
+   families (for example, a screenshot containing a social handle, a URL, and a
+   street sign). List every distinct lead separately before choosing probes.
+3. **Clarify ambiguity before guessing.** If the user says "investigate this
+   person/company" with only a common name and no disambiguating context, ask
+   or explicitly bound the search to candidate disambiguation instead of picking
+   one arbitrary match.
+4. **State the core questions.** Turn the request into a concise checklist of
+   verifiable questions and the evidence class each answer requires.
+
+## Route Only to Relevant References
+
+Read only the reference file(s) required by the current seed and task. Do not
+load unrelated modules.
+
+| Seed / Task | Read Reference |
+| :--- | :--- |
+| Domain, subdomain, DNS, RDAP/WHOIS, IP/ASN, TLS cert, HTTP/HTML, tracking ID, public repo, deep web-infra history | [references/infrastructure.md](references/infrastructure.md) |
+| Username/handle, email, phone format, public profile, bio, social network, person attribution | [references/selectors-and-people.md](references/selectors-and-people.md) |
+| Image, video, audio, document metadata (PDF/Office), reverse visual search, geolocation, chronolocation | [references/media-and-location.md](references/media-and-location.md) |
+| Entity merging/disambiguation, conflicting sources, access-wall fallbacks, authority disputes, or full evidence reports | [references/epistemics-and-verification.md](references/epistemics-and-verification.md) |
+| Multi-hop pivoting across ≥2 archetypes or optional structured playbooks (`triage`, `map`, `resolve`, `verify`, `compare`) | [references/pivot-and-workflows.md](references/pivot-and-workflows.md) |
+| Full structured investigation deliverable | [resources/report-template.md](resources/report-template.md) |
+
+*(Note: A lightweight Wayback snapshot check during media or selector work does
+not require loading `infrastructure.md` unless DNS, RDAP, CT, or hosting
+analysis is needed. Skip `pivot-and-workflows.md` for single-archetype tasks or
+when the user already supplied fixed questions rather than open-ended multi-hop
+exploration.)*
+
+For domains not yet covered by a dedicated module (such as corporate registries,
+crypto ledgers, or aviation/maritime telemetry), apply the core loop and
+epistemic rules here plus [references/epistemics-and-verification.md](references/epistemics-and-verification.md).
+
+## Core Investigation Loop
+
+1. **Frame:** Convert the request into 1–5 concrete questions with clear
+   stopping criteria.
+2. **Triage (Summary-First):** Run the highest-signal, lowest-noise passive
+   lookup first (direct protocol query, exact-match search, or visual
+   decomposition). For large results (hundreds of subdomains, certs, or posts),
+   summarize counts and patterns before drilling into specific items.
+3. **Log Evidence:** Assign sequential tags (`[E1]`, `[E2]`, ...) with exact
+   source, UTC observation date/time, authority tier (`A1`–`A5`), and coverage.
+4. **Pivot Deliberately:** Follow only leads that answer an open question. Set
+   a depth bound (default: 2 hops from seed) so investigations do not drift
+   into unrelated entities. Keep observed links distinct from inferred links.
+5. **Handle Dead Ends Passively:** When a source returns a login wall, 404,
+   redacted WHOIS, CDN IP, rate limit, or zero hits, record the coverage limit
+   and apply the Fallback Ladder in
+   [references/epistemics-and-verification.md](references/epistemics-and-verification.md#6-access-wall-and-dead-end-fallback-ladder).
+6. **Verify and Corroborate:** Cross-check key conclusions against at least one
+   independent source (watch for circular reporting where multiple sites copy
+   the same origin). Actively look for contradicting facts before concluding.
+7. **Audit Unknowns and Report:** Revisit every initial question. Mark each as
+   **Answered**, **Partially Answered**, or **Unresolved**. Surface remaining
+   unknowns, blockers, and contradictions explicitly.
+
+## Non-Negotiable Epistemic Rules
+
+Every factual claim in an investigation must respect these four rules (full
+definitions in [references/epistemics-and-verification.md](references/epistemics-and-verification.md)):
+
+1. **Separate 4 epistemic states:**
+   - **Observed:** Directly seen in a primary/fetched record (`[E1]`).
+   - **Derived:** Deterministically parsed or computed from an observation
+     (e.g., EXIF extraction, IP-to-ASN mapping, shadow azimuth calculation).
+   - **Inferred:** Correlated hypothesis across records (must state the logic
+     and confidence basis).
+   - **Unknown:** Unobserved, blocked, ambiguous, or contradictory.
+2. **Grade source authority (`A1`–`A5`):**
+   - `A1` Authoritative protocol / official registry (DNS, RDAP, CT logs, court/corp registry)
+   - `A2` Primary first-party publication (official site, official repo, direct original media)
+   - `A3` Preserved historical snapshot (Wayback Machine, archive services, historical DNS/CT)
+   - `A4` Secondary / aggregator / reputable reporting (news, search snippets, third-party enrichers)
+   - `A5` Unverified / user-generated / repost without clear provenance
+3. **Coverage ≠ Absence:**
+   `Partial`, `Blocked`, or `Not Checked` coverage **never** proves something
+   does not exist. State bounded negative findings accurately (e.g., *"No
+   matching record observed in crt.sh query on 2026-11-28"* rather than *"No
+   subdomains exist"*).
+4. **Never auto-merge identities on weak overlap:**
+   Matching names, common handles, shared CDNs/IPs, or similar bios are
+   **candidates**, not proof of shared identity. Apply the Entity Resolution
+   criteria in [references/epistemics-and-verification.md](references/epistemics-and-verification.md#4-entity-resolution-framework).
+5. **Respect temporal volatility:**
+   Live web data changes or disappears. Record UTC dates on observations and
+   never state a historical archive or cached snippet as current live state
+   without verifying it live.
+
+## Reporting Standard
+
+- For **focused single-question tasks**, deliver a concise answer organized by:
+  **Direct Answer** (with epistemic status), **Supporting Evidence (`[E#]`)**,
+  and **Limitations / Unknowns**.
+- For **multi-hop or broad investigations**, use
+  [resources/report-template.md](resources/report-template.md).
+- Keep observed facts, inferences, and unresolved gaps visibly separated in
+  every deliverable. Never present an incomplete investigation as exhaustive.

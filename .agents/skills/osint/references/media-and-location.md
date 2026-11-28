@@ -1,0 +1,207 @@
+# Media, Documents, and Location Module (Archetype: Visual / Contextual)
+
+Load this module when the seed or pivot involves photographs, screenshots,
+videos, audio, documents (PDF, Office files), reverse visual search, media
+provenance/verification, geolocation, or chronolocation.
+
+> **Core Discipline:** Visual and geospatial OSINT is **iterative and
+> hypothesis-driven**, not a single lookup. Always **decompose the artifact
+> first**, form testable geographic/temporal hypotheses, and **triangulate
+> independent landmarks** before claiming an exact location or date.
+
+---
+
+## 1. Seed Triggers and Core Questions
+
+**Typical seeds:** Local or linked image, video clip or keyframe, screenshot of
+a post/map/app, PDF or Office document, satellite/street imagery, or a claim
+tied to a visual artifact ("Where/when was this taken? Is this footage genuine?").
+
+**Core questions answered:**
+- What is the artifact's provenance (earliest observable appearance, original publisher, edits/re-uploads)?
+- What verifiable metadata exists (EXIF, XMP, container streams, PDF/Office properties)?
+- **Where** was it captured (Geolocation — from macro region down to triangulated coordinates)?
+- **When** was it captured (Chronolocation — lower/upper date bounds, season, sun/weather time window)?
+- Are there signs of manipulation, repurposing (old media used for a new event), mirroring, or synthetic/AI generation?
+
+---
+
+## 2. Analysis Workflow
+
+### Phase A — File & Metadata Inspection (When Local File Is Available)
+1. **Record file identity:** Filename, size, SHA-256 hash, format/container.
+2. **Extract metadata passively** (e.g., EXIF/XMP/IPTC for images, stream/atom
+   tags for video, PDF `/Info` & XMP or Office `docProps/core.xml` for
+   documents):
+   - Camera make/model, lens, focal length, software/editor tags, timestamps
+     (`DateTimeOriginal`, `ModifyDate`, timezone offsets), GPS tags, PDF
+     author/creator/producer/embedded font or file paths.
+3. **Evaluate metadata skepticism:**
+   - Most social platforms (X, Instagram, WhatsApp, Facebook, Telegram compressed)
+     **strip EXIF automatically**. Missing EXIF is normal, not proof of tampering.
+   - EXIF and document properties are **easily edited or inherited from templates**;
+     treat metadata as a **lead (`Derived`)** that still needs visual/contextual
+     corroboration (`A2`/`A1`) before concluding location or authorship.
+
+### Phase B — Systematic Visual Decomposition (BEFORE Searching)
+Scan the image or video keyframes systematically and list **literal observed
+features** without jumping to conclusions:
+
+| Dimension | Concrete Visual Clues to Extract |
+| :--- | :--- |
+| **Text & Script** | Language, alphabet/diacritics, shop signs, street names, slogans, phone number formats, domain URLs, watermark/logo text |
+| **Transport & Roads** | Driving side (left vs. right), license plate shape/color/bands, road markings/colors, crosswalk style, traffic lights, transit/bus/taxi livery |
+| **Infrastructure** | Utility pole material/crossarms, street lamps, bollards, fire hydrants, mailbox/trash bin design, pedestrian signs |
+| **Architecture** | Roof styles/tiles, window shutters/frames, balcony railings, masonry/concrete patterns, religious structures, distinctive skyline towers |
+| **Environment & Terrain** | Coastline/river/mountain profile, soil color, vegetation species (palm, pine, birch, olive), elevation/horizon shape |
+| **Lighting & Weather** | Shadow direction & length, sun altitude, cloud cover, wet/snowy surfaces, clothing weight, foliage season |
+| **People, Uniforms & Brands** | Local chain stores, bank/telecom logos, emergency/municipal uniforms, flags, electrical outlet types (indoors) |
+
+*Video tip:* Extract multiple distinct keyframes (establishing wide shot, panning
+turns, background signs, reflections, audio cues like sirens/accents/announcements).
+
+### Phase C — Provenance & Reverse Visual Search
+1. **Check mirroring/cropping first:** Look at text, steering-wheel side, watch
+   or button placement, and famous asymmetric landmarks; flip mentally or locally
+   if mirrored.
+2. **Run targeted reverse searches:**
+   - **Full-frame search:** Find exact reposts, news articles, stock photos, or
+     earlier uploads to establish **earliest observable publication date**
+     (this sets a hard *upper bound* on capture date!).
+   - **Cropped landmark/object search:** Crop tightly around a distinctive
+     building, statue, mountain skyline, storefront sign, or unusual logo —
+     excluding foreground people, watermarks, and generic sky/road.
+3. **Trace upstream to origin:** Compare resolution, aspect ratio, watermarks,
+   and timestamps across hits. Higher resolution and wider framing typically
+   indicate closer proximity to the original source (`A2`). Flag recycled old
+   media presented with a misleading new caption immediately.
+
+### Phase D — Geolocation Funnel (Macro → Meso → Micro → Triangulation)
+Narrow systematically from broad region to exact viewpoint:
+
+1. **Macro (Hemisphere / Country):** Combine script/language, driving side,
+   license plate style, road signage standards, electrical/utility style, and
+   climate/vegetation.
+2. **Meso (Region / City / Zone):** Pivot on observed text (business names,
+   phone area codes, transit branding, street signs), skyline/topography, or
+   spatial feature combinations (e.g., querying OpenStreetMap / Overpass for
+   *"curved bridge + mosque/church spire + rail line within 500m"*).
+3. **Micro (Exact Street & Camera Viewpoint):** Align the image against
+   satellite imagery and street-level views (Google Street View, Mapillary,
+   KartaView, Yandex/Bing/Apple/local street imagery). Check camera azimuth
+   (direction the photographer is facing), elevation (ground vs. balcony/drone),
+   and foreground-to-background parallax.
+4. **Triangulation Gate (Mandatory for Exact Coordinates):**
+   - To mark exact coordinates **Confirmed**, verify **≥3 independent matching
+     visual/geometric features** (e.g., building facade/window count + road
+     intersection angle + distant tower/ridge alignment + street furniture) in
+     consistent relative position from the estimated camera point.
+   - If only 1–2 features match or only the city/neighborhood is established,
+     **cap precision honestly** (e.g., *"Neighborhood-level Confirmed; exact
+     camera point Inferred/Unknown"*).
+
+### Phase E — Chronolocation (When Was It Captured?)
+Bound the capture window using independent lower and upper bounds:
+- **Upper bound (no later than):** Earliest verified online upload (`A2`/`A3`),
+  or buildings/signs visible in the frame that were later demolished/changed.
+- **Lower bound (no earlier than):** Newly constructed buildings, reopened
+  storefronts, dated posters/ads, car model release years, or software UI
+  versions visible in the frame (verify via historical Street View and
+  historical satellite imagery).
+- **Occlusion / parallax false-negative guard:** Never use the *non-visibility*
+  of a dated landmark (sculpture, sign, building) as an upper date bound unless
+  you verify the exact sightline from the camera position is unobstructed (not
+  occluded by columns, foreground objects, trees, or small lateral offset).
+- **Time-of-day window:** If exact location and approximate date are known,
+  use shadow direction (compass bearing relative to geographic North) and
+  shadow-to-object height ratio (sun azimuth/elevation geometry) to estimate
+  solar time, then cross-check historical local weather archives (cloud cover,
+  rain, snow, temperature) to confirm or rule out candidate dates.
+
+### Phase F — Manipulation and Synthetic Media Checks
+Check for common distortion/fabrication signals before endorsing authenticity:
+- **Context repurposing** (most common!): Real photo/video from another year or
+  country attached to a new caption.
+- **Visual inconsistencies:** Impossible shadow directions (two light sources
+  contradicting sunlight), cloned textures, warped repeating geometry, gibberish
+  micro-text on background signs, unnatural hands/reflections/wires.
+- **Important Epistemic Rule:** Visual "AI detectors" and single artifacts are
+  **unreliable (`Inferred` at best)**. Never declare authentic media "AI-generated"
+  or vice versa based solely on a detector score; corroborate with provenance
+  and concrete physical contradictions.
+
+---
+
+## 3. High-Value Pivot Outputs
+
+| Observed Fact in `media-and-location` | Pivot Target | Next Module |
+| :--- | :--- | :--- |
+| Domain/URL on a sign, screenshot address bar, watermark, or PDF link | Domain ownership, hosting, archives | [infrastructure.md](infrastructure.md) |
+| Social handle watermark, PDF author name, photographer credit, email on sign | Persona, cross-platform accounts | [selectors-and-people.md](selectors-and-people.md) |
+| Business/shop name + city identified on storefront | Local registry, official website, Google/OSM listing | Core loop / [infrastructure.md](infrastructure.md) |
+| Confirmed coordinates + date window | Satellite/Street View historical timeline, local news/weather records | [pivot-and-workflows.md](pivot-and-workflows.md) |
+
+---
+
+## 4. Common Traps and False Positives
+
+- **Franchise / Lookalike Architecture Trap:** Assuming a chain storefront,
+  generic Soviet/suburban apartment block, or standard highway sign is unique
+  without checking surrounding background geometry.
+- **Caption Anchoring:** Believing the filename, tweet text, or news headline
+  naming a city/date before checking whether the visual evidence actually
+  matches that place.
+- **Mirrored Image Misorientation:** Computing the wrong compass bearing or
+  country driving side because the image was horizontally flipped.
+- **Focal Length Illusion:** Telephoto lenses compress background distance
+  dramatically, making distant mountains/towers appear right behind foreground
+  buildings on a map.
+- **Stale Street View Mismatch:** Rejecting a correct location because a shop
+  sign changed between the Street View capture year and the photo year — check
+  permanent structural anchors (window spacing, rooflines, curbstones, poles)
+  and historical Street View timestamps!
+- **Reverse Search Zero Hits ≠ Original/Unique:** Cropped, filtered, rotated,
+  video-screenshot, or newly captured media often returns zero reverse search
+  matches even when widely posted elsewhere.
+
+---
+
+## 5. Access-Wall and Dead-End Fallbacks
+
+- **Reverse image search blocked or returns zero hits:**
+  1. Do NOT give up — pivot to **text-based visual clues** (transcribe any
+     partial storefront/street text, search unique logo/product/transit names
+     paired with language/region keywords).
+  2. Crop out foreground clutter and search isolated architectural landmarks or
+     signage separately.
+  3. Use spatial-feature search (OpenStreetMap / Overpass / satellite visual
+     scan along coastlines, rivers, or rail junctions).
+- **No Google Street View coverage in target country/area:**
+  - Fall back to Mapillary, KartaView, Yandex Panoramas, Baidu/Naver/Kakao
+    Maps (regional), Wikimedia Commons geotagged photos, Flickr/tourist photos,
+    real-estate listings, and YouTube dashcam/walking tours of the candidate
+    street.
+- **Low resolution / blurry text:**
+  - Read structural letter shapes + language frequency rather than guessing;
+    record uncertain characters explicitly with wildcards (`[?]`) and verify via
+    candidate matching on maps/directories. Never "hallucinate" illegible text!
+  - When blurry pixels match a multi-tier official `A2`/`A3` graphic (layout,
+    colors, logos, typography) across multiple independent elements, retain
+    `[?]` on the raw pixel observation while documenting the corroborated match
+    explicitly as high-confidence `Inferred` supported by the official `A2`/`A3`
+    template.
+- **Operational passive API fallbacks (when primary endpoints time out):**
+  - Overpass API timeout → OpenStreetMap v0.6 bbox REST API + Nominatim.
+  - Wayback CDX 503/timeout → Wayback Availability API (`/wayback/available`).
+  - YouTube full-page block/noise → YouTube oEmbed + `i.ytimg.com` thumbnails.
+
+---
+
+## 6. Verification Checklist
+
+Before finalizing media, document, or location findings:
+- [ ] Did I separate literal visual observations from geographic/temporal inferences?
+- [ ] For exact coordinates, did I verify **≥3 independent geometric/visual landmarks** from the estimated camera viewpoint?
+- [ ] Did I check whether the image/video could be mirrored, cropped, or repurposed from an earlier event?
+- [ ] Are EXIF/PDF metadata fields treated as corroborating leads rather than tamper-proof truth?
+- [ ] Does my precision level match my evidence (exact point vs. street vs. city vs. country)?
