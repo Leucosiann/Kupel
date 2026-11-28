@@ -3,13 +3,15 @@ name: osint
 description: >-
   Conduct focus-agnostic Open-Source Intelligence (OSINT) investigations across
   technical infrastructure, digital selectors and public personas, organizations
-  and corporate/charity registries, web archives and historical timelines, media,
-  documents, and geolocation. Use when verifying claims, mapping public
-  footprints, pivoting between open-source leads, correlating entities, or
-  auditing unknowns from publicly accessible evidence. Skip for private internal
-  codebase analysis or tasks requiring unauthorized access.
+  and corporate/charity registries, web archives and historical timelines,
+  breaches and vulnerability exposure, public blockchains and open finance,
+  multilingual/multi-script sources, media, documents, and geolocation. Use when
+  verifying claims, mapping public footprints, pivoting between open-source
+  leads, correlating entities, or auditing unknowns from publicly accessible
+  evidence. Skip for private internal codebase analysis or tasks requiring
+  unauthorized access.
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # OSINT Investigation Framework
@@ -72,6 +74,9 @@ load unrelated modules.
 | Image, video, audio, document metadata (PDF/Office), reverse visual search, geolocation, chronolocation | [references/media-and-location.md](references/media-and-location.md) |
 | Company, nonprofit/charity, corporate registry, ownership/UBO/PSC, governance, officers, trademarks, filings | [references/organizations.md](references/organizations.md) |
 | Deleted/edited pages, Wayback/CDX diffing, Common Crawl, historical continuity (`T1` vs. `T2`) | [references/archives-historical.md](references/archives-historical.md) |
+| Data breach metadata, passive IP/web exposure, CVE/KEV/OSV advisories, ransomware leak claims | [references/breaches-and-exposure.md](references/breaches-and-exposure.md) |
+| Bitcoin/EVM blockchain addresses, tx tracing, ENS/SNS, smart contracts, DeFi, open crowdfunding/grants | [references/financial-crypto.md](references/financial-crypto.md) |
+| Non-English jurisdictions, non-Latin scripts, transliteration variants, native legal/registry queries | [references/multilingual-search.md](references/multilingual-search.md) |
 | Detecting & invoking installed local OSINT CLI tools cleanly (`--json` / `-silent` flags & mode rules) | [references/local-tools.md](references/local-tools.md) |
 | Entity merging/disambiguation, conflicting sources, access-wall fallbacks, authority disputes, or full evidence reports | [references/epistemics-and-verification.md](references/epistemics-and-verification.md) |
 | Multi-hop pivoting across ≥2 archetypes or optional structured playbooks (`triage`, `map`, `resolve`, `verify`, `compare`) | [references/pivot-and-workflows.md](references/pivot-and-workflows.md) |
@@ -83,9 +88,10 @@ only comparing first-party web legal notices without statutory registry checks.
 Skip `pivot-and-workflows.md` for single-archetype tasks or when the user
 already supplied fixed questions rather than open-ended multi-hop exploration.)*
 
-For domains not yet covered by a dedicated module (such as crypto ledgers,
-aviation/maritime telemetry, or jurisdiction-specific portals), apply the core
-loop and epistemic rules here plus [references/epistemics-and-verification.md](references/epistemics-and-verification.md).
+For domains not yet covered by a dedicated module (such as aviation/maritime
+telemetry, deep academic/patent/court dockets, or jurisdiction-specific portal
+packs), apply the core loop and epistemic rules here plus
+[references/epistemics-and-verification.md](references/epistemics-and-verification.md).
 
 ## Core Investigation Loop
 

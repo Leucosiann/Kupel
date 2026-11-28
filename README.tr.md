@@ -8,7 +8,7 @@
 
 **Ajanınıza canlı doğrulanmış açık kaynak API'ları, opsiyonel yerel OSINT CLI reçeteleri ve kanıt temelli bir soruşturma omurgası kazandırın — zorunlu kurulum olmadan.**
 
-[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.7.0-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.8.0-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_%7C_Codex_%7C_Cursor-111827?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Zorunlu Bağımlılık Yok](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-s%C4%B1f%C4%B1r_zorunlu-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
 [![Canlı Testler](https://img.shields.io/badge/canl%C4%B1_ajan_testi-6%2F6_ba%C5%9Far%C4%B1l%C4%B1-0EA5E9?style=flat-square)](docs/VALIDATION.md)
@@ -29,7 +29,7 @@ Kavramsal omurgasını [REA (`morluto/rea`)](https://github.com/morluto/rea) pro
 - **Opsiyonel Yerel Araç Katmanı (Bring-Your-Own-Tools):** Sıfır kurulumla doğrudan web/API üzerinden çalışır; makinede `exiftool`, `ffmpeg`, `yt-dlp`, `subfinder`, `maigret`, `gau` gibi hazır CLI araçları kuruluysa tek komutluk tarayıcı (`check_tools.py`) ile bunları otomatik kullanır.
 - **Kanıt Öncelikli Epistemik Omurga:** **Gözlem (`Observed`)**, **Türetme (`Derived`)**, **Çıkarım (`Inferred`)** ve **Bilinmez (`Unknown`)** katmanlarını `[E#]` etiketleri, UTC zaman damgası ve 5 seviyeli kaynak otoritesi (`A1`–`A5`) ile ayırır; döngüsel habercilik ve AI arama özeti halüsinasyonlarını yakalar.
 - **Gerçek OSINT Engellerine Hazır:** *Kapsam ≠ Yokluk*, 5 kararlı **Entity Resolution** (isim/handle çakışması ve çok-kiracılı CDN/PaaS ayıklama) ve login duvarı / `403` / CAPTCHA / `502` durumları için **Erişim Engeli Yedek Merdiveni (Fallback Ladder)** içerir.
-- **Aşamalı Yükleme (Progressive Disclosure):** Kompakt `SKILL.md` (`154` satır), yalnızca eldeki girdinin gerektirdiği `references/*.md` modüllerini bağlama yükler.
+- **Aşamalı Yükleme (Progressive Disclosure):** Kompakt `SKILL.md` (`160` satır), yalnızca eldeki girdinin gerektirdiği `references/*.md` modüllerini bağlama yükler.
 
 ---
 
@@ -84,6 +84,9 @@ python .agents/skills/osint/scripts/check_tools.py
 | **[`media-and-location.md`](.agents/skills/osint/references/media-and-location.md)** | Görsel / Bağlamsal | SHA-256 & EXIF/PDF/video metaverisi, görsel ayrıştırma, ≥3 nirengili konum hunisi, hazır **Overpass QL** şablonu, Photon/Nominatim, Wikimedia GeoSearch, **Open-Meteo Geçmiş Hava Durumu API**, güneş geometrisi, oklüzyon uyarısı |
 | **[`organizations.md`](.agents/skills/osint/references/organizations.md)** | Kurumlar & Vakıflar | **GLEIF LEI** + Level 2 konsolidasyon ağaçları, **SEC EDGAR** REST/EFTS, IRS EO BMF & TEOS XML (`Range`), ProPublica, UK Companies House & Charity Commission, **EU VIES VAT**, **LittleSis**, **USASpending (`POST`)**, borsaya kote PSC muafiyeti & TR-1/13D, taranmış PDF fallback'i |
 | **[`archives-historical.md`](.agents/skills/osint/references/archives-historical.md)** | Web Arşivleri & Tarihçe | Wayback CDX (`collapse=digest`, `warc/revisit` filtresi), gzip-güvenli ham `id_` replay + `X-Archive-Orig-*` başlıkları, Availability API, **Common Crawl** Index & WARC byte-range, URLScan DOM geçmişi, süreklilik testi |
+| **[`breaches-and-exposure.md`](.agents/skills/osint/references/breaches-and-exposure.md)** | Sızıntı & Maruziyet | **HIBP** ihlal kataloğu, **XposedOrNot**, **Shodan InternetDB**, **URLScan**, **CISA KEV**, **OSV.dev**, **Ransomware.live** (`A5` doğrulama), backport CVE & stealer-log savunması |
+| **[`financial-crypto.md`](.agents/skills/osint/references/financial-crypto.md)** | Blokzincir & Açık Finans | Anahtarsız **Mempool.space** (BTC) & **Blockscout v2** (ETH/L2), **DeFiLlama**, **OpenCollective** GraphQL, ENS ters doğrulama, borsa/mikser/dusting/address-poisoning tuzakları |
+| **[`multilingual-search.md`](.agents/skills/osint/references/multilingual-search.md)** | Çok Dilli OSINT | 7 dilde yerel sicil/hukuk terimleri (TR/DE/FR/NL/ES/RU/AR), diyakritik/transliterasyon/isim-sırası varyantları, Wikidata/GLEIF alias'ları, bölgesel motorlar (Yandex, Naver, Baidu, Seznam) |
 | **[`local-tools.md`](.agents/skills/osint/references/local-tools.md)** | Yerel CLI Reçeteleri | **28 CLI aracı** ve **4 Python kütüphanesi** için etkileşimsiz JSON/sessiz çalıştırma komutları (`local-only` / `passive` / `target-touching`) ve API yedekleri |
 | **[`epistemics-and-verification.md`](.agents/skills/osint/references/epistemics-and-verification.md)** | Çekirdek Omurga | 4 epistemik durum, `A1`–`A5` otorite skalası, AI özeti halüsinasyon kuralı, 5 kararlı Entity Resolution, çelişki çözümü, 7 engelli Fallback Merdiveni |
 | **[`pivot-and-workflows.md`](.agents/skills/osint/references/pivot-and-workflows.md)** | Çapraz Akışlar | Modüller arası pivot matrisi + 5 odaksız rehber akış (`triage-seed`, `map-entity-footprint`, `resolve-identity`, `verify-media-or-claim`, `compare-over-time`) |
@@ -138,10 +141,10 @@ Tüm test detayları ve `v0.1.0 → v0.7.0` düzeltmeleri [docs/VALIDATION.md](d
 └── .agents/
     └── skills/
         └── osint/
-            ├── SKILL.md                             # Kompakt giriş noktası (154 satır)
+            ├── SKILL.md                             # Kompakt giriş noktası (160 satır)
             ├── scripts/
             │   └── check_tools.py                   # Sıfır bağımlılıklı CLI & Python tarayıcısı
-            ├── references/                          # 8 isteğe bağlı modül (5 alan + 3 çapraz omurga)
+            ├── references/                          # 11 isteğe bağlı modül (7 alan + 4 çapraz omurga)
             └── resources/                           # Yeni modül şablonu & kompakt rapor şablonu
 ```
 
@@ -151,8 +154,8 @@ Tüm test detayları ve `v0.1.0 → v0.7.0` düzeltmeleri [docs/VALIDATION.md](d
 
 Sıradaki planlı genişlemeler ([docs/TODO.md](docs/TODO.md)):
 
-- **Aşama 3 — Yeni Kaynak Zengin Aileler:** `financial-crypto.md` (anahtarsız Bitcoin/EVM API'ları & açık finans), `transport-telemetry.md` (ADS-B havacılık & açık AIS denizcilik), `breaches-and-exposure.md` (HIBP kataloğu, KEV/CVE/OSV, maruziyet kaynakları) ve `academic-legal-patents.md` (OpenAlex, CrossRef, patentler, mahkeme kayıtları).
-- **Aşama 4 — Çok Dilli Arama & Tak-Çıkar Bölge Paketleri:** `references/regions/tr.md`, `eu.md`, `us.md` yerel sicil uç noktaları ve çok alfabeli arama kalıpları.
+- **Aşama 3 (Kalan) — Uzmanlık Aileleri:** `academic-legal-patents.md` (OpenAlex, CrossRef, arXiv, PubMed, patentler, mahkeme kayıtları) ve `transport-telemetry.md` (ADS-B havacılık & açık AIS denizcilik).
+- **Aşama 4 — Tak-Çıkar Bölge Paketleri:** Hibrit (dork + tarayıcı + global ayna) ülke kaynak paketleri (`references/regions/tr.md`, `eu.md`, `us.md`).
 - **Aşama 5 — Hızlandırıcı Yardımcı Betikler & Çoklu Model Testleri:** Tekrarlayan pasif sorgular için hafif Python yardımcıları (`wayback_fetch.py`, `domain_triage.py`, `media_meta.py`) ve farklı model boyutlarında testler.
 
 ---

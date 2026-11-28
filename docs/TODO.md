@@ -31,31 +31,28 @@ Tüm 5 modüle **canlı test edilerek doğrulanmış** (ölü `bgpview.io` ve `t
 
 ## Aşama 3 — Eksik Kategori Ailelerini "Kaynak Odaklı" Olarak İnşa Etme
 
-- [ ] **3.1. `references/financial-crypto.md` — Blokzincir ve Açık Finans Modülü**
-  - **Kapsam & Kaynaklar:** Anahtarsız çalışan blokzincir API'ları (`mempool.space/api/` & `blockstream.info/api/` — Bitcoin; `eth.blockscout.com/api/v2/` & diğer Blockscout ağları — Ethereum/L2 EVM; Solana/Tron açık RPC & explorer uç noktaları), ENS/SNS ad çözümleme, DeFiLlama API, açık etiket/yaptırım listeleri (OFAC kripto adresleri), açık kitlesel fonlama/hibe API'ları (`api.opencollective.com`, Gitcoin), UTXO vs. EVM analiz farkları ve borsa yatırma adresi / sıcak cüzdan kümeleme yanılgıları.
-  - **Neden:** Kripto ve açık finansal akışlarda LLM'e API anahtarı olmadan canlı zincir üstü (on-chain) sorgu yapabilme gücü verir.
+- [x] **3.1. `references/financial-crypto.md` — Blokzincir ve Açık Finans Modülü** (`v0.8.0`)
+  - **Ne yapıldı:** Canlı doğrulanmış anahtarsız API'lar (`mempool.space`, `eth.blockscout.com/api/v2` + L2 Blockscout'lar, `api.llama.fi`, `api.opencollective.com/graphql/v2`), UTXO vs. EVM ayrımı, ENS ters çözümleme, borsa sıcak cüzdanı/köprü/mikser/address-poisoning tuzakları ve `A1` defter vs. `Inferred` sahiplik disiplini eklendi.
 
 - [ ] **3.2. `references/transport-telemetry.md` — Havacılık, Denizcilik ve Hareketlilik Modülü**
   - **Kapsam & Kaynaklar:**
-    - *Havacılık:* Anahtarsız açık ADS-B / uçak sicil API'ları (`api.adsb.lol/v2/`, `opensky-network.org/api/`, `hexdb.io/api/v1/`, `api.planespotters.net/pub/photos/hex/`), ICAO 24-bit hex ↔ kuyruk numarası dönüşümü, FAA / ulusal sivil havacılık sicilleri, ADS-B kapsama alanı vs. LADD gizlilik filtresi.
-    - *Denizcilik:* IMO (kalıcı gövde kimliği) vs. MMSI / çağrı işareti / MID bayrak kodları, ITU MARS gemi veritabanı, Equasis, **Digitraffic Açık AIS API** (`meri.digitraffic.fi/api/ais/v1/` — tamamen açık canlı/geçmiş AIS!), liman ve boğaz geçiş kaynakları.
-  - **Neden:** LLM'in uçak ve gemi kuyruk/IMO numaralarından doğrudan canlı ve tarihsel telemetri/fotoğraf/sicil çekebilmesini sağlar.
+    - *Havacılık:* Anahtarsız açık ADS-B / uçak sicil API'ları (`api.adsb.lol/v2/`, `opensky-network.org/api/`, `hexdb.io/api/v1/`), ICAO 24-bit hex ↔ kuyruk numarası dönüşümü, FAA / ulusal sivil havacılık sicilleri, ADS-B kapsama alanı vs. LADD gizlilik filtresi.
+    - *Denizcilik:* IMO (kalıcı gövde kimliği) vs. MMSI / çağrı işareti / MID bayrak kodları, ITU MARS gemi veritabanı, Equasis, **Digitraffic Açık AIS API** (`meri.digitraffic.fi/api/ais/v1/` — Baltık/Finlandiya açık AIS) ve küresel tarihsel AIS paywall sınırları.
+  - **Neden:** LLM'in uçak ve gemi kuyruk/IMO numaralarından doğrudan canlı telemetri ve sicil çekebilmesini sağlar.
 
-- [ ] **3.3. `references/breaches-and-exposure.md` — Sızıntı Metaverisi ve Siber Maruziyet Modülü**
-  - **Kapsam & Kaynaklar:** HaveIBeenPwned açık sızıntı kataloğu API (`haveibeenpwned.com/api/v3/breaches`), XposedOrNot API, Shodan InternetDB, URLScan, CISA KEV JSON kataloğu, OSV.dev (`api.osv.dev`) & NVD CVE API, Ransomlook / Ransomware.live açık API'ları, açık paste/kod/konfigürasyon izi arama kalıpları.
-  - **Neden:** Siber güvenlik ve tehdit istihbaratı (CTI) araştırmalarında LLM'e doğrudan sorgulanabilir zafiyet, maruziyet ve ihlal kaynaklarını sunar.
+- [x] **3.3. `references/breaches-and-exposure.md` — Sızıntı Metaverisi ve Siber Maruziyet Modülü** (`v0.8.0`)
+  - **Ne yapıldı:** Canlı doğrulanmış 5 anahtarsız uç nokta (`HIBP` ihlal kataloğu, `XposedOrNot`, `CISA KEV`, `OSV.dev`, `Ransomware.live`) + `Shodan InternetDB` & `URLScan`, backport CVE ve CDN IP yanlış pozitif savunması, stealer-log vs. sunucu ihlali ayrımı ve `A5` fidye iddiası doğrulama akışı eklendi.
 
 - [ ] **3.4. `references/academic-legal-patents.md` — Akademik Ağlar, Patentler ve Mahkeme Kayıtları Modülü**
-  - **Kapsam & Kaynaklar:** OpenAlex API (`api.openalex.org` — yazar, kurum, makale, hibe ağı), CrossRef API, Semantic Scholar API, arXiv API, ORCID, PubMed (`eutils.ncbi.nlm.nih.gov`), Google Patents / Espacenet / Lens, CourtListener REST API, EUR-Lex / HUDOC / ulusal açık içtihat ve resmi gazete kaynakları.
+  - **Kapsam & Kaynaklar:** OpenAlex API (`api.openalex.org`), CrossRef API (`api.crossref.org`), arXiv API, ORCID, PubMed (`eutils.ncbi.nlm.nih.gov`), Semantic Scholar *(anahtarsız `429` uyarısıyla)*, Google Patents / Espacenet / Lens, CourtListener web, EUR-Lex / HUDOC.
   - **Neden:** Şirketlerin ve araştırmacıların en derin teknik, kurumsal ve hukuki bağlantıları patent başvurularında, akademik ortak yazarlıklarda ve dava dosyalarında bulunur.
 
 ---
 
 ## Aşama 4 — Çok Dilli Arama ve Tak-Çıkar Bölgesel Kaynak Paketleri
 
-- [ ] **4.1. Çok Dilli ve Farklı Alfabeli Arama Rehberi Ekle**
-  - **Ne yapılacak:** Hedef ülkenin yerel dilinde anahtar kelime/operatör üretme, Kiril/Arapça/Çince/Yunanca/Türkçe transliterasyon varyantları ve bölgesel arama motorları/dizinleri için pratik şablon ekle.
-  - **Neden:** İngilizce dışı hedeflerde birincil (`A1`/`A2`) kaynaklara erişimi katlar.
+- [x] **4.1. `references/multilingual-search.md` — Çok Dilli ve Farklı Alfabeli Arama Rehberi** (`v0.8.0`)
+  - **Ne yapıldı:** 7 dilde yerel sicil/hukuk/ihale/resmî gazete sorgu tablosu (TR/DE/FR/NL/ES/RU/AR), diyakritik/transliterasyon/isim-sırası varyant kuralları, bölgesel arama motorları (Yandex, Naver, Baidu, Seznam), `site:.gov.<cc>` kalıpları, Wikidata/Wikipedia/GLEIF çok dilli alias uç noktaları ve çeviri kayması korumaları eklendi.
 
 - [ ] **4.2. Modüler Bölge Paketleri (`references/regions/<kod>.md`)**
   - **Ne yapılacak:** Tek dev dosya yerine tak-çıkar ülke kaynak kartları başlat (ör. `references/regions/tr.md`: Ticaret Sicili Gazetesi, MERSİS, KAP `kap.org.tr`, EKAP, TürkPatent, Dernekler/Vakıflar sorguları, Resmî Gazete, TKGM Parsel Sorgu / yerel harita katmanları; benzer şekilde `us.md`, `eu.md`, `uk.md`).

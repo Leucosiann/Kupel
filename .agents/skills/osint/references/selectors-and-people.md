@@ -117,6 +117,7 @@ Assign an explicit verdict from
 | Profile avatar, banner, uploaded photo, linked PDF resume/paper | Reverse visual search, EXIF/PDF metadata, background location | [media-and-location.md](media-and-location.md) |
 | Employer, board role, founded org, registered author affiliation | Corporate registry, official staff directory | [organizations.md](organizations.md) |
 | Historical handle/bio change or deleted social profile | Pre-edit bio, old links, deleted posts | [archives-historical.md](archives-historical.md) / [pivot-and-workflows.md](pivot-and-workflows.md) |
+| Email selector, crypto wallet/ENS in bio, or non-Latin name | Breach metadata, on-chain flows, native-script variants | [breaches-and-exposure.md](breaches-and-exposure.md) / [financial-crypto.md](financial-crypto.md) / [multilingual-search.md](multilingual-search.md) |
 
 ---
 

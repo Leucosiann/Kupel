@@ -26,6 +26,9 @@ whether the edge is **Observed** (direct link/record) or **Inferred**
 | Image / Video | Watermark handle, credit, uploader, PDF author | Persona / photographer / creator | `selectors-and-people` | Weak → Corroborate |
 | Image / Video | Visual landmarks + satellite / Street View | Triangulated coordinates + capture date | `media-and-location` | Confirmed if ≥3 landmarks match |
 | Deleted URL / Old Page | Wayback CDX (`id_` raw replay), Common Crawl, historical DNS/CT | Prior owner, removed contacts, edited legal/bio text | `archives-historical` | `A3` (historical state only!) |
+| Domain / IP / Email | HIBP catalog, XposedOrNot, InternetDB, URLScan, CISA KEV, OSV | Breach history, open services, candidate CVEs, threat claims | `breaches-and-exposure` | `A1` (KEV/OSV) / `A4` / `A5` (ransomware) |
+| Crypto Address / ENS / Grant | `mempool.space`, Blockscout v2, OpenCollective, `/donate` pages | On-chain flows, treasury/fiscal host, verified `A2` attribution | `financial-crypto` / `organizations` | `A1` (ledger) / `Inferred` (ownership) |
+| Non-English Name / Org / Sign | Native legal terms, diacritic/script variants, Wikidata/GLEIF | Native `A1`/`A2` registries, local gazettes, regional indexes | `multilingual-search` → target module | Depends on retrieved primary source |
 
 ---
 

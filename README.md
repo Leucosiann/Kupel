@@ -8,7 +8,7 @@
 
 **Give your agent live-verified open-source APIs, optional local OSINT CLIs, and an evidence-first investigation spine—with zero mandatory setup.**
 
-[![Version](https://img.shields.io/badge/version-v0.7.0-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Version](https://img.shields.io/badge/version-v0.8.0-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_%7C_Codex_%7C_Cursor-111827?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Zero Mandatory Deps](https://img.shields.io/badge/dependencies-zero_required-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
 [![Live Evals](https://img.shields.io/badge/live_agent_evals-6%2F6_passed-0EA5E9?style=flat-square)](docs/VALIDATION.md)
@@ -29,7 +29,7 @@ Inspired by the modular, evidence-first discipline of [REA (`morluto/rea`)](http
 - **Bring-Your-Own-Tools (Optional Local CLIs):** Runs out of the box with zero installs via public APIs, and automatically leverages installed local OSINT CLIs (`exiftool`, `ffmpeg`, `yt-dlp`, `subfinder`, `maigret`, `gau`, etc.) via a fast one-call readiness probe (`check_tools.py`).
 - **Evidence-First Epistemic Spine:** Separates **Observed**, **Derived**, **Inferred**, and **Unknown** facts with sequential `[E#]` tags, UTC timestamps, and 5-tier source authority (`A1`–`A5`)—catching circular reporting and AI search-summary hallucinations.
 - **Built for Real OSINT Failure Modes:** Enforces **Coverage ≠ Absence**, 5-verdict **Entity Resolution** (preventing name/handle collisions and multi-tenant CDN/PaaS conflation), and a **Fallback Ladder** for login walls, `403`/WAF blocks, CAPTCHAs, and `502` outages.
-- **Progressive Disclosure:** Compact `SKILL.md` (`154` lines) loads only the specific `references/*.md` module(s) required for the seed at hand.
+- **Progressive Disclosure:** Compact `SKILL.md` (`160` lines) loads only the specific `references/*.md` module(s) required for the seed at hand.
 
 ---
 
@@ -84,6 +84,9 @@ python .agents/skills/osint/scripts/check_tools.py
 | **[`media-and-location.md`](.agents/skills/osint/references/media-and-location.md)** | Visual / Contextual | SHA-256 & EXIF/PDF/video metadata, visual decomposition, ≥3-landmark geolocation funnel, **Overpass QL** templates, Photon/Nominatim, Wikimedia GeoSearch, **Open-Meteo Historical Weather API**, solar geometry, occlusion guard |
 | **[`organizations.md`](.agents/skills/osint/references/organizations.md)** | Corporate & Charity | **GLEIF LEI** + Level 2 parent trees, **SEC EDGAR** REST/EFTS, IRS EO BMF & TEOS XML (`Range`), ProPublica, UK Companies House & Charity Commission, **EU VIES VAT**, **LittleSis**, **USASpending (`POST`)**, listed-issuer PSC exemptions & TR-1/13D, scanned-PDF fallbacks |
 | **[`archives-historical.md`](.agents/skills/osint/references/archives-historical.md)** | Web Archives & History | Wayback CDX (`collapse=digest`, `warc/revisit` filter), gzip-safe raw `id_` replay + `X-Archive-Orig-*` headers, Availability API, **Common Crawl** Index & WARC byte-range, URLScan DOM history, domain continuity checks |
+| **[`breaches-and-exposure.md`](.agents/skills/osint/references/breaches-and-exposure.md)** | Breach & Exposure | **HIBP** breach catalog, **XposedOrNot**, **Shodan InternetDB**, **URLScan**, **CISA KEV**, **OSV.dev**, **Ransomware.live** (`A5` claim verification), backport-CVE & stealer-log traps |
+| **[`financial-crypto.md`](.agents/skills/osint/references/financial-crypto.md)** | Blockchain & Open Finance | Key-free **Mempool.space** (BTC) & **Blockscout v2** (ETH/L2s), **DeFiLlama**, **OpenCollective** GraphQL, ENS reverse checks, exchange/mixer/dusting/address-poisoning guards |
+| **[`multilingual-search.md`](.agents/skills/osint/references/multilingual-search.md)** | Cross-Lingual OSINT | Native legal/registry query tables (TR/DE/FR/NL/ES/RU/AR), diacritic/transliteration/name-order variants, Wikidata/GLEIF aliases, regional engines (Yandex, Naver, Baidu, Seznam) |
 | **[`local-tools.md`](.agents/skills/osint/references/local-tools.md)** | Local CLI Playbook | Non-interactive JSON/quiet recipes for **28 CLIs** & **4 Python libs** (`local-only` / `passive` / `target-touching`) with direct API fallbacks |
 | **[`epistemics-and-verification.md`](.agents/skills/osint/references/epistemics-and-verification.md)** | Core Spine | 4 epistemic states, `A1`–`A5` authority scale, AI-summary guardrails, 5-verdict Entity Resolution, contradiction handling, 7-blocker Fallback Ladder |
 | **[`pivot-and-workflows.md`](.agents/skills/osint/references/pivot-and-workflows.md)** | Cross-Domain Playbooks | Cross-module pivot matrix + 5 focus-agnostic workflows (`triage-seed`, `map-entity-footprint`, `resolve-identity`, `verify-media-or-claim`, `compare-over-time`) |
@@ -138,10 +141,10 @@ Full details and exact `v0.1.0 → v0.7.0` fixes are documented in [docs/VALIDAT
 └── .agents/
     └── skills/
         └── osint/
-            ├── SKILL.md                             # Concise entry point (154 lines)
+            ├── SKILL.md                             # Concise entry point (160 lines)
             ├── scripts/
             │   └── check_tools.py                   # Zero-dependency CLI & Python readiness probe
-            ├── references/                          # 8 on-demand modules (5 domain + 3 cross-cutting)
+            ├── references/                          # 11 on-demand modules (7 domain + 4 cross-cutting)
             └── resources/                           # Module blueprint & compact report template
 ```
 
@@ -151,8 +154,8 @@ Full details and exact `v0.1.0 → v0.7.0` fixes are documented in [docs/VALIDAT
 
 Next planned capability expansions (tracked in [docs/TODO.md](docs/TODO.md)):
 
-- **Phase 3 — New Source-Rich Families:** `financial-crypto.md` (key-free Bitcoin/EVM APIs & open grants), `transport-telemetry.md` (ADS-B aviation & open AIS maritime), `breaches-and-exposure.md` (HIBP catalog, KEV/CVE/OSV, exposure feeds), and `academic-legal-patents.md` (OpenAlex, CrossRef, patents, court dockets).
-- **Phase 4 — Cross-Lingual & Pluggable Regional Packs:** `references/regions/tr.md`, `eu.md`, `us.md` with local registry endpoints and multi-script search patterns.
+- **Phase 3 (Remaining) — Specialist Families:** `academic-legal-patents.md` (OpenAlex, CrossRef, arXiv, PubMed, patents, court dockets) and `transport-telemetry.md` (ADS-B aviation & open AIS maritime).
+- **Phase 4 — Pluggable Regional Packs:** Hybrid (dork + browser + global mirror) jurisdiction packs (`references/regions/tr.md`, `eu.md`, `us.md`).
 - **Phase 5 — Lightweight Helper Scripts & Multi-Model Evals:** Zero-dependency passive helper scripts (`wayback_fetch.py`, `domain_triage.py`, `media_meta.py`) and cross-model benchmarks.
 
 ---

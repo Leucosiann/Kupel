@@ -58,11 +58,14 @@ REA's cryptographic `ev_<sha256>` IDs and retained-view pointers work because a 
             │   ├── epistemics-and-verification.md   # Epistemic rules, entity resolution, fallbacks
             │   ├── pivot-and-workflows.md           # Cross-domain pivot matrix + 5 guided workflows
             │   ├── local-tools.md                   # Non-interactive CLI recipes & API fallbacks
+            │   ├── multilingual-search.md           # Cross-lingual & multi-script search guide
             │   ├── infrastructure.md                # Archetype 1: Structural / Technical
             │   ├── selectors-and-people.md          # Archetype 2: Ambiguous / Identity
             │   ├── media-and-location.md            # Archetype 3: Visual / Contextual
-            │   ├── organizations.md                 # Phase 2 Family 1: Corporate / Nonprofit Registries
-            │   └── archives-historical.md           # Phase 2 Family 2: Web Archives & Historical Timelines
+            │   ├── organizations.md                 # Family 4: Corporate / Nonprofit Registries
+            │   ├── archives-historical.md           # Family 5: Web Archives & Historical Timelines
+            │   ├── breaches-and-exposure.md         # Family 6: Breach Metadata, CVE/KEV & Exposure
+            │   └── financial-crypto.md              # Family 7: Public Blockchains & Open Finance
             └── resources/
                 ├── module-template.md               # Canonical schema for future families
                 └── report-template.md               # Compact evidence-backed report template
@@ -90,9 +93,12 @@ Once the core skeleton is empirically validated on live exercises, additional mu
 | :--- | :---: | :--- | :--- |
 | `organizations` | **Implemented (`v0.3.1`)** | Structural + Identity | Corporate/nonprofit registries, filings, officers/PSC/UBO, trademarks/patents, procurement, sanctions/PEP |
 | `archives-historical` | **Implemented (`v0.4.1`)** | Structural + Provenance | Deep archival diffing, Wayback/CDX (`id_` raw replay, `X-Archive-Orig-*`), Common Crawl, historical DNS/CT/continuity timelines |
-| `financial-crypto` | Planned | Structural + Graph | Public blockchain ledgers, address clustering/tagging, exchange/bridge pivots, public grants/filings |
-| `transport-telemetry` | Planned | Structural + Geospatial | Aviation (ADS-B, tail/ICAO hex registries), Maritime (AIS, MMSI/IMO, port calls), rail/logistics |
-| `regional-registries` | Planned | Pluggable Locale Packs | Jurisdiction-specific open registries, transliteration/script variants, local naming & ID conventions |
+| `breaches-and-exposure` | **Implemented (`v0.8.0`)** | Structural + Threat | Breach metadata (HIBP/XposedOrNot), passive IP/web exposure (`InternetDB`/`URLScan`), CISA KEV, OSV, `A5` ransomware claim verification |
+| `financial-crypto` | **Implemented (`v0.8.0`)** | Structural + Graph | Public blockchain ledgers (`mempool.space`, Blockscout EVM), ENS/SNS, DeFiLlama, OpenCollective, exchange/mixer/poisoning traps |
+| `multilingual-search` | **Implemented (`v0.8.0`)** | Cross-Cutting | Native legal/registry terms, transliteration/script variants, regional search engines, Wikidata/GLEIF cross-lingual aliases |
+| `academic-legal-patents` | Planned | Structural + Identity | OpenAlex, CrossRef, arXiv, PubMed, Google Patents/Espacenet, CourtListener, EUR-Lex/HUDOC |
+| `transport-telemetry` | Planned | Structural + Geospatial | Aviation (ADS-B `adsb.lol`/`OpenSky`/`hexdb`), Maritime (AIS, MMSI/IMO, port calls) |
+| `regions/<cc>` | Planned | Pluggable Locale Packs | Hybrid (dork + browser + global mirrors) jurisdiction packs (`tr.md`, `eu.md`, `us.md`) |
 
 ---
 

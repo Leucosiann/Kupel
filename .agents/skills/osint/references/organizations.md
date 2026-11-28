@@ -105,6 +105,8 @@ grant record.
 | Directors, officers, PSCs/UBOs, founders, return signatories | Public profiles, cross-directorships, bios | [selectors-and-people.md](selectors-and-people.md) |
 | Headquarters/office addresses, published PDFs, facility photos | Document metadata, satellite/street geolocation | [media-and-location.md](media-and-location.md) |
 | Prior legal names, entity transitions, historical footers | Continuity and change analysis over time | [archives-historical.md](archives-historical.md) / [pivot-and-workflows.md](pivot-and-workflows.md) |
+| Published crypto treasury/donation wallets or OpenCollective host | On-chain balances, flows, open grant ledger | [financial-crypto.md](financial-crypto.md) |
+| Non-English legal entity or local-script registry name | Native-language registry terms, Wikidata/GLEIF aliases | [multilingual-search.md](multilingual-search.md) |
 
 ---
 
