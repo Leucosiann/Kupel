@@ -164,3 +164,26 @@ Before finalizing organizational findings:
 - [ ] Did I check for filing/reporting lag (period end date vs. current UTC date) and live website bio staleness?
 - [ ] Did I avoid inferring common ownership solely from shared registered-agent, virtual-office, or law-firm addresses?
 - [ ] Are blocked state/paid registries and non-public governance documents (bylaws, private shareholder ledgers, redacted Schedule B) recorded as `Blocked`/`Unknown`?
+
+---
+
+## 7. Open Sources, APIs, and Tools Toolbox
+
+Direct authoritative registries, bulk feeds, and structured APIs for global
+corporate, nonprofit, IP, procurement, and governance research:
+
+| Capability | Direct Endpoint / Source | Auth / Notes |
+| :--- | :--- | :--- |
+| **Global LEI & Parent Consolidation** | `https://api.gleif.org/api/v1/lei-records?filter[fulltext]=<name>`<br>`.../lei-records/<lei>/direct-parent`, `/ultimate-parent`, `/isins` | Key-free JSON (`A1`): legal status, addresses, Level 2 parent trees, ISINs |
+| **US Public Companies (SEC EDGAR)** | `https://data.sec.gov/submissions/CIK<10-digit-cik>.json`<br>`https://efts.sec.gov/LATEST/search-index?q="<entity_or_phrase>"` | Key-free JSON (`A1`); **must send descriptive `User-Agent: AppName email@domain`** |
+| **US Nonprofits (IRS & ProPublica)** | `https://www.irs.gov/pub/irs-soi/eo_<state_2letter>.csv` (EO BMF)<br>`https://apps.irs.gov/pub/epostcard/990/xml/<year>/index_<year>.csv` (+ HTTP `Range` from ZIP)<br>`https://projects.propublica.org/nonprofits/api/v2/search.json?q=<name>` & `/organizations/<ein>.json` | Key-free (`A1` IRS / `A4 mirroring A1` ProPublica; check ProPublica v2 API vs. HTML for 1-year lag) |
+| **UK Companies & Charities** | `https://find-and-update.company-information.service.gov.uk/company/<crn>`<br>`https://register-of-charities.charitycommission.gov.uk/` | Key-free web (`A1`); Companies House REST API also free with key |
+| **EU VAT Verification** | `https://ec.europa.eu/taxation_customs/vies/rest-api/ms/<country_2letter>/vat/<number>` | Key-free JSON (`A1`) |
+| **Board & Influence Graphs** | `https://littlesis.org/api/entities/search?q=<name>` | Key-free JSON (`A4`): interlocks, donations, board memberships |
+| **US Federal Contracts & Grants** | `https://api.usaspending.gov/api/v2/search/spending_by_award/` (**`POST`** JSON)<br>`https://api.usaspending.gov/api/v2/autocomplete/recipient/` (**`POST`** JSON) | Key-free JSON (`A1`); requires `POST` with `Content-Type: application/json` |
+| **EU Public Procurement** | EU TED (`ted.europa.eu`) public search & notices | Open web / XML (`A1`) |
+| **Sanctions, PEP & Court Records** | OpenSanctions (`opensanctions.org` web; `api.opensanctions.org` requires API key), OFAC SDN (`sanctionssearch.ofac.treas.gov`), EU Consolidated Sanctions, CourtListener (`courtlistener.com` web; `/api/rest/v4/` requires free token) | Match on multi-attribute IDs, never bare names |
+| **Trademarks & Patents** | Google Patents (`patents.google.com`), WIPO Global Brand Database, EUIPO eSearch, UK IPO (`trademarks.ipo.gov.uk` — CAPTCHA), USPTO TSDR (API key) | Pivot to statutory accounts IP notes when portals CAPTCHA-block |
+
+**Local tools to leverage when inspecting statutory filings:**
+- Python `pypdf` / `pdfplumber` / `pdftotext` for digital PDFs, `tesseract` / OCR for image-only scanned registry PDFs, `xml.etree.ElementTree` for IRS Form 990 XMLs, and HTTP `Range` requests to extract single XMLs out of large IRS TEOS ZIP archives without downloading gigabytes.

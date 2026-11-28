@@ -9,7 +9,7 @@ description: >-
   auditing unknowns from publicly accessible evidence. Skip for private internal
   codebase analysis or tasks requiring unauthorized access.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # OSINT Investigation Framework

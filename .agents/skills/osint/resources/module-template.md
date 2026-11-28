@@ -6,13 +6,16 @@ Use this template when adding a new mutually-exclusive OSINT family under
 `transport-telemetry.md`, or `regional-registries.md`).
 
 > **Authoring rules:**
-> - Keep methodology **source-neutral**; name open protocols/registries/tools
->   as examples, never hard single-vendor dependencies.
-> - Keep files concise and operational (target 120–220 lines).
+> - Keep methodology **source-neutral** at the workflow layer, and include a
+>   concrete, live-verified **Open Sources, APIs, and Tools Toolbox** (§7) so the
+>   LLM knows exact free/open endpoints, query patterns, and local CLI tools it
+>   can call directly.
+> - Keep files concise and operational (target 140–260 lines).
 > - Never duplicate core epistemic definitions — link to
 >   `epistemics-and-verification.md` instead.
-> - After creating a module, add exactly one routing row in `SKILL.md` and
->   update `pivot-and-workflows.md` with its cross-domain pivot edges.
+> - After creating a module, add exactly one routing row in `SKILL.md`, update
+>   `SKILL.md` frontmatter `description`, and add cross-domain pivot edges in
+>   `pivot-and-workflows.md`.
 
 ---
 
@@ -77,4 +80,15 @@ Before finalizing findings in this family:
 - [ ] <Key epistemic/authority check>
 - [ ] <Key false-positive/collision check>
 - [ ] <Key coverage/unknown check>
+
+---
+
+## 7. Open Sources, APIs, and Tools Toolbox
+
+| Capability | Direct Endpoint / Source | Auth / Notes |
+| :--- | :--- | :--- |
+| **<Capability 1>** | `<Exact URL/query template>` | Key-free / Free key / Required headers |
+| **<Capability 2>** | `<Exact URL/query template>` | Notes & known rate/coverage limits |
+
+**Local CLI tools to leverage when installed:** `<tool1>`, `<tool2>`.
 ```

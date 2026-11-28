@@ -183,3 +183,26 @@ Before finalizing identity or attribution claims:
 - [ ] Did I run a contradiction check (timelines, geography, language, affiliations) before merging candidates?
 - [ ] Are login-walled platforms explicitly recorded as `Blocked` rather than "not found"?
 - [ ] Are historical bios, archived handles, and third-party aggregators clearly labeled by authority tier (`A3`/`A4`/`A5`) and date?
+
+---
+
+## 7. Open Sources, APIs, and Tools Toolbox
+
+Direct open endpoints and datasets for passive selector & profile lookup:
+
+| Capability | Direct Endpoint / Technique | Auth / Notes |
+| :--- | :--- | :--- |
+| **GitHub / GitLab Profiles & Commit Emails** | `https://api.github.com/users/<handle>` (& `/repos`, `/events/public`)<br>Append `.patch` to any public GitHub commit URL (`.../commit/<sha>.patch`) to inspect raw author name/email headers<br>`https://gitlab.com/api/v4/users?username=<handle>` | Key-free JSON (`A2`); note commit `From:` headers can be spoofed unless GPG-verified |
+| **Cryptographic Proofs & PGP** | `https://keybase.io/_/api/1.0/user/lookup.json?usernames=<handle>`<br>`https://keys.openpgp.org/pks/lookup?op=index&options=mr&search=<email>`<br>`https://keyserver.ubuntu.com/pks/lookup?op=index&options=mr&search=<query>` | Key-free (`A1`/`A2`); Keybase returns signed cross-platform proofs & PGP keys |
+| **Fediverse & Bluesky** | `https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=<handle>`<br>`https://<instance>/api/v1/accounts/lookup?acct=<handle>`<br>`https://<domain>/.well-known/webfinger?resource=acct:<user>@<domain>` | Key-free JSON (`A2`); check `verified_at` for `rel="me"` |
+| **Developer & Forum Accounts** | `https://hn.algolia.com/api/v1/users/<handle>` (& `/search?tags=author_<handle>`)<br>`https://api.stackexchange.com/2.3/users?inname=<name>&site=stackoverflow`<br>`https://www.reddit.com/user/<handle>/about.json` (custom `User-Agent`; may `403` on some IPs) | Key-free JSON (`A2`) |
+| **Email Avatar Hash** | `https://gravatar.com/<md5_or_sha256_of_lowercase_trimmed_email>.json` | Key-free JSON (`A2`): returns linked profile/accounts if public |
+| **Academic & Research Personas** | `https://pub.orcid.org/v3.0/search/?q=<query>` (`Accept: application/json`)<br>`https://api.openalex.org/authors?search=<name>` | Key-free JSON (`A2`/`A4`): affiliations, works, co-authors |
+| **Username URL Catalog** | `https://raw.githubusercontent.com/WebBreacher/WhatsMyName/main/wmn-data.json` | Maintained open JSON dataset of platform profile URL patterns |
+| **WordPress Author / Site Search** | `https://<domain>/wp-json/wp/v2/users`, `/wp-json/wp/v2/posts?search=<term>` | Key-free JSON (`A2`) on open WordPress sites |
+
+**High-signal search-engine operators (combine with a high-entropy anchor):**
+- `site:linkedin.com/in "<name>" "<org_or_city>"`, `site:x.com "<handle>"`, `"<exact_email>"`, `filetype:pdf "<name>" "<org>"`, `inurl:<handle> -site:<noisy_domain>`.
+
+**Local CLI tools to leverage when installed in the environment:**
+- `maigret`, `sherlock`, `holehe`, `ghunt`, `whatsmyname`, `gpg` (inspecting fetched `.asc` keys).

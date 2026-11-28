@@ -172,3 +172,22 @@ Before finalizing archival or historical findings:
 - [ ] Did I check domain registration/transfer dates and parked-page gaps to verify ownership continuity across eras?
 - [ ] Are `0` archive hits, exclusions, timeouts, or broken JS captures logged as `Bounded Negative`/`Blocked`/`Partial` rather than proof of historical absence?
 - [ ] Did I treat the earliest capture date as an **upper bound** on existence rather than the exact publication date?
+
+---
+
+## 7. Open Sources, APIs, and Tools Toolbox
+
+Direct archival APIs, URL replay modifiers, and historical corroboration feeds:
+
+| Capability | Direct Endpoint / Pattern | Auth / Notes |
+| :--- | :--- | :--- |
+| **Wayback Machine CDX Index** | `https://web.archive.org/cdx/search/cdx?url=<url>&output=json&fl=timestamp,original,statuscode,mimetype,digest,length&filter=!mimetype:warc/revisit&collapse=digest` | Key-free JSON (`A3`); add `matchType=exact\|prefix\|host\|domain`, `from=YYYYMMDD`, `to=YYYYMMDD`, `limit=N`; pace ~1–2s sequentially |
+| **Wayback Availability Check** | `https://archive.org/wayback/available?url=<url>&timestamp=YYYYMMDD` | Key-free JSON (`A3`); fast fallback when CDX returns `503` |
+| **Wayback Replay Modifiers** | `https://web.archive.org/web/<ts><flag>/<url>`<br>Flags: `id_` (raw unmodified bytes — **preferred**), `if_` (iframe/no toolbar), `im_` (image), `js_` (script), `cs_` (stylesheet) | Key-free (`A3`); pass `curl --compressed` (or check `\x1f\x8b` gzip) and inspect `X-Archive-Orig-*` headers |
+| **Common Crawl Index & WARC** | Crawl list: `https://index.commoncrawl.org/collinfo.json`<br>Query slice: `https://index.commoncrawl.org/<CC-MAIN-ID>-index?url=<url>&output=json`<br>Raw bytes: HTTP `Range: bytes=<offset>-<offset+length-1>` against `https://data.commoncrawl.org/<filename>` (gzip WARC record) | Key-free (`A3`); retry adjacent `CC-MAIN-*` slices on transient `502`/`504` |
+| **URLScan Historical Scans** | `https://urlscan.io/api/v1/search/?q=page.domain:<domain>` | Key-free JSON (`A4`): historical DOM links, redirects, IPs, screenshots |
+| **Secondary Web Archives** | `https://archive.today/<url>` (or `archive.ph` / `archive.is`), `https://ghostarchive.org/search?term=<url>`, `https://perma.cc`, UK Web Archive, Library of Congress Web Archives | Useful when Wayback has `robots.txt`/owner exclusions (some require browser due to CAPTCHA) |
+| **Deleted Public Code Archives** | Software Heritage (`https://archive.softwareheritage.org` — web browse or token-authenticated `/api/1/origin/...`; anonymous API may serve bot challenge), GitHub/GitLab forks & commit history | Recovers deleted repositories and historical `CNAME`/config commits |
+
+**Local CLI tools to leverage when installed:**
+- `curl -sS --compressed -D -` (capturing `X-Archive-Orig-*` headers + decompressed `id_` HTML without following redirects when auditing `3xx`), `waybackurls`, `gau`, Python `gzip`/`zlib` for raw `id_` and Common Crawl WARC byte-range decoding.

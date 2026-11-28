@@ -205,3 +205,33 @@ Before finalizing media, document, or location findings:
 - [ ] Did I check whether the image/video could be mirrored, cropped, or repurposed from an earlier event?
 - [ ] Are EXIF/PDF metadata fields treated as corroborating leads rather than tamper-proof truth?
 - [ ] Does my precision level match my evidence (exact point vs. street vs. city vs. country)?
+
+---
+
+## 7. Open Sources, APIs, and Tools Toolbox
+
+Concrete open endpoints, spatial query patterns, and local tools for visual
+verification, geolocation, and chronolocation:
+
+| Capability | Direct Endpoint / Source | Auth / Notes |
+| :--- | :--- | :--- |
+| **Geocoding & Reverse Geocoding** | `https://photon.komoot.io/api/?q=<query>` (and `/reverse?lon=<lon>&lat=<lat>`)<br>`https://nominatim.openstreetmap.org/search?q=<query>&format=json` (custom `User-Agent`) | Key-free GeoJSON/JSON (`A4`) |
+| **OSM Feature & Proximity Queries** | `https://overpass-api.de/api/interpreter` (alt mirror: `https://overpass.kumi.systems/api/interpreter`)<br>Bbox fallback: `https://api.openstreetmap.org/api/0.6/map.json?bbox=<minLon>,<minLat>,<maxLon>,<maxLat>` | Key-free (`A4`); use `around:<meters>` in Overpass QL to intersect 2–3 landmarks |
+| **Geotagged Reference Photos** | `https://commons.wikimedia.org/w/api.php?action=query&list=geosearch&gscoord=<lat>\|<lon>&gsradius=500&gsnamespace=6&format=json` (custom `User-Agent`)<br>Street imagery: Google Street View, Mapillary, KartaView, Yandex Panoramas | Key-free (`A5` provenance; visual geometry match is `Derived`) |
+| **Historical Hourly Weather (Chronolocation)** | `https://archive-api.open-meteo.com/v1/archive?latitude=<lat>&longitude=<lon>&start_date=YYYY-MM-DD&end_date=YYYY-MM-DD&hourly=temperature_2m,cloud_cover,precipitation,snowfall` | Key-free JSON (`A4`): verifies overcast/rain/snow/temp back decades |
+| **Video Metadata & Thumbnails** | `https://www.youtube.com/oembed?url=<video_url>&format=json`<br>`https://i.ytimg.com/vi/<video_id>/maxresdefault.jpg` (or `hqdefault.jpg`) | Key-free (`A2`); works even when full watch HTML is noisy |
+| **Country Visual Clue References** | PlonkIt (`plonkit.net/guide`), GeoTips (`geotips.net`), Bollard/Pole/Plate visual guides | Open references for road markings, plates, utility poles, bollards |
+| **Solar Geometry / Shadows** | SunCalc (`suncalc.org`), NOAA solar equations, or local Python `astral`/`pysolar` azimuth calculation | Computes solar azimuth & elevation for any `(lat, lon, UTC time)` |
+| **Reverse Image Search Surfaces** | Google Lens / Images, Yandex Images (strong on Cyrillic/Eastern Europe/landmarks), Bing Visual Search, TinEye (exact earliest-crawl tracking) | Browser/interactive or API where available |
+
+**Reusable Overpass QL proximity pattern** (find feature A within `300m` of feature B inside an area):
+```text
+[out:json][timeout:25];
+area["name"="Lisboa"]->.a;
+(node["tourism"="artwork"](area.a);)->.p1;
+(way["building"]["name"~"Pavilhão",i](area.a)(around.p1:300););
+out center;
+```
+
+**Local CLI & Python tools to leverage when installed:**
+- `exiftool`, `ffprobe` / `ffmpeg` (keyframe extraction: `ffmpeg -i vid.mp4 -vf fps=1 frame_%03d.png`), `pdfinfo` / `pypdf`, `tesseract` (OCR), `zbarimg` (QR/barcode), `yt-dlp`, Python `Pillow` (high-zoom cropping/flipping/contrast enhancement).

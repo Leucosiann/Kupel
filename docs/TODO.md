@@ -5,54 +5,25 @@
 
 ---
 
-## Aşama 1 — Çekirdekteki Gereksiz Kısıtları Esnetme ve Teknik Hijyen
+## Aşama 1 — Çekirdekteki Gereksiz Kısıtları Esnetme ve Teknik Hijyen *(Tamamlandı — `v0.5.0`)*
 
-- [ ] **1.1. `SKILL.md` içerisindeki kısıtlayıcı tonu "Yetenek & Araç Keşfi" yaklaşımına çevir**
-  - **Ne yapılacak:** *"Passive and lawful first / Do not..."* ağırlıklı savunmacı dili ve sabit *"default: 2 hops"* gibi yapay tavanları esnet; yerine **Ortam Yetenek Keşfi (Environment & Tool Discovery)** ekle (*ortamda `python`, `curl`, `dig`, `whois`, `exiftool`, `ffprobe`, `yt-dlp`, `subfinder`, `maigret`, tarayıcı vb. hangi araçlar varsa kullan; yoksa doğrudan açık HTTP/JSON API uç noktalarına git*).
-  - **Neden:** Kullanıcı derin veya aktif/yarı-pasif bir araştırma istediğinde skill LLM'in elini bağlamamalı, elindeki araç setini sonuna kadar kullanmasını sağlamalı.
+- [x] **1.1. `SKILL.md` içerisindeki kısıtlayıcı tonu "Yetenek & Araç Keşfi" yaklaşımına çevir** (`03c3791`)
+  - **Ne yapıldı:** Savunmacı yasak dili ve sabit *"default: 2 hops"* tavanı kaldırılıp **Tool Discovery & Operating Principles** bölümü eklendi; ortamda kurulu CLI/Python/tarayıcı araçlarını ve açık API'ları doğrudan kullanma yönlendirmesi konuldu.
 
-- [ ] **1.2. Küçük iç doküman senkronunu kapat ve `scripts/validate_skill.py` ekle**
-  - **Ne yapılacak:** `Confirmed Related Entities` kararını `selectors-and-people.md`, `pivot-and-workflows.md` ve `report-template.md` dosyalarında eşitle; kırık link / `#anchor` / YAML frontmatter denetimini kalıcı tek bir betiğe al.
-  - **Neden:** LLM'i kısıtlamadan, modüller büyüdükçe doküman içi kırık referansları sıfırda tutar.
+- [x] **1.2. Küçük iç doküman senkronunu kapat ve `scripts/validate_skill.py` ekle** (`03c3791`)
+  - **Ne yapıldı:** `Confirmed Related Entities` kararı `selectors-and-people.md`, `pivot-and-workflows.md` ve `report-template.md` dosyalarında eşitlendi; kalıcı [validate_skill.py](../scripts/validate_skill.py) betiği eklendi.
 
 ---
 
-## Aşama 2 — Mevcut 5 Modülü "Doğrudan Kullanılabilir Kaynak, API ve Araç Kataloğu" ile Güçlendirme
+## Aşama 2 — Mevcut 5 Modülü "Doğrudan Kullanılabilir Kaynak, API ve Araç Kataloğu" ile Güçlendirme *(Tamamlandı — `v0.6.0`)*
 
-Mevcut modüller metodolojiyi iyi anlatıyor ancak LLM'in doğrudan çağırabileceği **somut uç nokta, veri seti ve araç repertuarı** genişletilmeli:
+Tüm 5 modüle **canlı test edilerek doğrulanmış** (ölü `bgpview.io` ve `timetravel.mementoweb.org` elenerek, `401`/`POST`/`User-Agent` gereksinimleri açıkça işaretlenerek) **§7 Open Sources, APIs, and Tools Toolbox** bölümleri eklendi ve [module-template.md](../.agents/skills/osint/resources/module-template.md) buna göre güncellendi:
 
-- [ ] **2.1. `infrastructure.md` — Teknik ve Ağ Kaynak Envanteri Ekle**
-  - **Eklenecek kaynak/araçlar:**
-    - *Anahtarsız/Açık API'lar:* Shodan InternetDB (`internetdb.shodan.io/<ip>` — açık port, CPE, CVE, hostname), URLScan API (`urlscan.io/api/v1/search/`), AlienVault OTX Passive DNS (`otx.alienvault.com/api/v1/indicators/`), HackerTarget / RapidDNS, `dns.google/resolve` & Cloudflare DoH, `rdap.org`, `crt.sh` & CertSpotter API, RIPEstat (`stat.ripe.net/data/`) & BGPView, PeeringDB API.
-    - *Kod & Paket Kaynakları:* `grep.app`, GitHub Search/REST API, npm (`registry.npmjs.org`), PyPI (`pypi.org/pypi/<pkg>/json`), Crates.io, Docker Hub API.
-    - *CLI / Aktif-Pasif Araçlar (ortamda varsa):* `subfinder`, `amass`, `httpx`, `dig`, `whois`, `openssl s_client`, `whatweb`, `wafw00f`, `nuclei`.
-  - **Neden:** LLM sadece `crt.sh` ve standart DNS ile sınırlı kalmaz; tek IP veya domain'den pasif DNS geçmişine, açık servis özetlerine ve paket ekosistemine doğrudan ulaşır.
-
-- [ ] **2.2. `selectors-and-people.md` — Açık Profil API'ları, Veri Setleri ve CLI Araçları Ekle**
-  - **Eklenecek kaynak/araçlar:**
-    - *Doğrudan Sorgulanabilir Uç Noktalar:* GitHub API + `.patch` commit e-posta tekniği (`github.com/<u >/<repo>/commit/<sha>.patch`), GitLab API, Bluesky AppView API, Mastodon WebFinger (`/.well-known/webfinger?resource=acct:...`) & Lookup API, Reddit JSON (`/user/<u>/about.json`), Hacker News Algolia API (`hn.algolia.com/api/v1/users/`), Keybase API (`keybase.io/_/api/1.0/user/lookup.json`), PGP Keyservers (`keys.openpgp.org`, `keyserver.ubuntu.com`), Gravatar JSON (`gravatar.com/<sha256>.json`), Stack Exchange API, ORCID (`pub.orcid.org`) & OpenAlex (`api.openalex.org/authors`).
-    - *Platform Keşif Veri Setleri & CLI Araçları:* WhatsMyName açık JSON veri seti (yüzlerce sitede kullanıcı adı URL şablonları), `maigret`, `sherlock`, `holehe`, `ghunt` (ortamda kuruluysa).
-    - *Arama Motoru (Dork) Şablonları:* Platform bazlı hedefli `site:`, `inurl:`, `intitle:`, `filetype:` kalıpları.
-  - **Neden:** LLM kapalı sosyal medya duvarlarına çarptığında ezbere arama yapmak yerine doğrudan JSON döndüren açık uç noktalardan yüksek kaliteli veri çeker.
-
-- [ ] **2.3. `media-and-location.md` — Coğrafi Sorgu, Hava Durumu, Güneş Açısı ve Görsel Kaynaklar Ekle**
-  - **Eklenecek kaynak/araçlar:**
-    - *Coğrafi & Görsel API'lar:* Hazır **Overpass QL sorgu şablonları** (iki/üç nesneyi belirli yarıçapta kesiştirme — örn. *"köprü + demiryolu + cami/kilise 300m içinde"*), Nominatim & Photon (`photon.komoot.io`), Wikimedia Commons GeoSearch API (koordinat etrafındaki fotoğrafları listeleme), Wikidata SPARQL, Mapillary / KartaView.
-    - *Kronolokasyon Kaynakları:* **Open-Meteo Historical Weather API** (`archive-api.open-meteo.com/v1/archive` — anahtarsız geçmiş saatlik bulut/yağış/sıcaklık doğrulaması), güneş azimut/yükselti hesaplama formülü/Python şablonu.
-    - *Ülke/Bölge Görsel İpucu Rehberleri:* Plaka, elektrik direği, bollard, yol çizgisi, sokak tabelası ayrımı için açık referans kaynaklar (GeoTips / PlonkIt mantığı).
-    - *CLI / Yerel Araçlar:* `exiftool`, `ffprobe`/`ffmpeg`, `pdfinfo`/`pypdf`, `tesseract` (OCR), `zbarimg` (QR/barkod), `yt-dlp`.
-  - **Neden:** Görsel konum ve zaman doğrulamasında LLM'e doğrudan çalıştırabileceği Overpass QL, geçmiş hava durumu API'sı ve yerel medya ayrıştırma araçlarını verir.
-
-- [ ] **2.4. `organizations.md` — Küresel Sicil, İhale, Marka/Patent ve Mahkeme API'ları Ekle**
-  - **Eklenecek kaynak/araçlar:**
-    - *Kurumsal & Finansal API'lar:* GLEIF LEI API (`api.gleif.org`), SEC EDGAR REST & Full-Text Search API (`data.sec.gov`, `efts.sec.gov` — özel `User-Agent` başlık gereksinimiyle birlikte!), IRS EO BMF CSV & TEOS XML indeksleri, ProPublica Nonprofit API, UK Companies House & Charity Commission, OpenCorporates, EU VIES VAT kontrolü.
-    - *İlişki, Yaptırım, İhale & Mahkeme Kaynakları:* **OpenSanctions** (`opensanctions.org`), **LittleSis API** (`littlesis.org` — yönetim kurulu/bağış ağları), USASpending API, EU TED (Avrupa ihaleleri), Dünya Bankası yaptırım/proje API'ları, **CourtListener REST API** (`courtlistener.com/api/rest/v4/`), WIPO / EUIPO / Google Patents (`patents.google.com`).
-  - **Neden:** Eval 4 ve Eval 5'te görüldüğü üzere LLM hangi açık toplu veri veya API'nın var olduğunu bildiğinde CAPTCHA'lı eyalet/ülke portallarının etrafından saniyeler içinde dolaşabiliyor.
-
-- [ ] **2.5. `archives-historical.md` — Kod Arşivleri ve Çoklu Arşiv Uç Noktaları Ekle**
-  - **Eklenecek kaynak/araçlar:**
-    - **Software Heritage API** (`archive.softwareheritage.org/api/1/` — silinmiş GitHub/GitLab/paket repolarını ve commit geçmişini kurtarmak için anahtarsız açık API!), Wayback tam flag tablosu (`id_`, `if_`, `im_`, `js_`, `cs_`), Common Crawl CDX + WARC byte-range okuma kalıbı, Memento TimeMap (`timetravel.mementoweb.org/timemap/json/`), URLScan geçmiş DOM/ekran görüntüsü arşivi, Archive.today / Ghostarchive / Perma.cc.
-  - **Neden:** Sadece silinmiş web sayfalarını değil, silinmiş açık kaynak kod depolarını ve geçmiş DOM durumlarını da kurtarma yeteneği kazandırır.
+- [x] **2.1. `infrastructure.md`** — DoH, RDAP, `crt.sh`/CertSpotter, Shodan InternetDB, URLScan, HackerTarget/OTX, RIPEstat/PeeringDB, npm/PyPI/Crates/Docker Hub + CLI araçları (`dig`, `whois`, `openssl`, `subfinder`, `amass`, `httpx`, `whatweb`, `nuclei`).
+- [x] **2.2. `selectors-and-people.md`** — GitHub API + `.patch` tekniği, GitLab, Keybase, OpenPGP/Ubuntu HKP, Bluesky/Mastodon/WebFinger, HN Algolia, Stack Exchange, Reddit, Gravatar, ORCID/OpenAlex, WhatsMyName JSON, WordPress API + dork şablonları & CLI araçları (`maigret`, `sherlock`, `holehe`, `ghunt`).
+- [x] **2.3. `media-and-location.md`** — Photon/Nominatim, Overpass QL kesişim şablonu + OSM v0.6 bbox, Wikimedia GeoSearch, Open-Meteo Historical Weather API, YouTube oEmbed/thumbnail, PlonkIt/GeoTips, SunCalc + yerel CLI/Python araçları (`exiftool`, `ffprobe`, `pypdf`, `tesseract`, `zbarimg`, `yt-dlp`).
+- [x] **2.4. `organizations.md`** — GLEIF LEI, SEC EDGAR REST & EFTS (`User-Agent` notuyla), IRS EO BMF/TEOS & ProPublica, UK Companies House/Charity Commission, EU VIES VAT, LittleSis API, USASpending (`POST` JSON), EU TED, OpenSanctions/CourtListener (web vs. API token ayrımı), Google Patents/WIPO/EUIPO.
+- [x] **2.5. `archives-historical.md`** — Wayback CDX + Availability + tam flag seti (`id_`/`if_`/`im_`/`js_`/`cs_`), Common Crawl Index + WARC byte-range, URLScan, Archive.today/Ghostarchive/Perma.cc, Software Heritage (anonim bot-check uyarısıyla) + `curl --compressed`/WARC CLI araçları.
 
 ---
 
