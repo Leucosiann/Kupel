@@ -35,7 +35,10 @@ grant record.
     Identifier Foundation (GLEIF LEI).
   - *Nonprofits & charities:* National charity registers (e.g., UK Charity
     Commission, IRS Exempt Organizations Business Master File `eo_<st>.csv` and
-    TEOS XML bulk feeds, national public-benefit/ANBI registers).
+    TEOS XML bulk feeds, national public-benefit/ANBI registers). Note that
+    dual-status charitable companies (e.g., UK company-limited-by-guarantee
+    charities) appear on *both* company and charity registers, which can diverge
+    slightly in trustee dates or income presentation — cross-check both.
 - **Respect the `A1` caveat:** Distinguish *agency determinations* (status,
   incorporation date, tax-exempt ruling) from *filer-submitted statutory
   declarations* hosted by the agency (narrative descriptions, officer hours,
@@ -47,6 +50,13 @@ grant record.
     annual report group/subsidiary notes), Persons with Significant Control
     (PSC) / beneficial ownership registers, share-capital & confirmation
     statements, director appointment/resignation history.
+  - *Listed-issuer PSC exemptions & threshold rules:* Regulated-market listed
+    companies (e.g., LSE Main Market `plc`) are typically **PSC-exempt** at
+    company registries. Pivot immediately to **major-shareholding notifications
+    (UK DTR 5 TR-1 / US SEC Schedule 13D/13G), monthly Total Voting Rights
+    (TVR), Relationship Agreements, and Takeover Panel concert-party
+    disclosures**. Account explicitly for threshold blind spots (e.g., sub-3%
+    stakes or intra-percentage-band changes that trigger no TR-1).
   - *Nonprofit filings:* Governing body voting vs. independent counts, sole-
     member or special appointment powers (e.g., IRS Form 990 Part VI + Schedule
     O), officer/director/key-employee tables (Part VII), related-party loans or
@@ -70,7 +80,10 @@ grant record.
 ### Step 4 — Intellectual Property, Procurement, and Sanctions (`A1` / `A4`)
 - **Trademarks & patents:** Query public IP registries (USPTO TSDR, UK IPO,
   EUIPO, WIPO Global Brand Database) to verify IP owner identity and assignment
-  chains across corporate restructurings.
+  chains across corporate restructurings. Where IP portals enforce CAPTCHAs or
+  API keys (e.g., UK IPO `403`, unauthenticated USPTO TSDR resets), log as
+  `Blocked` and pivot to audited statutory IP/related-party notes (`A1`/`A2`)
+  and brand/trademark rules pages (`A2`/`A3`).
 - **Public contracts & grants:** Check open procurement/grant portals (e.g.,
   USASpending, EU TED, national tender registers) for public-sector ties.
 - **Sanctions & enforcement lists:** Check official consolidated lists (OFAC,
@@ -130,6 +143,10 @@ grant record.
   3. Cross-check published audited annual reports (`A2`) and reputable
      secondary mirrors (`A4 (mirroring A1)` such as OpenCorporates or
      ProPublica), explicitly marking state-specific file numbers unverified.
+- **Registry statutory PDFs are image-only scans (zero extractable text):**
+  - Pivot passively to the native digital-text twin of the same statutory
+    accounts hosted on the national charity regulator portal or the issuer's
+    investor-relations / ESEF / UKSEF reporting page (`A1` or `A2 (mirroring A1)`).
 - **Secondary mirror API returns `403` or lags behind the latest filing year:**
   - Switch directly to the upstream `A1` registry portal or official bulk feed.
 - **Private closely-held entity with minimal statutory disclosure:**

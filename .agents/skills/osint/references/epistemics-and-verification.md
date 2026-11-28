@@ -26,7 +26,7 @@ Tag every logged evidence item `[E#]` with its authority tier and UTC date:
   - Authoritative DNS answers, RDAP/WHOIS registry records, official RIR query APIs (ARIN/RIPEstat/APNIC), Certificate Transparency (CT) logs, government business/court/sanctions registries (e.g., SEC EDGAR, UK Companies House), signed cryptographic proofs.
   - *Caveat:* Distinguish *agency/protocol determinations* (e.g., RIR allocations, DNS answers, IRS tax-exempt status) from *filer-submitted statutory declarations* hosted by an `A1` registry (e.g., Form 990 narratives, WHOIS registrant text, self-signed cert fields), which reflect what was formally filed rather than independent verification of every factual detail.
 - **`A2` — Primary First-Party Source**
-  - Target's official website, `security.txt`, official GitHub/GitLab org, primary verified social profile, original unedited file/media published by its creator.
+  - Target's official website, `security.txt`, official GitHub/GitLab org, primary verified social profile, original unedited file/media published by its creator. When an issuer's official investor portal mirrors regulated filings (e.g., LSE RNS feeds or digital twins of `A1`-filed annual reports), denote `A2 (mirroring A1)`.
   - *Caveat:* Self-published claims represent what the actor *claims*, not necessarily external truth.
 - **`A3` — Preserved Historical Snapshot**
   - Wayback Machine, archive.today, historical DNS/CT snapshots, preserved official documents. When an archive preserves a primary/official source, denote it `A3 (of A1/A2)` to keep both archival age and original provenance clear.
@@ -67,8 +67,9 @@ Record the coverage status of every major check:
 OSINT's highest-severity error is **false conflation** (merging two distinct people, companies, or infrastructures into one). Apply this 3-tier tie model before linking two records `X` and `Y`:
 
 ### Tie Strength Tiers
-1. **Strong Technical or Bidirectional Anchor**
-   - **Strong Technical / Cryptographic (`A1`):** Shared unique cryptographic or protocol-verified control (PGP fingerprint, DNS TXT domain verification such as `_atproto` or GitHub `is_verified: true`, verified `rel="me"`, official registry filing explicitly linking both entities via registration IDs).
+1. **Strong Technical, Registry, or Bidirectional Anchor**
+   - **Strong Technical / Cryptographic (`A1` — domain/account level):** Shared unique cryptographic or protocol-verified control (PGP fingerprint, DNS TXT domain verification such as `_atproto` or GitHub `is_verified: true`, verified `rel="me"`).
+   - **Strong Official Registry (`A1` — entity level):** Official corporate, charity, tax, or regulatory filing explicitly linking entities via unique registration IDs (keep entity-level `A1` ties distinct from domain-level `A1` technical ties).
    - **Strong Bidirectional Editorial (`A2` ↔ `A2`):** Explicit reciprocal links on primary surfaces (`Site A` links to `Profile B` AND `Profile B` links back to `Site A`). Note the absence of `A1` technical verification when relevant.
    - *Archive-corroborated hybrid:* A live `A2` outbound link paired with a recent `A3` archived reciprocal link (when the live return page is `Blocked` by WAF/403) qualifies as **Confirmed (archive-corroborated as of capture date)** provided no contradictions exist.
 2. **Corroborated Multi-Anchor Tie**

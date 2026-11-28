@@ -2,13 +2,14 @@
 name: osint
 description: >-
   Conduct focus-agnostic Open-Source Intelligence (OSINT) investigations across
-  technical infrastructure, digital selectors and public personas, media, documents,
-  and geolocation. Use when verifying claims, mapping public footprints, pivoting
-  between open-source leads, correlating entities, or auditing unknowns from
-  publicly accessible evidence. Skip for private internal codebase analysis or
-  tasks requiring unauthorized access.
+  technical infrastructure, digital selectors and public personas, organizations
+  and corporate/charity registries, media, documents, and geolocation. Use when
+  verifying claims, mapping public footprints, pivoting between open-source
+  leads, correlating entities, or auditing unknowns from publicly accessible
+  evidence. Skip for private internal codebase analysis or tasks requiring
+  unauthorized access.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # OSINT Investigation Framework
