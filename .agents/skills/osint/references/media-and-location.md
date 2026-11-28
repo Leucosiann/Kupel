@@ -138,7 +138,7 @@ Check for common distortion/fabrication signals before endorsing authenticity:
 | :--- | :--- | :--- |
 | Domain/URL on a sign, screenshot address bar, watermark, or PDF link | Domain ownership, hosting, archives | [infrastructure.md](infrastructure.md) |
 | Social handle watermark, PDF author name, photographer credit, email on sign | Persona, cross-platform accounts | [selectors-and-people.md](selectors-and-people.md) |
-| Business/shop name + city identified on storefront | Local registry, official website, Google/OSM listing | Core loop / [infrastructure.md](infrastructure.md) |
+| Business/shop name + city identified on storefront | Local registry, official website, Google/OSM listing | [organizations.md](organizations.md) / [infrastructure.md](infrastructure.md) |
 | Confirmed coordinates + date window | Satellite/Street View historical timeline, local news/weather records | [pivot-and-workflows.md](pivot-and-workflows.md) |
 
 ---

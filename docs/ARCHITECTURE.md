@@ -52,7 +52,8 @@ REA's cryptographic `ev_<sha256>` IDs and retained-view pointers work because a 
             │   ├── pivot-and-workflows.md           # Cross-domain pivot matrix + 5 guided workflows
             │   ├── infrastructure.md                # Archetype 1: Structural / Technical
             │   ├── selectors-and-people.md          # Archetype 2: Ambiguous / Identity
-            │   └── media-and-location.md            # Archetype 3: Visual / Contextual
+            │   ├── media-and-location.md            # Archetype 3: Visual / Contextual
+            │   └── organizations.md                 # Phase 2 Family 1: Corporate / Nonprofit Registries
             └── resources/
                 ├── module-template.md               # Canonical schema for future families
                 └── report-template.md               # Compact evidence-backed report template
@@ -76,13 +77,13 @@ Every future OSINT family maps structurally onto one (or a hybrid) of these thre
 
 Once the core skeleton is empirically validated on live exercises, additional mutually-exclusive families plug into `.agents/skills/osint/references/` using `resources/module-template.md` and one new routing row in `SKILL.md`:
 
-| Planned Family | Archetype Alignment | Core Scope |
-| :--- | :--- | :--- |
-| `organizations` | Structural + Identity | Corporate registries, filings, officers/UBO, trademarks/patents, procurement, sanctions/PEP |
-| `archives-historical` | Structural + Provenance | Deep archival diffing, Wayback/CDX, cached indexes, historical DNS/CT/WHOIS timelines |
-| `financial-crypto` | Structural + Graph | Public blockchain ledgers, address clustering/tagging, exchange/bridge pivots, public grants/filings |
-| `transport-telemetry` | Structural + Geospatial | Aviation (ADS-B, tail/ICAO hex registries), Maritime (AIS, MMSI/IMO, port calls), rail/logistics |
-| `regional-registries` | Pluggable Locale Packs | Jurisdiction-specific open registries, transliteration/script variants, local naming & ID conventions |
+| Planned Family | Status | Archetype Alignment | Core Scope |
+| :--- | :---: | :--- | :--- |
+| `organizations` | **Implemented (`v0.3.0`)** | Structural + Identity | Corporate/nonprofit registries, filings, officers/PSC/UBO, trademarks/patents, procurement, sanctions/PEP |
+| `archives-historical` | Planned | Structural + Provenance | Deep archival diffing, Wayback/CDX, cached indexes, historical DNS/CT/WHOIS timelines |
+| `financial-crypto` | Planned | Structural + Graph | Public blockchain ledgers, address clustering/tagging, exchange/bridge pivots, public grants/filings |
+| `transport-telemetry` | Planned | Structural + Geospatial | Aviation (ADS-B, tail/ICAO hex registries), Maritime (AIS, MMSI/IMO, port calls), rail/logistics |
+| `regional-registries` | Planned | Pluggable Locale Packs | Jurisdiction-specific open registries, transliteration/script variants, local naming & ID conventions |
 
 ---
 

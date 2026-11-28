@@ -15,8 +15,9 @@ whether the edge is **Observed** (direct link/record) or **Inferred**
 
 | Starting Fact | Pivot Mechanism | Resulting Lead | Target Module | Typical Tie Strength |
 | :--- | :--- | :--- | :--- | :--- |
-| Domain / Website | `/legal`, `security.txt`, `SOA`, HTML outbound links | Org legal name, email, social handles | `selectors-and-people` / Core | Observed (`A1`/`A2`) |
+| Domain / Website | `/legal`, `security.txt`, `SOA`, HTML outbound links | Org legal name, registry ID, email, social handles | `organizations` / `selectors-and-people` | Observed (`A1`/`A2`) |
 | Domain / Website | CT logs (`crt.sh`), DNS `TXT`/`MX`, unique analytics ID | Subdomains, SaaS stack, sister domains | `infrastructure` | Strong (verify non-CDN) |
+| Organization / Filing | Subsidiary schedules, PSC/UBO, trademarks, official URLs | Related entities, directors/officers, domains | `organizations` / `selectors-and-people` / `infrastructure` | Strong (`A1` filing) |
 | Custom-domain Email | Extract domain (`@example.org`) | Org site, MX/SPF, staff pages | `infrastructure` | Strong (`A1`/`A2`) |
 | Freemail / Handle | Exact search, Git commits, PGP, Gravatar, bio links | Cross-platform accounts, personal site | `selectors-and-people` | Weak → Verify via Entity Resolution |
 | Public Profile | Outbound personal URL + reverse link check | Domain + confirmed bidirectional tie | `infrastructure` | Strong if bidirectional |

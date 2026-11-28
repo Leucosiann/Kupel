@@ -8,7 +8,7 @@ description: >-
   publicly accessible evidence. Skip for private internal codebase analysis or
   tasks requiring unauthorized access.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # OSINT Investigation Framework
@@ -61,6 +61,7 @@ load unrelated modules.
 | Domain, subdomain, DNS, RDAP/WHOIS, IP/ASN, TLS cert, HTTP/HTML, tracking ID, public repo, deep web-infra history | [references/infrastructure.md](references/infrastructure.md) |
 | Username/handle, email, phone format, public profile, bio, social network, person attribution | [references/selectors-and-people.md](references/selectors-and-people.md) |
 | Image, video, audio, document metadata (PDF/Office), reverse visual search, geolocation, chronolocation | [references/media-and-location.md](references/media-and-location.md) |
+| Company, nonprofit/charity, corporate registry, ownership/UBO/PSC, governance, officers, trademarks, filings | [references/organizations.md](references/organizations.md) |
 | Entity merging/disambiguation, conflicting sources, access-wall fallbacks, authority disputes, or full evidence reports | [references/epistemics-and-verification.md](references/epistemics-and-verification.md) |
 | Multi-hop pivoting across ≥2 archetypes or optional structured playbooks (`triage`, `map`, `resolve`, `verify`, `compare`) | [references/pivot-and-workflows.md](references/pivot-and-workflows.md) |
 | Full structured investigation deliverable | [resources/report-template.md](resources/report-template.md) |
@@ -71,9 +72,9 @@ analysis is needed. Skip `pivot-and-workflows.md` for single-archetype tasks or
 when the user already supplied fixed questions rather than open-ended multi-hop
 exploration.)*
 
-For domains not yet covered by a dedicated module (such as corporate registries,
-crypto ledgers, or aviation/maritime telemetry), apply the core loop and
-epistemic rules here plus [references/epistemics-and-verification.md](references/epistemics-and-verification.md).
+For domains not yet covered by a dedicated module (such as crypto ledgers,
+aviation/maritime telemetry, or jurisdiction-specific portals), apply the core
+loop and epistemic rules here plus [references/epistemics-and-verification.md](references/epistemics-and-verification.md).
 
 ## Core Investigation Loop
 

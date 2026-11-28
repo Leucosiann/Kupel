@@ -24,7 +24,8 @@ Most OSINT prompts degrade into bloated tool/bookmark lists or hallucinated gues
 │   ├── pivot-and-workflows.md              # Cross-domain pivot matrix + 5 guided workflows
 │   ├── infrastructure.md                   # Archetype 1: Structural / Technical
 │   ├── selectors-and-people.md             # Archetype 2: Ambiguous / Identity
-│   └── media-and-location.md               # Archetype 3: Visual / Contextual / Geolocation
+│   ├── media-and-location.md               # Archetype 3: Visual / Contextual / Geolocation
+│   └── organizations.md                    # Phase 2 Family 1: Corporate / Nonprofit Registries
 └── resources/
     ├── module-template.md                  # Blueprint for adding Phase 2 families
     └── report-template.md                  # Compact evidence & unknowns ledger template

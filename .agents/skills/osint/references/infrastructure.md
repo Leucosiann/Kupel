@@ -97,7 +97,7 @@ brute-forcing, or vulnerability probing unless explicitly authorized).
 | Observed Fact in `infrastructure` | Pivot Target | Next Module |
 | :--- | :--- | :--- |
 | `security.txt`, `SOA` email, privacy contact, commit email | Email / handle / person | [selectors-and-people.md](selectors-and-people.md) |
-| Legal entity name, registration ID, physical address on `/legal` or EV/OV cert | Company filings / corporate structure | Core loop (or future `organizations`) |
+| Legal entity name, registration ID, physical address on `/legal` or EV/OV cert | Company filings / corporate structure | [organizations.md](organizations.md) |
 | Unique custom analytics/AdSense ID, unique non-CDN SAN domain, unique custom nameserver | Co-operated sister domains | `infrastructure.md` (same module, bounded depth) |
 | Embedded images, PDFs (annual reports, whitepapers), campus/office photos | Document metadata / visual location | [media-and-location.md](media-and-location.md) |
 | Historical domain redirect or prior branding in Wayback Machine | Ownership transfer / prior identity | [pivot-and-workflows.md](pivot-and-workflows.md) |

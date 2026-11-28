@@ -1,0 +1,149 @@
+# Organizations Module (Archetype: Hybrid — Structural / Identity)
+
+Load this module when the seed or pivot involves legal entities, companies,
+nonprofits/charities, corporate registries, beneficial ownership, governance,
+officers/directors, parent–subsidiary structures, trademarks/patents, public
+procurement, or sanctions/regulatory filings.
+
+---
+
+## 1. Seed Triggers and Core Questions
+
+**Typical seeds:** Legal entity name, brand/trading name (DBA), company or
+charity registration number, tax/entity ID (EIN, VAT, LEI, CIK, CRN, KvK,
+RSIN), legal/imprint page, officer/director name + org context, trademark or
+grant record.
+
+**Core questions answered:**
+- What is the exact legal identity, jurisdiction, registration ID, and current status (Active / Dormant / Dissolved)?
+- Who owns, governs, or controls the organization (parent/subsidiaries, disregarded entities, PSC/UBO, sole-member bylaws, board vs. officers)?
+- How are legal roles split across related entities (contracting party, IP/trademark holder, fundraising charity, operating subsidiary)?
+- What do authoritative filings establish about leadership, finances, or compliance, and what is lagged or undisclosed?
+
+---
+
+## 2. Passive Collection and Analysis Sequence
+
+### Step 1 — Anchor Exact Legal Identity & Jurisdiction (`A1`)
+- **Separate brand from legal entity:** Never assume a website brand equals a
+  single legal corporation; record exact registered spelling, legal form
+  (Ltd, plc, Inc., LLC, Stichting, GmbH, A.Ş.), domicile, and unique registry ID.
+- **Query open authoritative registries (`A1`) first:**
+  - *Corporate & securities:* National open company registers (e.g., UK
+    Companies House, EU BRIS / national open commercial portals), securities
+    regulators (e.g., US SEC EDGAR, UK RNS/FCA), and the Global Legal Entity
+    Identifier Foundation (GLEIF LEI).
+  - *Nonprofits & charities:* National charity registers (e.g., UK Charity
+    Commission, IRS Exempt Organizations Business Master File `eo_<st>.csv` and
+    TEOS XML bulk feeds, national public-benefit/ANBI registers).
+- **Respect the `A1` caveat:** Distinguish *agency determinations* (status,
+  incorporation date, tax-exempt ruling) from *filer-submitted statutory
+  declarations* hosted by the agency (narrative descriptions, officer hours,
+  box-declared websites).
+
+### Step 2 — Map Ownership, Governance, and Group Structure (`A1` / `A2`)
+- **Extract high-signal structural schedules (summary-first):**
+  - *Corporate filings:* Parent/subsidiary lists (e.g., SEC 10-K Exhibit 21,
+    annual report group/subsidiary notes), Persons with Significant Control
+    (PSC) / beneficial ownership registers, share-capital & confirmation
+    statements, director appointment/resignation history.
+  - *Nonprofit filings:* Governing body voting vs. independent counts, sole-
+    member or special appointment powers (e.g., IRS Form 990 Part VI + Schedule
+    O), officer/director/key-employee tables (Part VII), related-party loans or
+    transactions (Schedule L), and disregarded/related entities (Schedule R).
+- **Compare statutory titles vs. public titles:** Legal officer roles in `A1`
+  filings often differ materially from marketing/executive titles on `A2`
+  websites or press releases; document both when they diverge.
+- **Apply multi-entity resolution:** Use `Confirmed Related Entities (Parent /
+  Subsidiary / Same Ecosystem)` for legally distinct vehicles (separate
+  company numbers/EINs) verified under common ownership or control.
+
+### Step 3 — Cross-Check First-Party Disclosures (`A2`)
+- Inspect `/legal`, `/terms`, `/privacy`, `/impressum`, `/about`, `/investors`,
+  `/governance`, `/donate`, and `/brand/trademarks`.
+- Map **which legal entity** performs each public role: user-facing contract
+  counterparty, data controller, trademark owner, donation recipient, and
+  domain operator.
+- Inspect published annual reports, accounts, or impact PDFs (pivot to
+  [media-and-location.md](media-and-location.md) if document metadata matters).
+
+### Step 4 — Intellectual Property, Procurement, and Sanctions (`A1` / `A4`)
+- **Trademarks & patents:** Query public IP registries (USPTO TSDR, UK IPO,
+  EUIPO, WIPO Global Brand Database) to verify IP owner identity and assignment
+  chains across corporate restructurings.
+- **Public contracts & grants:** Check open procurement/grant portals (e.g.,
+  USASpending, EU TED, national tender registers) for public-sector ties.
+- **Sanctions & enforcement lists:** Check official consolidated lists (OFAC,
+  EU, UN, UK OFSI) **only with multi-attribute matching** (exact entity ID,
+  jurisdiction, address, aliases) — never flag on bare name similarity.
+
+### Step 5 — Historical Lineage & Continuity (`A1` / `A3`)
+- Check prior registered names, incorporation vs. dormancy/dissolution dates,
+  mergers/spin-outs, and archived legal footers (Wayback Machine `A3`) to
+  distinguish an active rebrand from a dormant predecessor or unrelated entity.
+
+---
+
+## 3. High-Value Pivot Outputs
+
+| Observed Fact in `organizations` | Pivot Target | Next Module |
+| :--- | :--- | :--- |
+| Official websites, investor portals, domain disclosures, legal emails | DNS, RDAP, CT logs, cross-domain linkage | [infrastructure.md](infrastructure.md) |
+| Directors, officers, PSCs/UBOs, founders, return signatories | Public profiles, cross-directorships, bios | [selectors-and-people.md](selectors-and-people.md) |
+| Headquarters/office addresses, published PDFs, facility photos | Document metadata, satellite/street geolocation | [media-and-location.md](media-and-location.md) |
+| Prior legal names, entity transitions, historical footers | Continuity and change analysis over time | [pivot-and-workflows.md](pivot-and-workflows.md) |
+
+---
+
+## 4. Common Traps and False Positives
+
+- **Brand vs. Legal Entity Conflation:** Treating a unified brand (e.g., a
+  foundation and its commercial operating company) as a single legal person
+  despite distinct company numbers, tax statuses, or governance.
+- **Registered Agent / Virtual Office / Co-Working Address Trap:** Dozens or
+  thousands of unrelated entities share a registered agent, corporate
+  secretary, law firm, or mail-drop address. Shared registered-office addresses
+  alone carry **zero** common-ownership proof.
+- **Filing Lag & Stale Aggregator Mirrors:** Statutory/annual filings routinely
+  lag 6–18 months behind current leadership or ownership changes. Secondary
+  APIs/mirrors (`A4 (mirroring A1)` such as ProPublica JSON or cached corporate
+  aggregators) can lag even further behind the upstream `A1` registry; always
+  check the filing period end date (`tax_period` / `made_up_to`) and live `A1`
+  source when currency matters.
+- **Cross-Jurisdiction Name Collisions:** Unrelated companies routinely share
+  identical names across states or countries. Anchor every entity by
+  `Jurisdiction + Registry ID`, never bare name.
+- **Sanctions / PEP Name-Only False Positives:** Flagging an entity or officer
+  on name overlap without corroborating identifiers is a critical error.
+- **Circular Self-Published Citations:** Multiple articles repeating a company's
+  own `A2` footer registration number do not elevate that number to `A1`.
+
+---
+
+## 5. Access-Wall and Dead-End Fallbacks
+
+- **State/local corporate portal blocked by CAPTCHA, `429`, or paywall:**
+  1. Log the registry as `Blocked (CAPTCHA / rate-limit / paywall)`.
+  2. Pivot to open `A1` national/federal filings covering the same entity
+     (e.g., IRS EO BMF CSV + TEOS XML index/HTTP `Range`, SEC EDGAR, UK
+     Companies House / Charity Commission, GLEIF LEI, national gazettes).
+  3. Cross-check published audited annual reports (`A2`) and reputable
+     secondary mirrors (`A4 (mirroring A1)` such as OpenCorporates or
+     ProPublica), explicitly marking state-specific file numbers unverified.
+- **Secondary mirror API returns `403` or lags behind the latest filing year:**
+  - Switch directly to the upstream `A1` registry portal or official bulk feed.
+- **Private closely-held entity with minimal statutory disclosure:**
+  - Pivot via trademark/patent filings, public tenders/grants, court dockets,
+    live/archived legal imprints ([infrastructure.md](infrastructure.md)), and
+    mark undisclosed ownership/financials explicitly as `Unknown`.
+
+---
+
+## 6. Verification Checklist
+
+Before finalizing organizational findings:
+- [ ] Is every entity anchored by exact legal name, jurisdiction, and unique registry ID (not bare brand/trading name)?
+- [ ] Are `A1` agency determinations, `A1` filer-submitted statutory declarations, `A4 (mirroring A1)` mirrors, and `A2` website claims clearly distinguished?
+- [ ] Did I check for filing/reporting lag (period end date vs. current UTC date) and live website bio staleness?
+- [ ] Did I avoid inferring common ownership solely from shared registered-agent, virtual-office, or law-firm addresses?
+- [ ] Are blocked state/paid registries and non-public governance documents (bylaws, private shareholder ledgers, redacted Schedule B) recorded as `Blocked`/`Unknown`?

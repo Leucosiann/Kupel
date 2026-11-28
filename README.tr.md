@@ -22,7 +22,8 @@ AI agent'lar için tasarlanmış, **odaktan bağımsız (focus-agnostic) saf ski
 │   ├── pivot-and-workflows.md              # Çapraz pivot matrisi + 5 odaksız workflow
 │   ├── infrastructure.md                   # Arketip 1: Yapısal / Teknik (DNS, RDAP, CT, Web)
 │   ├── selectors-and-people.md             # Arketip 2: Belirsiz / Kimlik (Handle, Profil, Eşleştirme)
-│   └── media-and-location.md               # Arketip 3: Görsel / Bağlamsal (Medya, Geolocation, Chronolocation)
+│   ├── media-and-location.md               # Arketip 3: Görsel / Bağlamsal (Medya, Geolocation, Chronolocation)
+│   └── organizations.md                    # Faz 2 Aile 1: Kurumsal / Kâr Amacı Gütmeyen Siciller & Yönetişim
 └── resources/
     ├── module-template.md                  # Faz 2 yeni aileler için standart modül şablonu
     └── report-template.md                  # Kompakt kanıt ve bilinmezler raporu şablonu
