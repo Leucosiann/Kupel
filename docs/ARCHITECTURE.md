@@ -53,7 +53,8 @@ REA's cryptographic `ev_<sha256>` IDs and retained-view pointers work because a 
             │   ├── infrastructure.md                # Archetype 1: Structural / Technical
             │   ├── selectors-and-people.md          # Archetype 2: Ambiguous / Identity
             │   ├── media-and-location.md            # Archetype 3: Visual / Contextual
-            │   └── organizations.md                 # Phase 2 Family 1: Corporate / Nonprofit Registries
+            │   ├── organizations.md                 # Phase 2 Family 1: Corporate / Nonprofit Registries
+            │   └── archives-historical.md           # Phase 2 Family 2: Web Archives & Historical Timelines
             └── resources/
                 ├── module-template.md               # Canonical schema for future families
                 └── report-template.md               # Compact evidence-backed report template
@@ -79,8 +80,8 @@ Once the core skeleton is empirically validated on live exercises, additional mu
 
 | Planned Family | Status | Archetype Alignment | Core Scope |
 | :--- | :---: | :--- | :--- |
-| `organizations` | **Implemented (`v0.3.0`)** | Structural + Identity | Corporate/nonprofit registries, filings, officers/PSC/UBO, trademarks/patents, procurement, sanctions/PEP |
-| `archives-historical` | Planned | Structural + Provenance | Deep archival diffing, Wayback/CDX, cached indexes, historical DNS/CT/WHOIS timelines |
+| `organizations` | **Implemented (`v0.3.1`)** | Structural + Identity | Corporate/nonprofit registries, filings, officers/PSC/UBO, trademarks/patents, procurement, sanctions/PEP |
+| `archives-historical` | **Implemented (`v0.4.0`)** | Structural + Provenance | Deep archival diffing, Wayback/CDX (`id_` raw replay), Common Crawl, historical DNS/CT/continuity timelines |
 | `financial-crypto` | Planned | Structural + Graph | Public blockchain ledgers, address clustering/tagging, exchange/bridge pivots, public grants/filings |
 | `transport-telemetry` | Planned | Structural + Geospatial | Aviation (ADS-B, tail/ICAO hex registries), Maritime (AIS, MMSI/IMO, port calls), rail/logistics |
 | `regional-registries` | Planned | Pluggable Locale Packs | Jurisdiction-specific open registries, transliteration/script variants, local naming & ID conventions |

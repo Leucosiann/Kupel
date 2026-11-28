@@ -25,7 +25,7 @@ whether the edge is **Observed** (direct link/record) or **Inferred**
 | Image / Video | Storefront text, domain watermark, sign URL | Business website, owner, domain | `infrastructure` | Observed (`A2`) |
 | Image / Video | Watermark handle, credit, uploader, PDF author | Persona / photographer / creator | `selectors-and-people` | Weak → Corroborate |
 | Image / Video | Visual landmarks + satellite / Street View | Triangulated coordinates + capture date | `media-and-location` | Confirmed if ≥3 landmarks match |
-| Deleted URL / Old Page | Wayback Machine / CDX / historical DNS & CT | Prior owner, removed contacts, old bio | `infrastructure` / `selectors` | `A3` (historical state only!) |
+| Deleted URL / Old Page | Wayback CDX (`id_` raw replay), Common Crawl, historical DNS/CT | Prior owner, removed contacts, edited legal/bio text | `archives-historical` | `A3` (historical state only!) |
 
 ---
 

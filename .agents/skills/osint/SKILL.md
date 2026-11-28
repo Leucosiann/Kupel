@@ -3,13 +3,13 @@ name: osint
 description: >-
   Conduct focus-agnostic Open-Source Intelligence (OSINT) investigations across
   technical infrastructure, digital selectors and public personas, organizations
-  and corporate/charity registries, media, documents, and geolocation. Use when
-  verifying claims, mapping public footprints, pivoting between open-source
-  leads, correlating entities, or auditing unknowns from publicly accessible
-  evidence. Skip for private internal codebase analysis or tasks requiring
-  unauthorized access.
+  and corporate/charity registries, web archives and historical timelines, media,
+  documents, and geolocation. Use when verifying claims, mapping public
+  footprints, pivoting between open-source leads, correlating entities, or
+  auditing unknowns from publicly accessible evidence. Skip for private internal
+  codebase analysis or tasks requiring unauthorized access.
 metadata:
-  version: "0.3.1"
+  version: "0.4.0"
 ---
 
 # OSINT Investigation Framework
@@ -59,19 +59,19 @@ load unrelated modules.
 
 | Seed / Task | Read Reference |
 | :--- | :--- |
-| Domain, subdomain, DNS, RDAP/WHOIS, IP/ASN, TLS cert, HTTP/HTML, tracking ID, public repo, deep web-infra history | [references/infrastructure.md](references/infrastructure.md) |
+| Domain, subdomain, DNS, RDAP/WHOIS, IP/ASN, TLS cert, HTTP/HTML, tracking ID, public repo | [references/infrastructure.md](references/infrastructure.md) |
 | Username/handle, email, phone format, public profile, bio, social network, person attribution | [references/selectors-and-people.md](references/selectors-and-people.md) |
 | Image, video, audio, document metadata (PDF/Office), reverse visual search, geolocation, chronolocation | [references/media-and-location.md](references/media-and-location.md) |
 | Company, nonprofit/charity, corporate registry, ownership/UBO/PSC, governance, officers, trademarks, filings | [references/organizations.md](references/organizations.md) |
+| Deleted/edited pages, Wayback/CDX diffing, Common Crawl, historical continuity (`T1` vs. `T2`) | [references/archives-historical.md](references/archives-historical.md) |
 | Entity merging/disambiguation, conflicting sources, access-wall fallbacks, authority disputes, or full evidence reports | [references/epistemics-and-verification.md](references/epistemics-and-verification.md) |
 | Multi-hop pivoting across ≥2 archetypes or optional structured playbooks (`triage`, `map`, `resolve`, `verify`, `compare`) | [references/pivot-and-workflows.md](references/pivot-and-workflows.md) |
 | Full structured investigation deliverable | [resources/report-template.md](resources/report-template.md) |
 
-*(Note: A lightweight Wayback snapshot check during media or selector work does
-not require loading `infrastructure.md` unless DNS, RDAP, CT, or hosting
-analysis is needed. Skip `pivot-and-workflows.md` for single-archetype tasks or
-when the user already supplied fixed questions rather than open-ended multi-hop
-exploration.)*
+*(Note: Skip `infrastructure.md` when only historical page/archive recovery is
+needed without DNS/RDAP/CT/hosting analysis. Skip `pivot-and-workflows.md` for
+single-archetype tasks or when the user already supplied fixed questions rather
+than open-ended multi-hop exploration.)*
 
 For domains not yet covered by a dedicated module (such as crypto ledgers,
 aviation/maritime telemetry, or jurisdiction-specific portals), apply the core

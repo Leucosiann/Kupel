@@ -115,7 +115,7 @@ Assign an explicit verdict from
 | Personal website, custom email domain, linked project URL, Mastodon instance | Domain, DNS, CT logs, WHOIS, site code | [infrastructure.md](infrastructure.md) |
 | Profile avatar, banner, uploaded photo, linked PDF resume/paper | Reverse visual search, EXIF/PDF metadata, background location | [media-and-location.md](media-and-location.md) |
 | Employer, board role, founded org, registered author affiliation | Corporate registry, official staff directory | [organizations.md](organizations.md) |
-| Historical handle/bio change or deleted social profile | Pre-edit bio, old links, deleted posts | Wayback / Archives + [pivot-and-workflows.md](pivot-and-workflows.md) |
+| Historical handle/bio change or deleted social profile | Pre-edit bio, old links, deleted posts | [archives-historical.md](archives-historical.md) / [pivot-and-workflows.md](pivot-and-workflows.md) |
 
 ---
 

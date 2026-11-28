@@ -23,7 +23,8 @@ AI agent'lar için tasarlanmış, **odaktan bağımsız (focus-agnostic) saf ski
 │   ├── infrastructure.md                   # Arketip 1: Yapısal / Teknik (DNS, RDAP, CT, Web)
 │   ├── selectors-and-people.md             # Arketip 2: Belirsiz / Kimlik (Handle, Profil, Eşleştirme)
 │   ├── media-and-location.md               # Arketip 3: Görsel / Bağlamsal (Medya, Geolocation, Chronolocation)
-│   └── organizations.md                    # Faz 2 Aile 1: Kurumsal / Kâr Amacı Gütmeyen Siciller & Yönetişim
+│   ├── organizations.md                    # Faz 2 Aile 1: Kurumsal / Kâr Amacı Gütmeyen Siciller & Yönetişim
+│   └── archives-historical.md              # Faz 2 Aile 2: Web Arşivleri, CDX Fark Analizi & Tarihsel Süreklilik
 └── resources/
     ├── module-template.md                  # Faz 2 yeni aileler için standart modül şablonu
     └── report-template.md                  # Kompakt kanıt ve bilinmezler raporu şablonu

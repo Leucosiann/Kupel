@@ -104,7 +104,7 @@ grant record.
 | Official websites, investor portals, domain disclosures, legal emails | DNS, RDAP, CT logs, cross-domain linkage | [infrastructure.md](infrastructure.md) |
 | Directors, officers, PSCs/UBOs, founders, return signatories | Public profiles, cross-directorships, bios | [selectors-and-people.md](selectors-and-people.md) |
 | Headquarters/office addresses, published PDFs, facility photos | Document metadata, satellite/street geolocation | [media-and-location.md](media-and-location.md) |
-| Prior legal names, entity transitions, historical footers | Continuity and change analysis over time | [pivot-and-workflows.md](pivot-and-workflows.md) |
+| Prior legal names, entity transitions, historical footers | Continuity and change analysis over time | [archives-historical.md](archives-historical.md) / [pivot-and-workflows.md](pivot-and-workflows.md) |
 
 ---
 
