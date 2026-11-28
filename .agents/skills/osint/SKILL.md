@@ -11,7 +11,7 @@ description: >-
   evidence. Skip for private internal codebase analysis or tasks requiring
   unauthorized access.
 metadata:
-  version: "0.8.0"
+  version: "0.8.1"
 ---
 
 # OSINT Investigation Framework

@@ -35,10 +35,10 @@ vocabulary:
 
 | Concept | TR (Turkish) | DE (German) | FR (French) | NL (Dutch) | ES (Spanish) | RU (Russian) | AR (Arabic) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Company Registry** | Ticaret Sicili / MERSİS | Handelsregister | RCS / INSEE / SIREN | Kamer van Koophandel (KvK) | Registro Mercantil | ЕГРЮЛ / ИНН / ОГРН | السجل التجاري |
-| **Legal Notice / Imprint** | Künye / İletişim / KVKK | Impressum / Datenschutz | Mentions légales | Colofon / Privacyverklaring | Aviso legal | Реквизиты / О компании | من نحن / سياسة الخصوصية |
-| **Annual Report / Filings** | Faaliyet Raporu / KAP | Geschäftsbericht / Bundesanzeiger | Rapport annuel / Bilans | Jaarverslag / ANBI | Memoria anual / Cuentas | Годовой отчёт / Бухгалтерская отчётность | التقرير السنوي / القوائم المالية |
-| **Beneficial Owner / Board** | Yönetim Kurulu / Ortaklık | Geschäftsführer / Vorstand | Dirigeants / Bénéficiaires | Bestuur / UBO | Administradores / Junta | Учредитель / Генеральный директор | مجلس الإدارة / المالك المستفيد |
+| **Company / Assoc. Registry** | Ticaret Sicili / MERSİS / DERBİS | Handelsregister / Vereinsregister (VR) | RCS / INSEE / SIREN / RNA | Kamer van Koophandel (KvK) | Registro Mercantil / Asociaciones | ЕГРЮЛ / ИНН / ОГРН | السجل التجاري |
+| **Legal Notice / Bylaws** | Künye / İletişim / Tüzük / KVKK | Impressum / Satzung / Datenschutz | Mentions légales / Statuts | Colofon / Statuten / Privacyverklaring | Aviso legal / Estatutos | Реквизиты / Устав | من نحن / النظام الأساسي |
+| **Annual / Transparency Filings** | Faaliyet Raporu / KAP | Geschäftsbericht / Jahresbericht / Transparenzbericht / Bestätigungsvermerk / Bundesanzeiger | Rapport annuel / Bilans | Jaarverslag / ANBI | Memoria anual / Cuentas | Годовой отчёт / Бухгалтерская отчётность | التقرير السنوي / القوائم المالية |
+| **Board / Officers / Charity** | Yönetim Kurulu / Ortaklık / Vakıf | Geschäftsführer / Vorstand (§ 26 BGB) / Präsidium / Gemeinnützigkeit (Freistellungsbescheid) | Dirigeants / Bénéficiaires | Bestuur / UBO | Administradores / Junta | Учредитель / Генеральный директор | مجلس الإدارة / المالك المستفيد |
 | **Public Tenders / Grants** | İhale / EKAP | Ausschreibung / Vergabe | Marchés publics | Aanbesteding | Licitación / Contratación | Госзакупки / Тендер | مناقصة / عطاءات |
 | **Court / Official Gazette** | Resmî Gazete / Emsal Karar | Urteil / Amtsblatt | Journal officiel / Jugement | Staatscourant / Rechtspraak | BOE / Sentencia | Судебное решение / Арбитраж | الجريدة الرسمية / حكم قضائي |
 
@@ -113,9 +113,16 @@ Build a bounded variant list before concluding a selector has zero hits:
   entity merges). Anchor back to native script whenever possible!
 - **Date & Number Locale Confusion:** Misreading `04/05/2025` (4 May vs. April
   5) or European comma decimals in financial filings (`12,500` vs. `12.5`).
-- **False Cognates in Legal Roles:** Translating `Prokurist`, `Gerente`,
-  `Yönetim Kurulu Üyesi`, or `Trustee` loosely into "CEO" or "Owner" when the
-  statutory authority is materially different.
+- **False Cognates & Registry-Mirror Translation Drift:** Translating
+  `Prokurist`, `Gerente`, `Yönetim Kurulu Üyesi`, German `Vorstand` (`§ 26 BGB`
+  statutory legal representative) vs. `Präsidium` (supervisory board), or tax
+  status (`Gemeinnützigkeit`) loosely into "CEO", "Board", or "charitable
+  corporation" obscures statutory authority. Even authoritative mirrors carry
+  label artifacts—e.g., GLEIF Registration Authority umbrella codes can label
+  German `VR` (*Vereinsregister*) entries as `"Commercial Register"`, and
+  upstream GLEIF address typos frequently propagate into Wikidata (`P159`)
+  alongside stale historical addresses (`P6375`). Always cross-verify against
+  live native `A2` *Impressum*/statutory texts.
 
 ---
 
@@ -133,8 +140,8 @@ Before finalizing cross-lingual findings:
 
 | Capability | Direct Endpoint / Source | Auth / Notes |
 | :--- | :--- | :--- |
-| **Multilingual Entity Aliases** | `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=<term>&language=<iso2>&format=json` (custom `User-Agent`) | Key-free JSON (`A4`): maps entity names across dozens of languages & scripts + official IDs |
+| **Multilingual Entity Aliases** | `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=<term>&language=<iso2>&format=json`<br>Entity claims: `action=wbgetentities&ids=<QID>&format=json` (custom `User-Agent`) | Key-free JSON (`A4`): labels/aliases across scripts + official IDs (watch stale addresses/upstream typos) |
 | **Wikipedia Cross-Language Links** | `https://<lang>.wikipedia.org/w/api.php?action=query&titles=<title>&prop=langlinks&lllimit=50&format=json` | Key-free JSON (`A4`): quickly reveals native-script spelling of organizations, places & public figures |
-| **Global Multilingual Legal Names** | `https://api.gleif.org/api/v1/lei-records?filter[fulltext]=<name>` | Key-free JSON (`A1`): includes `legalName` + `transliteratedOtherEntityNames` |
+| **Global Multilingual Legal Names & Codes** | `https://api.gleif.org/api/v1/lei-records?filter[fulltext]=<name>`<br>Code resolvers: `/api/v1/entity-legal-forms/<code>`, `/api/v1/registration-authorities/<code>` | Key-free JSON (`A1`): native `legalName`, ELF local legal form & court authority (check `VR` vs. umbrella `"Commercial Register"` label) |
 | **Native Government / PDF Dorks** | `site:.gov.<cc> "<native_term>"`, `site:.gob.<cc> filetype:pdf "<entity>"`, `site:resmigazete.gov.tr "<unvan>"` | Works even when local government portals block direct `curl`/API requests |
 | **Regional Search & Visual Engines** | Yandex (`yandex.com`), Naver (`naver.com`), Baidu (`baidu.com`), Seznam (`seznam.cz`) | Essential when English engines under-index local sites or Eurasian imagery |

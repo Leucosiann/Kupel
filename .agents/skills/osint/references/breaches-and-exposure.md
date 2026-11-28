@@ -35,13 +35,17 @@ organization name in a breach or ransomware context.
 - **Domain / Organization Breach History:** Query the HaveIBeenPwned public
   breach catalog (`haveibeenpwned.com/api/v3/breaches` — key-free) and filter
   by `Domain` or `Name`/`Title`. Record exact `BreachDate`, `AddedDate`,
-  `PwnCount`, `DataClasses`, `IsVerified`, `IsFabricated`, `IsSpamList`, and
-  `IsStealerLog`.
-  - Distinguish **first-party service breaches** (`IsVerified: true`) from
-    **third-party scrapes, combo lists, spam lists, and stealer-log
-    aggregations** (`IsSpamList`, `IsStealerLog` — where a user's email
-    appeared via malware on their own device rather than a server breach of
-    that domain!).
+  `PwnCount`, `DataClasses`, `IsVerified`, `IsFabricated`, `IsSpamList`,
+  `IsStealerLog`, `IsMalware`, `Attribution`, and `DisclosureUrl`.
+  - **Do not equate `IsVerified: true` with a first-party server breach!**
+    In HIBP, `IsVerified: true` validates dataset authenticity—public API
+    scrapes (e.g., Trello 2024) carry `IsVerified: true` and `IsSpamList/
+    IsStealerLog/IsMalware: false` identically to server breaches. Always read
+    `Description` and cross-check `A1`/`A2` disclosures (e.g., SEC Form 8-K
+    Item 1.05, vendor advisories) to separate first-party server compromises
+    from third-party API scrapes, combo lists, spam lists, and stealer-log
+    aggregations (where a user's email appeared via malware on their own device
+    rather than a server breach of that domain).
 - **Email Breach Presence (Metadata Only):** Query open metadata checkers
   (e.g., `api.xposedornot.com/v1/check-email/<email>` — key-free; or HIBP
   breached-account endpoint if a user supplies an API key). Log only breach
@@ -50,16 +54,21 @@ organization name in a breach or ransomware context.
 
 ### Step 2 — Passive External Exposure & Web Posture (`A4` / `A1`)
 - **IP Port / Service / CVE Summary:** Query `https://internetdb.shodan.io/<ip>`
-  (key-free) for passively observed `ports`, `hostnames`, `cpes`, `tags`, and
-  `vulns`.
+  (key-free; supports both IPv4 and IPv6) for passively observed `ports`,
+  `hostnames`, `cpes`, `tags`, and `vulns`.
   - **Crucial verification check:** First classify the IP via
     [infrastructure.md](infrastructure.md) (CDN/PaaS vs. dedicated origin).
-    `InternetDB` CVEs are **version-banner inferences (`Inferred`)** and
-    frequently produce false positives on backported Linux distro packages
-    (Debian/Ubuntu/RHEL) or shared CDN edge IPs!
+    `InternetDB` omits scan timestamps (corroborate freshness externally) and
+    its CVEs are **version-banner inferences (`Inferred`)** that frequently
+    produce false positives from OS security backports (Debian/Ubuntu/RHEL),
+    **unloaded optional server modules** (e.g., `mod_proxy_ftp`,
+    `mod_vhost_alias`), or shared CDN edge IPs!
 - **Web Surface & Redirect/Asset Exposure:** Query `https://urlscan.io/api/v1/search/?q=domain:<domain>`
-  for historical scans, third-party script domains, suspicious redirects,
-  exposed staging hostnames, and DOM links.
+  (key-free) for recent (~30-day) scan summary cards (`task`, `page`, `stats`,
+  IPs, ASNs, titles, screenshot URLs, exposed staging hostnames). Note that
+  full scan detail endpoints (`/api/v1/result/<uuid>/`, containing third-party
+  script domains and full DOM links) require a free API key (`HTTP 403`
+  unauthenticated).
 - **Public Code & Secret Exposure Indicators:** Search public GitHub/GitLab
   repositories or `grep.app` for exposed configuration files, internal domains,
   or staging endpoints (report only file location and rule/finding class—never
@@ -70,13 +79,25 @@ organization name in a breach or ransomware context.
   official **CISA Known Exploited Vulnerabilities (KEV)** JSON catalog
   (`known_exploited_vulnerabilities.json`) for `dateAdded`, `dueDate`,
   `knownRansomwareCampaignUse`, and vendor/product confirmation.
+- **Official CVE Record (`A1` — General / Server / OS CVEs):** Query MITRE's
+  key-free CVE Program API (`https://cveawg.mitre.org/api/cve/<CVE>`) for
+  authoritative descriptions, affected vendor/product/version ranges, and
+  vendor advisory references (essential for non-OSS/server CVEs such as Apache
+  HTTPD or OpenSSH returned by `InternetDB`).
 - **Open-Source Package Vulnerabilities (`A1`/`A2`):** Query `https://api.osv.dev/v1/vulns/<id>`
-  (or `POST /v1/query` with package + version) to verify exact affected version
-  ranges, fixed commits, and advisory references (GHSA/CVE/PySec/RustSec).
+  or `POST /v1/query` (with ecosystem + package + version). Note that querying
+  a `CVE-*` ID directly on `/v1/vulns/CVE-...` often returns a CPE/GIT wrapper
+  with `package: null`; pivot into its `aliases` (`GHSA-*`, `PYSEC-*`,
+  `RUSTSEC-*`) or use `POST /v1/query` for exact structured ecosystem/version
+  ranges and fixed commits.
 
 ### Step 4 — Ransomware & Threat-Actor Claim Verification (`A5` → Corroborate)
 - Query open victim-tracking aggregators (e.g., `https://api.ransomware.live/v2/recentvictims`
-  or `/v2/searchvictims/<query>`) strictly as **`A5` leads**.
+  or `/v2/searchvictims/<query>`) strictly as **`A5` leads**. Note that
+  `/v2/searchvictims/<query>` performs broad substring matching (prefer
+  distinctive domain stems over short generic words) and feed entries may
+  contain AI-generated summaries or occasional country-vs.-description
+  geography mismatches.
 - Before elevating any ransomware claim beyond `Unverified Threat-Actor Claim`:
   1. Check first-party disclosures (`A2`): official status page, press/newsroom,
      SEC Form 8-K Item 1.05 (US public companies via [organizations.md](organizations.md)),
@@ -102,10 +123,12 @@ organization name in a breach or ransomware context.
 
 - **Treating Threat-Actor Claims (`A5`) as Confirmed Breaches:** Ransomware
   groups routinely bluff, recycle old third-party leaks, or misname victims.
-- **Backported Patch / Banner CVE False Positives:** Passive scanners
-  (`InternetDB`/Shodan) map banner versions (e.g., `OpenSSH 8.9p1 Ubuntu`) to
-  CVEs without seeing OS security backports; treat scanner CVEs as **candidates
-  (`Inferred`)**, not confirmed exploitable vulnerabilities.
+- **Backported Patch / Unloaded Module / Banner CVE False Positives:** Passive
+  scanners (`InternetDB`/Shodan) map banner versions (e.g., `OpenSSH 8.9p1
+  Ubuntu` or `Apache httpd`) to CVEs without seeing OS security backports or
+  whether optional modules (`mod_proxy_ftp`, `mod_vhost_alias`) are actually
+  loaded; treat scanner CVEs as **candidates (`Inferred`)**, not confirmed
+  exploitable vulnerabilities.
 - **CDN / Shared IP Attribution Error:** Reporting ports/CVEs from
   `internetdb.shodan.io` on a Cloudflare, Fastly, or shared hosting IP as
   belonging to the target organization's backend.
@@ -127,9 +150,12 @@ organization name in a breach or ransomware context.
   `api.xposedornot.com/v1/check-email/<email>` for metadata presence and the
   key-free HIBP `/api/v3/breaches` catalog for domain-level incidents, logging
   paid HIBP email queries as `Blocked (paid API)`.
-- **`URLScan` / `InternetDB` returns empty for a hostname:** Resolve live and
-  historical `A` records first (`infrastructure.md` + `archives-historical.md`),
-  then query `InternetDB` on resolved non-CDN IPs (including `MX`/SPF IPs).
+- **`URLScan` `/result/<uuid>/` returns `HTTP 403` (or search returns empty):**
+  Unauthenticated `urlscan.io/api/v1/search/` returns summary metadata only
+  (~30-day window); log full DOM/third-party-script inspection as `Blocked
+  (API key required)` unless a user key is supplied, and pivot to live/Wayback
+  HTML (`archives-historical.md`) or `InternetDB` on resolved non-CDN IPv4/IPv6
+  addresses (including `MX`/SPF IPs).
 - **Ransomware claim lacks vendor confirmation:** Check regulatory breach
   portals (US state AG trackers, SEC 8-K, EU/UK DPA news) and reputable trade
   reporting (`A4`), keeping unconfirmed claims explicitly marked `A5 — Unverified`.
@@ -151,13 +177,14 @@ Before finalizing breach, vulnerability, or exposure findings:
 
 | Capability | Direct Endpoint / Source | Auth / Notes |
 | :--- | :--- | :--- |
-| **Domain/Org Breach Catalog** | `https://haveibeenpwned.com/api/v3/breaches` (and `/api/v3/breach/<name>`) | Key-free JSON (`A4`): dates, counts, data classes, verified/stealer flags |
+| **Domain/Org Breach Catalog** | `https://haveibeenpwned.com/api/v3/breaches` (and `/api/v3/breach/<name>`) | Key-free JSON (`A4`): read `Description` + `IsMalware`/`IsStealerLog`/`Attribution` (not just `IsVerified`) |
 | **Email Breach Metadata** | `https://api.xposedornot.com/v1/check-email/<email>` | Key-free JSON (`A4`): breach names only; verify against HIBP catalog |
-| **Passive IP Ports, CPEs & CVEs** | `https://internetdb.shodan.io/<ip>` | Key-free JSON (`A4`): fast open ports, hostnames, CPEs, candidate CVEs |
-| **Web Exposure & Scan History** | `https://urlscan.io/api/v1/search/?q=domain:<domain>` (or `ip:<ip>`) | Key-free JSON (`A4`): historical scans, redirects, external scripts, screenshots |
+| **Passive IP Ports, CPEs & CVEs** | `https://internetdb.shodan.io/<ip>` | Key-free JSON (`A4`): IPv4/IPv6 ports, hostnames, CPEs, candidate CVEs (no scan timestamp) |
+| **Web Exposure & Scan Summaries** | `https://urlscan.io/api/v1/search/?q=domain:<domain>` (or `ip:<ip>`) | Key-free JSON (`A4`): ~30-day scan summaries (`task`/`page`/`stats`, screenshots); `/result/<uuid>/` needs API key (`403` unauth) |
 | **Actively Exploited CVEs** | `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json` | Key-free JSON (`A1`): official CISA KEV catalog & ransomware-use flag |
-| **Package / OSS Advisories** | `https://api.osv.dev/v1/vulns/<id>` & `POST https://api.osv.dev/v1/query` | Key-free JSON (`A1`/`A2`): exact affected versions across PyPI/npm/Go/Rust/OS |
-| **Ransomware Claim Feed** | `https://api.ransomware.live/v2/recentvictims` & `/v2/searchvictims/<query>` | Key-free JSON (**`A5` lead only** — always corroborate independently!) |
+| **Official CVE Records (General)** | `https://cveawg.mitre.org/api/cve/<CVE>` | Key-free JSON (`A1`): official MITRE CVE Program affected products, versions & vendor references |
+| **Package / OSS Advisories** | `https://api.osv.dev/v1/vulns/<id>` & `POST https://api.osv.dev/v1/query` | Key-free JSON (`A1`/`A2`): pivot `CVE-*` → `aliases` (`GHSA-*`/`PYSEC-*`) or `POST /v1/query` for structured package ranges |
+| **Ransomware Claim Feed** | `https://api.ransomware.live/v2/recentvictims` & `/v2/searchvictims/<query>` | Key-free JSON (**`A5` lead only** — prefer domain stems; check AI-desc/geo errors & corroborate independently!) |
 | **Public Code Search** | `https://grep.app`, GitHub Code Search | Open code exposure discovery |
 
-**Local CLI tools to leverage when installed:** `curl`, `httpx`, `nuclei` *(authorized scope)*, `nmap` *(authorized active scope)*, `subfinder`. See [local-tools.md](local-tools.md).
+**Local CLI tools to leverage when installed:** `curl`, `httpx`, `nuclei` *(authorized scope)*, `nmap` *(authorized active scope)*, `subfinder` (run `check_tools.py --family breaches --json`). See [local-tools.md](local-tools.md).

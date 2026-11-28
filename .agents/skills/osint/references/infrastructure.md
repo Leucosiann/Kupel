@@ -172,7 +172,7 @@ generic web search (all HTTP endpoints verified passive unless noted):
 | **RDAP (Domain / IP / ASN)** | `https://rdap.org/domain/<domain>`, `https://rdap.org/ip/<ip>`, `https://rdap.org/autnum/<asn>` | Key-free (`A1`); follow `rel="related"` for thin TLDs |
 | **Certificate Transparency** | `https://crt.sh/?q=%25.<domain>&output=json`<br>`https://api.certspotter.com/v1/issuances?domain=<domain>&include_subdomains=true&expand=dns_names` | Key-free (`A1`/`A3`); CertSpotter caps unauth results |
 | **IP Ports, CPEs & CVEs** | `https://internetdb.shodan.io/<ip>` | Key-free JSON (`A4`): open ports, hostnames, CPEs, vulns |
-| **Web Scans, DOM & Links** | `https://urlscan.io/api/v1/search/?q=domain:<domain>` | Key-free search (`A4`): historical IPs, ASNs, redirects, screenshots |
+| **Web Scan Summaries** | `https://urlscan.io/api/v1/search/?q=domain:<domain>` | Key-free search (`A4`): ~30-day scan summaries (IPs, ASNs, titles, screenshots); `/result/<uuid>/` needs API key (`403` unauth) |
 | **Passive Subdomain Hosts** | `https://api.hackertarget.com/hostsearch/?q=<domain>`<br>`https://otx.alienvault.com/api/v1/indicators/domain/<domain>/passive_dns` | HackerTarget key-free (daily quota); OTX often needs free key (`429` unauth) |
 | **ASN / RIR / Peering** | `https://stat.ripe.net/data/network-info/data.json?resource=<ip>`<br>`https://www.peeringdb.com/api/net?asn=<asn>` | Key-free (`A1` RIPEstat / `A2` PeeringDB) |
 | **Public Code & Packages** | `https://api.github.com/orgs/<org>`, `https://grep.app`<br>`https://registry.npmjs.org/<pkg>/latest`, `https://pypi.org/pypi/<pkg>/json`<br>`https://crates.io/api/v1/crates/<pkg>` (custom `User-Agent`), `https://hub.docker.com/v2/namespaces/<ns>/repositories/<repo>` | Key-free JSON (`A2`) |

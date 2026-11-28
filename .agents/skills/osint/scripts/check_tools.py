@@ -67,7 +67,10 @@ PYTHON_LIBS: tuple[tuple[str, str, str], ...] = (
     ("cryptography", "infrastructure", "cryptography — X.509 TLS certificate parsing"),
 )
 
-VALID_FAMILIES = ("core", "infrastructure", "selectors", "media", "organizations", "archives")
+VALID_FAMILIES = ("core", "infrastructure", "selectors", "media", "organizations", "archives", "breaches")
+FAMILY_ALIASES: dict[str, tuple[str, ...]] = {
+    "breaches": ("core", "infrastructure"),
+}
 
 
 def probe_version(binary_path: str, version_args: tuple[str, ...]) -> str | None:
@@ -107,8 +110,9 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    selected_tools = [t for t in TOOLS if args.family is None or t.family == args.family]
-    selected_libs = [lib for lib in PYTHON_LIBS if args.family is None or lib[1] == args.family]
+    allowed_families = FAMILY_ALIASES.get(args.family, (args.family,)) if args.family else None
+    selected_tools = [t for t in TOOLS if allowed_families is None or t.family in allowed_families]
+    selected_libs = [lib for lib in PYTHON_LIBS if allowed_families is None or lib[1] in allowed_families]
 
     available: list[dict[str, object]] = []
     missing: list[dict[str, object]] = []

@@ -8,10 +8,10 @@
 
 **Ajanınıza canlı doğrulanmış açık kaynak API'ları, opsiyonel yerel OSINT CLI reçeteleri ve kanıt temelli bir soruşturma omurgası kazandırın — zorunlu kurulum olmadan.**
 
-[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.8.0-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.8.1-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_%7C_Codex_%7C_Cursor-111827?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Zorunlu Bağımlılık Yok](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-s%C4%B1f%C4%B1r_zorunlu-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
-[![Canlı Testler](https://img.shields.io/badge/canl%C4%B1_ajan_testi-6%2F6_ba%C5%9Far%C4%B1l%C4%B1-0EA5E9?style=flat-square)](docs/VALIDATION.md)
+[![Canlı Testler](https://img.shields.io/badge/canl%C4%B1_ajan_testi-8%2F8_ba%C5%9Far%C4%B1l%C4%B1-0EA5E9?style=flat-square)](docs/VALIDATION.md)
 
 [Hızlı Başlangıç](#hızlı-başlangıç) · [Nasıl Çalışır?](#nasıl-çalışır) · [Modüller ve Yetenekler](#modüller-ve-yetenekler) · [Opsiyonel Yerel Araçlar](#opsiyonel-yerel-araçlar-bring-your-own-tools) · [Canlı Doğrulama](#canlı-doğrulama-özeti) · [Yol Haritası](#yol-haritası) · [Dokümantasyon](#dokümantasyon)
 
@@ -84,9 +84,9 @@ python .agents/skills/osint/scripts/check_tools.py
 | **[`media-and-location.md`](.agents/skills/osint/references/media-and-location.md)** | Görsel / Bağlamsal | SHA-256 & EXIF/PDF/video metaverisi, görsel ayrıştırma, ≥3 nirengili konum hunisi, hazır **Overpass QL** şablonu, Photon/Nominatim, Wikimedia GeoSearch, **Open-Meteo Geçmiş Hava Durumu API**, güneş geometrisi, oklüzyon uyarısı |
 | **[`organizations.md`](.agents/skills/osint/references/organizations.md)** | Kurumlar & Vakıflar | **GLEIF LEI** + Level 2 konsolidasyon ağaçları, **SEC EDGAR** REST/EFTS, IRS EO BMF & TEOS XML (`Range`), ProPublica, UK Companies House & Charity Commission, **EU VIES VAT**, **LittleSis**, **USASpending (`POST`)**, borsaya kote PSC muafiyeti & TR-1/13D, taranmış PDF fallback'i |
 | **[`archives-historical.md`](.agents/skills/osint/references/archives-historical.md)** | Web Arşivleri & Tarihçe | Wayback CDX (`collapse=digest`, `warc/revisit` filtresi), gzip-güvenli ham `id_` replay + `X-Archive-Orig-*` başlıkları, Availability API, **Common Crawl** Index & WARC byte-range, URLScan DOM geçmişi, süreklilik testi |
-| **[`breaches-and-exposure.md`](.agents/skills/osint/references/breaches-and-exposure.md)** | Sızıntı & Maruziyet | **HIBP** ihlal kataloğu, **XposedOrNot**, **Shodan InternetDB**, **URLScan**, **CISA KEV**, **OSV.dev**, **Ransomware.live** (`A5` doğrulama), backport CVE & stealer-log savunması |
-| **[`financial-crypto.md`](.agents/skills/osint/references/financial-crypto.md)** | Blokzincir & Açık Finans | Anahtarsız **Mempool.space** (BTC) & **Blockscout v2** (ETH/L2), **DeFiLlama**, **OpenCollective** GraphQL, ENS ters doğrulama, borsa/mikser/dusting/address-poisoning tuzakları |
-| **[`multilingual-search.md`](.agents/skills/osint/references/multilingual-search.md)** | Çok Dilli OSINT | 7 dilde yerel sicil/hukuk terimleri (TR/DE/FR/NL/ES/RU/AR), diyakritik/transliterasyon/isim-sırası varyantları, Wikidata/GLEIF alias'ları, bölgesel motorlar (Yandex, Naver, Baidu, Seznam) |
+| **[`breaches-and-exposure.md`](.agents/skills/osint/references/breaches-and-exposure.md)** | Sızıntı & Maruziyet | **HIBP** ihlal kataloğu, **XposedOrNot**, **Shodan InternetDB**, **URLScan**, **CISA KEV**, **MITRE CVE**, **OSV.dev**, **Ransomware.live** (`A5` doğrulama), backport/unloaded-module CVE & API-scrape savunması |
+| **[`financial-crypto.md`](.agents/skills/osint/references/financial-crypto.md)** | Blokzincir & Açık Finans | Anahtarsız **Mempool.space** (BTC), **Blockscout v2** (ETH/L2) + **açık L2 JSON-RPC** yedekleri, **DeFiLlama**, **OpenCollective** GraphQL, ileri/ters ENS, omnibus/mikser/homoglyph-poisoning tuzakları |
+| **[`multilingual-search.md`](.agents/skills/osint/references/multilingual-search.md)** | Çok Dilli OSINT | 7 dilde ticari ve dernek/vakıf yerel sicil terimleri (TR/DE/FR/NL/ES/RU/AR), diyakritik/transliterasyon varyantları, Wikidata & GLEIF kod çözümleyicileri, bölgesel motorlar (Yandex, Naver, Baidu, Seznam) |
 | **[`local-tools.md`](.agents/skills/osint/references/local-tools.md)** | Yerel CLI Reçeteleri | **28 CLI aracı** ve **4 Python kütüphanesi** için etkileşimsiz JSON/sessiz çalıştırma komutları (`local-only` / `passive` / `target-touching`) ve API yedekleri |
 | **[`epistemics-and-verification.md`](.agents/skills/osint/references/epistemics-and-verification.md)** | Çekirdek Omurga | 4 epistemik durum, `A1`–`A5` otorite skalası, AI özeti halüsinasyon kuralı, 5 kararlı Entity Resolution, çelişki çözümü, 7 engelli Fallback Merdiveni |
 | **[`pivot-and-workflows.md`](.agents/skills/osint/references/pivot-and-workflows.md)** | Çapraz Akışlar | Modüller arası pivot matrisi + 5 odaksız rehber akış (`triage-seed`, `map-entity-footprint`, `resolve-identity`, `verify-media-or-claim`, `compare-over-time`) |
@@ -109,7 +109,7 @@ Kupel hiçbir yazılımı izinsiz kurmaz ve araçlar eksik olduğunda çalışma
 
 ## Canlı Doğrulama Özeti
 
-Kâğıt üstü senaryolar yerine **6 bağımsız canlı ajan testi** (ve **37 açık API uç noktasının canlı erişim kontrolü**) çalıştırılmış, yakalanan tüm gerçek sürtünmeler skill'e geri işlenmiştir:
+Kâğıt üstü senaryolar yerine **8 bağımsız canlı ajan testi** (ve **50+ açık API uç noktasının canlı erişim kontrolü**) çalıştırılmış, yakalanan tüm gerçek sürtünmeler skill'e geri işlenmiştir:
 
 | # | Test Edilen Alan | Kamuya Açık Hedef | Öne Çıkan Doğrulanmış Sonuç |
 | :-: | :--- | :--- | :--- |
@@ -119,8 +119,10 @@ Kâğıt üstü senaryolar yerine **6 bağımsız canlı ajan testi** (ve **37 a
 | 4 | Modül Dışı Omurga *(`organizations.md` öncesi)* | `Signal Technology Foundation` | ProPublica 1 yıllık API gecikmesini aşıp doğrudan `A1` TY2025 IRS Form 990 XML'ini çekti; tek üyeli kontrolü ve `A2 ↔ A2` vs. teknik `A1` ayrımını netleştirdi |
 | 5 | ABD Dışı Kurumsal (`organizations.md`) | `Raspberry Pi` Vakfı & `Holdings plc` | 5 GLEIF LEI'yi (Guernsey EBT & süresi dolmuş MidCo dahil) ve halka arz sonrası tam hisse oranını (`%41,28` / `%44,27`) çıkardı; bilanço çelişkisini ve 3 günlük RNS gecikmesini yakaladı |
 | 6 | 25 Yıllık Web Arşivi (`archives-historical.md`) | `owasp.org` & eski wiki yolları | 25 yıllık kesintisiz sahipliği (`2001`–`2026`), Ocak 2020 66 saatlik MediaWiki→GitHub Pages geçişini ve Eylül 2026 Vercel/Next.js göçünü 4 kaynakla doğruladı |
+| 7 | Sızıntı & Maruziyet (`breaches-and-exposure.md`) | `dropbox.com` / `trello.com`, `scanme.nmap.org`, `CVE-2021-44228`, `Brit Ltd` | Aynı HIBP `IsVerified: true` bayrağına rağmen Dropbox sunucu ihlali ile Trello API kazımasını ayırdı, InternetDB backport/unloaded-module CVE'lerini `Inferred` işaretledi, KEV+OSV doğruladı ve `incransom` iddiasını `A5 — Unverified` tuttu |
+| 8 | Kripto & Çok Dilli (`financial-crypto.md` + `multilingual-search.md`) | `torproject.org` BTC/ETH, `webpack`, `wikimedia.de` | Tor BTC/ETH doğruladı + Optimism'de `0.675 ETH` yakaladı, `50/50` Unicode-homoglyph ERC-20 address-poisoning sahteciliğini ve `torproject.eth` squatter'ını çürüttü, `webpack`/OSC/OpenJS sınırını ve Alman `e. V.` yönetişimini (`VR 23855 B`, `§ 26 BGB`) 6 çeviri/GLEIF kaymasıyla birlikte çıkardı |
 
-Tüm test detayları ve `v0.1.0 → v0.7.0` düzeltmeleri [docs/VALIDATION.md](docs/VALIDATION.md) dosyasındadır.
+Tüm test detayları ve `v0.1.0 → v0.8.1` düzeltmeleri [docs/VALIDATION.md](docs/VALIDATION.md) dosyasındadır.
 
 ---
 

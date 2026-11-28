@@ -8,10 +8,10 @@
 
 **Give your agent live-verified open-source APIs, optional local OSINT CLIs, and an evidence-first investigation spine—with zero mandatory setup.**
 
-[![Version](https://img.shields.io/badge/version-v0.8.0-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Version](https://img.shields.io/badge/version-v0.8.1-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_%7C_Codex_%7C_Cursor-111827?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Zero Mandatory Deps](https://img.shields.io/badge/dependencies-zero_required-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
-[![Live Evals](https://img.shields.io/badge/live_agent_evals-6%2F6_passed-0EA5E9?style=flat-square)](docs/VALIDATION.md)
+[![Live Evals](https://img.shields.io/badge/live_agent_evals-8%2F8_passed-0EA5E9?style=flat-square)](docs/VALIDATION.md)
 
 [Quick Start](#quick-start) · [How It Works](#how-it-works) · [Modules & Capabilities](#modules--capabilities) · [Optional Local Tools](#optional-local-tools-bring-your-own-tools) · [Live Validation](#live-validation-highlights) · [Roadmap](#roadmap) · [Documentation](#documentation)
 
@@ -84,9 +84,9 @@ python .agents/skills/osint/scripts/check_tools.py
 | **[`media-and-location.md`](.agents/skills/osint/references/media-and-location.md)** | Visual / Contextual | SHA-256 & EXIF/PDF/video metadata, visual decomposition, ≥3-landmark geolocation funnel, **Overpass QL** templates, Photon/Nominatim, Wikimedia GeoSearch, **Open-Meteo Historical Weather API**, solar geometry, occlusion guard |
 | **[`organizations.md`](.agents/skills/osint/references/organizations.md)** | Corporate & Charity | **GLEIF LEI** + Level 2 parent trees, **SEC EDGAR** REST/EFTS, IRS EO BMF & TEOS XML (`Range`), ProPublica, UK Companies House & Charity Commission, **EU VIES VAT**, **LittleSis**, **USASpending (`POST`)**, listed-issuer PSC exemptions & TR-1/13D, scanned-PDF fallbacks |
 | **[`archives-historical.md`](.agents/skills/osint/references/archives-historical.md)** | Web Archives & History | Wayback CDX (`collapse=digest`, `warc/revisit` filter), gzip-safe raw `id_` replay + `X-Archive-Orig-*` headers, Availability API, **Common Crawl** Index & WARC byte-range, URLScan DOM history, domain continuity checks |
-| **[`breaches-and-exposure.md`](.agents/skills/osint/references/breaches-and-exposure.md)** | Breach & Exposure | **HIBP** breach catalog, **XposedOrNot**, **Shodan InternetDB**, **URLScan**, **CISA KEV**, **OSV.dev**, **Ransomware.live** (`A5` claim verification), backport-CVE & stealer-log traps |
-| **[`financial-crypto.md`](.agents/skills/osint/references/financial-crypto.md)** | Blockchain & Open Finance | Key-free **Mempool.space** (BTC) & **Blockscout v2** (ETH/L2s), **DeFiLlama**, **OpenCollective** GraphQL, ENS reverse checks, exchange/mixer/dusting/address-poisoning guards |
-| **[`multilingual-search.md`](.agents/skills/osint/references/multilingual-search.md)** | Cross-Lingual OSINT | Native legal/registry query tables (TR/DE/FR/NL/ES/RU/AR), diacritic/transliteration/name-order variants, Wikidata/GLEIF aliases, regional engines (Yandex, Naver, Baidu, Seznam) |
+| **[`breaches-and-exposure.md`](.agents/skills/osint/references/breaches-and-exposure.md)** | Breach & Exposure | **HIBP** breach catalog, **XposedOrNot**, **Shodan InternetDB**, **URLScan**, **CISA KEV**, **MITRE CVE**, **OSV.dev**, **Ransomware.live** (`A5` claim verification), backport/unloaded-module CVE & API-scrape traps |
+| **[`financial-crypto.md`](.agents/skills/osint/references/financial-crypto.md)** | Blockchain & Open Finance | Key-free **Mempool.space** (BTC), **Blockscout v2** (ETH/L2s) + **public L2 JSON-RPC** fallbacks, **DeFiLlama**, **OpenCollective** GraphQL, forward/reverse ENS checks, omnibus/mixer/homoglyph-poisoning guards |
+| **[`multilingual-search.md`](.agents/skills/osint/references/multilingual-search.md)** | Cross-Lingual OSINT | Native commercial & nonprofit registry tables (TR/DE/FR/NL/ES/RU/AR), diacritic/transliteration/name-order variants, Wikidata & GLEIF code resolvers, regional engines (Yandex, Naver, Baidu, Seznam) |
 | **[`local-tools.md`](.agents/skills/osint/references/local-tools.md)** | Local CLI Playbook | Non-interactive JSON/quiet recipes for **28 CLIs** & **4 Python libs** (`local-only` / `passive` / `target-touching`) with direct API fallbacks |
 | **[`epistemics-and-verification.md`](.agents/skills/osint/references/epistemics-and-verification.md)** | Core Spine | 4 epistemic states, `A1`–`A5` authority scale, AI-summary guardrails, 5-verdict Entity Resolution, contradiction handling, 7-blocker Fallback Ladder |
 | **[`pivot-and-workflows.md`](.agents/skills/osint/references/pivot-and-workflows.md)** | Cross-Domain Playbooks | Cross-module pivot matrix + 5 focus-agnostic workflows (`triage-seed`, `map-entity-footprint`, `resolve-identity`, `verify-media-or-claim`, `compare-over-time`) |
@@ -109,7 +109,7 @@ Kupel never installs software behind your back and never breaks when tools are a
 
 ## Live Validation Highlights
 
-Rather than relying on paper dry-runs, Kupel has been empirically tested on **6 fresh, independent live agent runs** (plus **37 live endpoint smoke checks**), feeding every observed friction point back into the skill:
+Rather than relying on paper dry-runs, Kupel has been empirically tested on **8 fresh, independent live agent runs** (plus **50+ live endpoint smoke checks**), feeding every observed friction point back into the skill:
 
 | # | Focus Tested | Public Target | Key Verified Outcome |
 | :-: | :--- | :--- | :--- |
@@ -119,8 +119,10 @@ Rather than relying on paper dry-runs, Kupel has been empirically tested on **6 
 | 4 | Out-of-Module Spine *(before `organizations.md`)* | `Signal Technology Foundation` | Bypassed ProPublica 1-yr API lag by range-fetching `A1` TY2025 IRS Form 990 XML directly; surfaced sole-member control & exact `A2 ↔ A2` vs. absent `A1` cross-domain tie |
 | 5 | Non-US Corporate (`organizations.md`) | `Raspberry Pi` Foundation & `Holdings plc` | Mapped 5 GLEIF LEIs (incl. Guernsey EBT & lapsed MidCo LEI), reconciled exact post-IPO stake (`41.28%` / `44.27%` concert party), caught cross-filing contradiction & 3-day RNS-vs-CH lag |
 | 6 | 25-Yr Web Archives (`archives-historical.md`) | `owasp.org` & legacy wiki paths | Proved 25-year continuity (`2001`–`2026`), pinpointed 66h Jan 2020 MediaWiki→GitHub Pages cutover + Sept 2026 Vercel/Next.js migration, exposed 2 live policy/license contradictions |
+| 7 | Breaches & Exposure (`breaches-and-exposure.md`) | `dropbox.com` / `trello.com`, `scanme.nmap.org`, `CVE-2021-44228`, `Brit Ltd` | Distinguished server breach vs. Trello API scrape despite identical HIBP `IsVerified: true`, flagged InternetDB backport/unloaded-module CVEs as `Inferred`, verified KEV+OSV, kept `incransom` leak strictly `A5 — Unverified` |
+| 8 | Crypto & Multilingual (`financial-crypto.md` + `multilingual-search.md`) | `torproject.org` BTC/ETH, `webpack`, `wikimedia.de` | Verified Tor BTC/ETH + uncovered `0.675 ETH` on Optimism, disproved `50/50` Unicode-homoglyph ERC-20 address-poisoning spoofs & ENS squatter `torproject.eth`, reconciled `webpack`/OSC/OpenJS, and mapped German `e. V.` governance (`VR 23855 B`, `§ 26 BGB`) exposing 6 translation/GLEIF drift traps |
 
-Full details and exact `v0.1.0 → v0.7.0` fixes are documented in [docs/VALIDATION.md](docs/VALIDATION.md).
+Full details and exact `v0.1.0 → v0.8.1` fixes are documented in [docs/VALIDATION.md](docs/VALIDATION.md).
 
 ---
 

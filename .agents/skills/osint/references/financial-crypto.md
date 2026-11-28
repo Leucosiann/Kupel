@@ -86,7 +86,11 @@ Identify the chain and account model before querying:
   1. **Exchange hot wallets & omnibus pools:** Outflows from Binance/Coinbase/
      Kraken hot wallets belong to millions of customers—never link two
      unrelated recipients just because both received funds from the same
-     exchange hot wallet!
+     exchange hot wallet! Even when free explorer `name`/`public_tags` are
+     empty, treat **behavioral omnibus signatures** as hard stop boundaries:
+     rapid automated forwarding (2–60 min) into massive consolidation wallets
+     (`>100k–1M+` txs on EVM or `40+` multi-input BTC consolidation sweeps
+     carrying thousands of BTC).
   2. **Exchange deposit addresses:** A deposit address belongs operationally to
      the exchange (which sweeps funds to a hot wallet); it reflects a user's
      account *deposit endpoint*, not a self-custodied treasury.
@@ -115,10 +119,13 @@ Identify the chain and account model before querying:
 ## 4. Common Traps and False Positives
 
 - **Address Poisoning & Dusting Attacks:** Scammers send tiny/zero-value
-  transfers from vanity lookalike addresses (`0x1234...abcd`) or spoofed ERC-20
-  `Transfer` events so they appear in victim tx history. Verify actual
-  value/token contract legitimacy and never attribute dust senders to the
-  victim!
+  transfers from vanity lookalike addresses (`0x1234...abcd`) or emit forged
+  ERC-20 `Transfer` logs using Unicode-homoglyph token symbols (`Е⁯ΤН⁯`,
+  `U⁯S⁯Dꓚ`, `ÚЅDС`)—Blockscout indexes these under `/token-transfers?filter=from`
+  so 100% of page 1 can be attacker spoofs! Always verify **`tx.from == target`
+  on `/transactions/<txhash>`**, check token contract addresses against
+  canonical contracts, inspect `symbol` for non-ASCII homoglyphs, and never
+  attribute dust senders to the victim.
 - **Forward-Only ENS Spoofing:** Anyone can point `fakeorg.eth` at a target's
   `0x` address, or send spam NFTs/tokens to a famous wallet (`vitalik.eth`).
   Inbound tokens or unreciprocated ENS pointers prove **zero** endorsement or
@@ -141,9 +148,18 @@ Identify the chain and account model before querying:
 
 - **Etherscan / commercial analytics (Arkham, Nansen, Chainalysis) require keys
   or paywalls:** Use key-free **Blockscout v2 REST API** across Ethereum
-  (`eth.blockscout.com`) and L2 instances (`optimism.`, `base.`, `arbitrum.`,
-  `polygon.blockscout.com`), plus **Mempool.space** / **Blockstream** for BTC,
-  and log commercial clustering databases as `Blocked (paywall)`.
+  (`eth.blockscout.com`) and L2 instances (`optimism.blockscout.com`, etc.),
+  plus **Mempool.space** / **Blockstream** for BTC, and log commercial
+  clustering databases as `Blocked (paywall)`.
+- **L2 Blockscout returns `HTTP 403` Cloudflare challenge or `/counters` returns `500`:**
+  Some L2 Blockscout hosts (`base.`, `arbitrum.`, `polygon.blockscout.com`)
+  may enforce Cloudflare challenges against scripted HTTP clients, and
+  `/addresses/<addr>/counters` can occasionally return `500`. Fall back to
+  key-free **public EVM JSON-RPC** (`POST` with `eth_getBalance`,
+  `eth_getCode`, `eth_getTransactionCount`) on official/public L2 RPCs
+  (`https://mainnet.base.org`, `https://arb1.arbitrum.io/rpc`,
+  `https://polygon-bor-rpc.publicnode.com`, `https://mainnet.optimism.io`) to
+  verify live multi-chain native balances and contract status passively.
 - **High-volume address (>1,000 txs):** Pull summary stats first
   (`/address/<addr>`, `/counters`), sample earliest and most recent pages, and
   explicitly mark tx-level coverage `Partial`.
@@ -169,9 +185,10 @@ Before finalizing financial or on-chain findings:
 | Capability | Direct Endpoint / Source | Auth / Notes |
 | :--- | :--- | :--- |
 | **Bitcoin Address & TXs** | `https://mempool.space/api/address/<addr>` (& `/txs`, `/utxo`)<br>`https://mempool.space/api/tx/<txid>`<br>Mirror: `https://blockstream.info/api/address/<addr>` | Key-free JSON (`A1` ledger); values in satoshis (`1e8`) |
-| **Ethereum & EVM L2s** | `https://eth.blockscout.com/api/v2/addresses/<0x>` (& `/transactions`, `/token-transfers`, `/tokens`, `/counters`)<br>`https://eth.blockscout.com/api/v2/transactions/<txhash>`<br>L2s: `base.blockscout.com`, `optimism.blockscout.com`, `arbitrum.blockscout.com` | Key-free JSON (`A1` ledger + `A4` tags); check `is_contract`, `ens_domain_name`, `decimals` |
+| **Ethereum & EVM Explorers** | `https://eth.blockscout.com/api/v2/addresses/<0x>` (& `/transactions`, `/token-transfers`, `/tokens`, `/counters`)<br>`https://eth.blockscout.com/api/v2/transactions/<txhash>`<br>Forward ENS: `https://eth.blockscout.com/api/v2/search?q=<name.eth>`<br>L2s: `optimism.blockscout.com` *(check `base.`/`arbitrum.`/`polygon.` for WAF 403)* | Key-free JSON (`A1` ledger + `A4` tags); verify `is_contract`, `ens_domain_name`, `tx.from`, and `decimals` |
+| **EVM L2 Public JSON-RPC** | `POST https://mainnet.base.org`, `https://arb1.arbitrum.io/rpc`, `https://polygon-bor-rpc.publicnode.com`, `https://mainnet.optimism.io` | Key-free JSON-RPC (`A1`): `eth_getBalance`, `eth_getCode`, `eth_getTransactionCount` fallback when L2 Blockscout returns `403` |
 | **DeFi Protocols & Treasuries** | `https://api.llama.fi/protocols` (and `/protocol/<slug>`) | Key-free JSON (`A4`): protocol chains, TVL, metadata |
-| **Open Crowdfunding & Grants** | `POST https://api.opencollective.com/graphql/v2` (`Content-Type: application/json`) | Key-free GraphQL (`A2`): public collective ledgers, fiscal hosts, transactions |
+| **Open Crowdfunding & Grants** | `POST https://api.opencollective.com/graphql/v2` (`Content-Type: application/json`) | Key-free GraphQL (`A2`): `totalAmountReceived` is gross vs. `totalNetAmountReceived` (net); query `host`/`hostFeePercent` via `... on AccountWithHost` / `... on Host` |
 | **Sanctions Crypto Addresses** | OFAC SDN list (`sanctionssearch.ofac.treas.gov`), official DOJ/treasury notices | Authoritative (`A1`) for sanctioned address attribution |
 
 **Local tools to leverage when installed:** `curl`, Python (`json`, `urllib`, `web3` if installed) for exact integer-decimal conversion and pagination summaries.

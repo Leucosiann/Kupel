@@ -93,9 +93,9 @@ Once the core skeleton is empirically validated on live exercises, additional mu
 | :--- | :---: | :--- | :--- |
 | `organizations` | **Implemented (`v0.3.1`)** | Structural + Identity | Corporate/nonprofit registries, filings, officers/PSC/UBO, trademarks/patents, procurement, sanctions/PEP |
 | `archives-historical` | **Implemented (`v0.4.1`)** | Structural + Provenance | Deep archival diffing, Wayback/CDX (`id_` raw replay, `X-Archive-Orig-*`), Common Crawl, historical DNS/CT/continuity timelines |
-| `breaches-and-exposure` | **Implemented (`v0.8.0`)** | Structural + Threat | Breach metadata (HIBP/XposedOrNot), passive IP/web exposure (`InternetDB`/`URLScan`), CISA KEV, OSV, `A5` ransomware claim verification |
-| `financial-crypto` | **Implemented (`v0.8.0`)** | Structural + Graph | Public blockchain ledgers (`mempool.space`, Blockscout EVM), ENS/SNS, DeFiLlama, OpenCollective, exchange/mixer/poisoning traps |
-| `multilingual-search` | **Implemented (`v0.8.0`)** | Cross-Cutting | Native legal/registry terms, transliteration/script variants, regional search engines, Wikidata/GLEIF cross-lingual aliases |
+| `breaches-and-exposure` | **Implemented (`v0.8.1`)** | Structural + Threat | Breach metadata (HIBP/XposedOrNot), passive IP/web exposure (`InternetDB`/`URLScan`), CISA KEV, MITRE CVE, OSV, `A5` ransomware claim verification |
+| `financial-crypto` | **Implemented (`v0.8.1`)** | Structural + Graph | Public blockchain ledgers (`mempool.space`, Blockscout EVM, public L2 JSON-RPC), ENS/SNS, DeFiLlama, OpenCollective, omnibus/mixer/homoglyph-poisoning traps |
+| `multilingual-search` | **Implemented (`v0.8.1`)** | Cross-Cutting | Native legal/nonprofit/registry terms, transliteration/script variants, regional search engines, Wikidata/GLEIF code resolvers & translation-drift traps |
 | `academic-legal-patents` | Planned | Structural + Identity | OpenAlex, CrossRef, arXiv, PubMed, Google Patents/Espacenet, CourtListener, EUR-Lex/HUDOC |
 | `transport-telemetry` | Planned | Structural + Geospatial | Aviation (ADS-B `adsb.lol`/`OpenSky`/`hexdb`), Maritime (AIS, MMSI/IMO, port calls) |
 | `regions/<cc>` | Planned | Pluggable Locale Packs | Hybrid (dork + browser + global mirrors) jurisdiction packs (`tr.md`, `eu.md`, `us.md`) |
