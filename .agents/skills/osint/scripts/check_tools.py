@@ -67,9 +67,11 @@ PYTHON_LIBS: tuple[tuple[str, str, str], ...] = (
     ("cryptography", "infrastructure", "cryptography — X.509 TLS certificate parsing"),
 )
 
-VALID_FAMILIES = ("core", "infrastructure", "selectors", "media", "organizations", "archives", "breaches")
+VALID_FAMILIES = ("core", "infrastructure", "selectors", "media", "organizations", "archives", "breaches", "academic", "transport")
 FAMILY_ALIASES: dict[str, tuple[str, ...]] = {
     "breaches": ("core", "infrastructure"),
+    "academic": ("core", "organizations", "media"),
+    "transport": ("core",),
 }
 
 

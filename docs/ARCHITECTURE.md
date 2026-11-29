@@ -98,8 +98,8 @@ Once the core skeleton is empirically validated on live exercises, additional mu
 | `breaches-and-exposure` | **Implemented (`v0.8.1`)** | Structural + Threat | Breach metadata (HIBP/XposedOrNot), passive IP/web exposure (`InternetDB`/`URLScan`), CISA KEV, MITRE CVE, OSV, `A5` ransomware claim verification |
 | `financial-crypto` | **Implemented (`v0.8.1`)** | Structural + Graph | Public blockchain ledgers (`mempool.space`, Blockscout EVM, public L2 JSON-RPC), ENS/SNS, DeFiLlama, OpenCollective, omnibus/mixer/homoglyph-poisoning traps |
 | `multilingual-search` | **Implemented (`v0.8.1`)** | Cross-Cutting | Native legal/nonprofit/registry terms, transliteration/script variants, regional search engines, Wikidata/GLEIF code resolvers & translation-drift traps |
-| `academic-legal-patents` | **Implemented (`v0.9.0`)** | Structural + Identity | OpenAlex, CrossRef, ORCID, ROR, arXiv, PubMed/Europe PMC, DataCite, NSF/CORDIS/ClinicalTrials, Google Patents, UK Case Law, HUDOC, EU Cellar SPARQL, Federal Register |
-| `transport-telemetry` | **Implemented (`v0.9.0`)** | Structural + Geospatial | Aviation (`adsb.lol`, `opendata.adsb.fi`, OpenSky, `hexdb`, OurAirports), Maritime (Finnish Digitraffic AIS, VesselFinder, UN/LOCODE, IMO/MMSI/MID checksums) |
+| `academic-legal-patents` | **Implemented (`v0.9.1`)** | Structural + Identity | OpenAlex, CrossRef/DOI CSL, ORCID, ROR, arXiv, PubMed (`efetch`)/Europe PMC (`core`), DataCite, NSF/CORDIS/ClinicalTrials, Google Patents + `A1` USPTO PDFs, UK Case Law/Legislation, HUDOC, EU Cellar REST/SPARQL, CAFC, Federal Register |
+| `transport-telemetry` | **Implemented (`v0.9.1`)** | Structural + Geospatial | Aviation (`adsb.lol`, `opendata.adsb.fi`, OpenSky, `hexdb`, OurAirports, FAA `GET`), Maritime (Finnish Digitraffic AIS `A1` + 20-bit ETA, VesselFinder + Wayback reflag pivot, UN/LOCODE, ITU MID, IMO/MMSI/ICAO24 checksums) |
 | `regions/<cc>` | Planned | Pluggable Locale Packs | Hybrid (dork + browser + global mirrors) jurisdiction packs (`tr.md`, `eu.md`, `us.md`) |
 
 ---

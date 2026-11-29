@@ -8,10 +8,10 @@
 
 **Give your agent live-verified open-source APIs, optional local OSINT CLIs, and an evidence-first investigation spine—with zero mandatory setup.**
 
-[![Version](https://img.shields.io/badge/version-v0.9.0-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Version](https://img.shields.io/badge/version-v0.9.1-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_%7C_Codex_%7C_Cursor-111827?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Zero Mandatory Deps](https://img.shields.io/badge/dependencies-zero_required-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
-[![Live Evals](https://img.shields.io/badge/live_agent_evals-8%2F8_passed-0EA5E9?style=flat-square)](docs/VALIDATION.md)
+[![Live Evals](https://img.shields.io/badge/live_agent_evals-10%2F10_passed-0EA5E9?style=flat-square)](docs/VALIDATION.md)
 
 [Quick Start](#quick-start) · [How It Works](#how-it-works) · [Modules & Capabilities](#modules--capabilities) · [Optional Local Tools](#optional-local-tools-bring-your-own-tools) · [Live Validation](#live-validation-highlights) · [Roadmap](#roadmap) · [Documentation](#documentation)
 
@@ -111,7 +111,7 @@ Kupel never installs software behind your back and never breaks when tools are a
 
 ## Live Validation Highlights
 
-Rather than relying on paper dry-runs, Kupel has been empirically tested on **8 fresh, independent live agent runs** (plus **50+ live endpoint smoke checks**), feeding every observed friction point back into the skill:
+Rather than relying on paper dry-runs, Kupel has been empirically tested on **10 fresh, independent live agent runs** (plus **70+ live endpoint smoke checks**), feeding every observed friction point back into the skill:
 
 | # | Focus Tested | Public Target | Key Verified Outcome |
 | :-: | :--- | :--- | :--- |
@@ -123,8 +123,10 @@ Rather than relying on paper dry-runs, Kupel has been empirically tested on **8 
 | 6 | 25-Yr Web Archives (`archives-historical.md`) | `owasp.org` & legacy wiki paths | Proved 25-year continuity (`2001`–`2026`), pinpointed 66h Jan 2020 MediaWiki→GitHub Pages cutover + Sept 2026 Vercel/Next.js migration, exposed 2 live policy/license contradictions |
 | 7 | Breaches & Exposure (`breaches-and-exposure.md`) | `dropbox.com` / `trello.com`, `scanme.nmap.org`, `CVE-2021-44228`, `Brit Ltd` | Distinguished server breach vs. Trello API scrape despite identical HIBP `IsVerified: true`, flagged InternetDB backport/unloaded-module CVEs as `Inferred`, verified KEV+OSV, kept `incransom` leak strictly `A5 — Unverified` |
 | 8 | Crypto & Multilingual (`financial-crypto.md` + `multilingual-search.md`) | `torproject.org` BTC/ETH, `webpack`, `wikimedia.de` | Verified Tor BTC/ETH + uncovered `0.675 ETH` on Optimism, disproved `50/50` Unicode-homoglyph ERC-20 address-poisoning spoofs & ENS squatter `torproject.eth`, reconciled `webpack`/OSC/OpenJS, and mapped German `e. V.` governance (`VR 23855 B`, `§ 26 BGB`) exposing 6 translation/GLEIF drift traps |
+| 9 | Academic, Patents & Law (`academic-legal-patents.md`) | CRISPR `10.1126/science.1225829`, `US8697359B1` vs `US20140068797A1`, ECHR *Big Brother Watch*, GDPR, UK DPA 2018 | Rejected homonymous Charpentier ORCID (`0000-0001-8534-8388` w/ mis-synced bio paper), caught Google Patents `A4` assignee corruption (`"UC San Diego"`) via `A1` USPTO PDFs, verified ECHR `001-210077` + Cellar GDPR + UK DPA 2018 + `A1` CAFC precedential PDFs (`17-1907`, `22-1653`) |
+| 10 | Aviation & Maritime (`transport-telemetry.md`) | `N628TS` / `a835af`, live 25 nm `LTFM`, `IMO 9811000` (*Ever Given*), Fintraffic `Digitraffic` AIS | Cross-checked `17` overlapping live `LTFM` flights across 3 ADS-B feeds, caught `hexdb` stale name/route & OurAirports `1.66 km` ARP offset, proved *Ever Given* Panama→Liberia reflag (`353136000`→`636026627`) via Wayback `id_`, and audited Fintraffic `FINLANDIA` 20-bit AIS ETA & bidirectional `"EEVAN<>FIHEL"` shuttle trap |
 
-Full details and exact `v0.1.0 → v0.8.1` fixes are documented in [docs/VALIDATION.md](docs/VALIDATION.md).
+Full details and exact `v0.1.0 → v0.9.1` fixes are documented in [docs/VALIDATION.md](docs/VALIDATION.md).
 
 ---
 

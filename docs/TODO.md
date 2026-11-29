@@ -34,14 +34,14 @@ Tüm 5 modüle **canlı test edilerek doğrulanmış** (ölü `bgpview.io` ve `t
 - [x] **3.1. `references/financial-crypto.md` — Blokzincir ve Açık Finans Modülü** (`v0.8.1`)
   - **Ne yapıldı:** Canlı doğrulanmış anahtarsız API'lar (`mempool.space`, `eth.blockscout.com/api/v2` + L2 Blockscout'lar, L2 Cloudflare `403` yedeği olarak açık JSON-RPC'ler, `api.llama.fi`, `api.opencollective.com/graphql/v2`), UTXO vs. EVM ayrımı, ENS ileri/ters doğrulama, Unicode homoglyph address-poisoning ve etiketsiz borsa omnibus sınırları eklendi ve **Eval 8** ile canlı doğrulandı.
 
-- [x] **3.2. `references/transport-telemetry.md` — Havacılık, Denizcilik ve Hareketlilik Modülü** (`v0.9.0`)
-  - **Ne yapıldı:** Canlı doğrulanmış anahtarsız havacılık API'ları (`adsb.lol`, `opendata.adsb.fi`, `opensky-network.org`, `hexdb.io`, OurAirports CSV) ve denizcilik kaynakları (Finlandiya resmî `Digitraffic` açık AIS API, VesselFinder, UN/LOCODE GitHub CSV), IMO 7-haneli sağlama / MMSI MID / ICAO24 hex doğrulama, LADD/PIA ve trustee/SPV/GNSS-spoofing tuzakları eklendi.
+- [x] **3.2. `references/transport-telemetry.md` — Havacılık, Denizcilik ve Hareketlilik Modülü** (`v0.9.1`)
+  - **Ne yapıldı:** Canlı doğrulanmış anahtarsız havacılık API'ları (`adsb.lol`, `opendata.adsb.fi`, `opensky-network.org`, `hexdb.io`, OurAirports CSV, FAA `GET` ayrımı) ve denizcilik kaynakları (Finlandiya resmî `Digitraffic` açık AIS API + 20-bit ETA/desimetre çözümü, VesselFinder + Wayback bayrak değişimi pivotu, UN/LOCODE CSV, ITU MID), IMO 7-haneli sağlama / MMSI MID / ICAO24↔N-numarası doğrulama, LADD/PIA ve trustee/SPV/QNH/shuttle-destination tuzakları eklendi ve **Eval 10** ile canlı doğrulandı.
 
 - [x] **3.3. `references/breaches-and-exposure.md` — Sızıntı Metaverisi ve Siber Maruziyet Modülü** (`v0.8.1`)
   - **Ne yapıldı:** Canlı doğrulanmış anahtarsız uç noktalar (`HIBP` ihlal kataloğu, `XposedOrNot`, `CISA KEV`, `MITRE CVE API`, `OSV.dev`, `Ransomware.live`) + `Shodan InternetDB` & `URLScan` (`/search/` vs. anahtar gerektiren `/result/` ayrımı), backport/unloaded-module CVE ve CDN IP yanlış pozitif savunması, `IsVerified` vs. `Description` ayrımı ve `A5` fidye iddiası doğrulama akışı eklendi ve **Eval 7** ile canlı doğrulandı.
 
-- [x] **3.4. `references/academic-legal-patents.md` — Akademik Ağlar, Patentler ve Mahkeme Kayıtları Modülü** (`v0.9.0`)
-  - **Ne yapıldı:** Canlı doğrulanmış anahtarsız akademik/hibe API'ları (`OpenAlex`, `CrossRef`, `ORCID`, `ROR v2`, `arXiv`, `PubMed`, `Europe PMC`, `DataCite`, `NSF Awards`, `EU CORDIS`, `ClinicalTrials.gov v2`), Google Patents (`/xhr/query` + Dublin Core meta), resmî hukuk/mevzuat API'ları (`UK Find Case Law`, `legislation.gov.uk`, `HUDOC ECHR`, `EU Cellar SPARQL`, `Federal Register`, `SEC Litigation`), yazar-kümeleme / patent kind-code / ön-baskı / usul aşaması korumaları eklendi.
+- [x] **3.4. `references/academic-legal-patents.md` — Akademik Ağlar, Patentler ve Mahkeme Kayıtları Modülü** (`v0.9.1`)
+  - **Ne yapıldı:** Canlı doğrulanmış anahtarsız akademik/hibe API'ları (`OpenAlex` `funders`/`awards`, `CrossRef` + `doi.org` CSL, `ORCID`, `ROR v2`, `arXiv`, `PubMed efetch`, `Europe PMC core`, `DataCite`, `NSF Awards`, `EU CORDIS`, `ClinicalTrials.gov v2`), Google Patents + `A1` USPTO PDF doğrulama, resmî hukuk/mevzuat API'ları (`UK Find Case Law`, `legislation.gov.uk/contents`, `HUDOC ECHR` `&sort=` + tam metin HTML, `EU Cellar REST & SPARQL`, `CAFC` patent temyiz kararları, `Federal Register`, `SEC Litigation`) eklendi ve **Eval 9** ile canlı doğrulandı.
 
 ---
 

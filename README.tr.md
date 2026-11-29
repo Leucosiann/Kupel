@@ -8,10 +8,10 @@
 
 **Ajanınıza canlı doğrulanmış açık kaynak API'ları, opsiyonel yerel OSINT CLI reçeteleri ve kanıt temelli bir soruşturma omurgası kazandırın — zorunlu kurulum olmadan.**
 
-[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.9.0-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.9.1-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_%7C_Codex_%7C_Cursor-111827?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Zorunlu Bağımlılık Yok](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-s%C4%B1f%C4%B1r_zorunlu-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
-[![Canlı Testler](https://img.shields.io/badge/canl%C4%B1_ajan_testi-8%2F8_ba%C5%9Far%C4%B1l%C4%B1-0EA5E9?style=flat-square)](docs/VALIDATION.md)
+[![Canlı Testler](https://img.shields.io/badge/canl%C4%B1_ajan_testi-10%2F10_ba%C5%9Far%C4%B1l%C4%B1-0EA5E9?style=flat-square)](docs/VALIDATION.md)
 
 [Hızlı Başlangıç](#hızlı-başlangıç) · [Nasıl Çalışır?](#nasıl-çalışır) · [Modüller ve Yetenekler](#modüller-ve-yetenekler) · [Opsiyonel Yerel Araçlar](#opsiyonel-yerel-araçlar-bring-your-own-tools) · [Canlı Doğrulama](#canlı-doğrulama-özeti) · [Yol Haritası](#yol-haritası) · [Dokümantasyon](#dokümantasyon)
 
@@ -111,7 +111,7 @@ Kupel hiçbir yazılımı izinsiz kurmaz ve araçlar eksik olduğunda çalışma
 
 ## Canlı Doğrulama Özeti
 
-Kâğıt üstü senaryolar yerine **8 bağımsız canlı ajan testi** (ve **50+ açık API uç noktasının canlı erişim kontrolü**) çalıştırılmış, yakalanan tüm gerçek sürtünmeler skill'e geri işlenmiştir:
+Kâğıt üstü senaryolar yerine **10 bağımsız canlı ajan testi** (ve **70+ açık API uç noktasının canlı erişim kontrolü**) çalıştırılmış, yakalanan tüm gerçek sürtünmeler skill'e geri işlenmiştir:
 
 | # | Test Edilen Alan | Kamuya Açık Hedef | Öne Çıkan Doğrulanmış Sonuç |
 | :-: | :--- | :--- | :--- |
@@ -123,8 +123,10 @@ Kâğıt üstü senaryolar yerine **8 bağımsız canlı ajan testi** (ve **50+ 
 | 6 | 25 Yıllık Web Arşivi (`archives-historical.md`) | `owasp.org` & eski wiki yolları | 25 yıllık kesintisiz sahipliği (`2001`–`2026`), Ocak 2020 66 saatlik MediaWiki→GitHub Pages geçişini ve Eylül 2026 Vercel/Next.js göçünü 4 kaynakla doğruladı |
 | 7 | Sızıntı & Maruziyet (`breaches-and-exposure.md`) | `dropbox.com` / `trello.com`, `scanme.nmap.org`, `CVE-2021-44228`, `Brit Ltd` | Aynı HIBP `IsVerified: true` bayrağına rağmen Dropbox sunucu ihlali ile Trello API kazımasını ayırdı, InternetDB backport/unloaded-module CVE'lerini `Inferred` işaretledi, KEV+OSV doğruladı ve `incransom` iddiasını `A5 — Unverified` tuttu |
 | 8 | Kripto & Çok Dilli (`financial-crypto.md` + `multilingual-search.md`) | `torproject.org` BTC/ETH, `webpack`, `wikimedia.de` | Tor BTC/ETH doğruladı + Optimism'de `0.675 ETH` yakaladı, `50/50` Unicode-homoglyph ERC-20 address-poisoning sahteciliğini ve `torproject.eth` squatter'ını çürüttü, `webpack`/OSC/OpenJS sınırını ve Alman `e. V.` yönetişimini (`VR 23855 B`, `§ 26 BGB`) 6 çeviri/GLEIF kaymasıyla birlikte çıkardı |
+| 9 | Akademi, Patent & Hukuk (`academic-legal-patents.md`) | CRISPR `10.1126/science.1225829`, `US8697359B1` vs `US20140068797A1`, AİHM *Big Brother Watch*, GDPR, UK DPA 2018 | İsimdaş Charpentier ORCID'sini (`0000-0001-8534-8388`) eledi, Google Patents `A4` assignee bozulmasını (`"UC San Diego"`) `A1` USPTO PDF'leriyle yakaladı, AİHM `001-210077` + EU Cellar GDPR + UK DPA 2018 + `A1` CAFC temyiz PDF'lerini (`17-1907`, `22-1653`) doğruladı |
+| 10 | Havacılık & Denizcilik (`transport-telemetry.md`) | `N628TS` / `a835af`, canlı 25 nm `LTFM`, `IMO 9811000` (*Ever Given*), Fintraffic `Digitraffic` AIS | 3 ADS-B kaynağında `17` kesişen canlı `LTFM` uçağını doğruladı, `hexdb` bayat isim/rota ve OurAirports `1.66 km` ARP sapmasını yakaladı, *Ever Given* Panama→Liberya bayrak değişimini Wayback `id_` ile kanıtladı ve `FINLANDIA` 20-bit AIS ETA + çift yönlü `"EEVAN<>FIHEL"` tuzağını çözdü |
 
-Tüm test detayları ve `v0.1.0 → v0.8.1` düzeltmeleri [docs/VALIDATION.md](docs/VALIDATION.md) dosyasındadır.
+Tüm test detayları ve `v0.1.0 → v0.9.1` düzeltmeleri [docs/VALIDATION.md](docs/VALIDATION.md) dosyasındadır.
 
 ---
 
