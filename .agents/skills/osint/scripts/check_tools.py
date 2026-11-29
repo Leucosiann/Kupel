@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import platform
 import shutil
 import subprocess
@@ -75,6 +76,66 @@ FAMILY_ALIASES: dict[str, tuple[str, ...]] = {
 }
 
 
+def build_search_path() -> str:
+    """Combine process PATH with live Windows Registry PATH so newly installed CLIs are found without shell restart."""
+    parts = [p for p in os.environ.get("PATH", "").split(os.pathsep) if p]
+    if sys.platform == "win32":
+        try:
+            import winreg
+
+            for root, subkey in (
+                (winreg.HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment"),
+                (winreg.HKEY_CURRENT_USER, r"Environment"),
+            ):
+                try:
+                    with winreg.OpenKey(root, subkey) as key:
+                        val, _ = winreg.QueryValueEx(key, "Path")
+                        for entry in str(val).split(os.pathsep):
+                            expanded = os.path.expandvars(entry.strip())
+                            if expanded:
+                                parts.append(expanded)
+                except OSError:
+                    continue
+        except Exception:
+            pass
+    seen: set[str] = set()
+    deduped: list[str] = []
+    for p in parts:
+        key = os.path.normcase(os.path.normpath(p))
+        if key not in seen:
+            seen.add(key)
+            deduped.append(p)
+    return os.pathsep.join(deduped)
+
+
+def is_python_httpx_shim(binary_path: str) -> bool:
+    """Reject Python's httpx library CLI shim, which collides with ProjectDiscovery httpx."""
+    low = os.path.normcase(binary_path)
+    if ("python" in low or "venv" in low or "conda" in low) and (
+        f"{os.sep}scripts{os.sep}" in low or f"{os.sep}bin{os.sep}" in low
+    ):
+        return True
+    return False
+
+
+def find_binary(spec: ToolSpec, search_path: str) -> str | None:
+    for candidate in spec.binaries:
+        found = shutil.which(candidate, path=search_path)
+        if not found:
+            continue
+        if spec.name == "httpx" and is_python_httpx_shim(found):
+            # Search remaining PATH entries after skipping Python's Scripts/bin shim
+            filtered = os.pathsep.join(
+                p for p in search_path.split(os.pathsep)
+                if os.path.normcase(os.path.dirname(found)) != os.path.normcase(os.path.normpath(p))
+            )
+            found = shutil.which(candidate, path=filtered)
+            if not found or is_python_httpx_shim(found):
+                continue
+        return found
+    return None
+
+
 def probe_version(binary_path: str, version_args: tuple[str, ...]) -> str | None:
     try:
         proc = subprocess.run(
@@ -116,15 +177,12 @@ def main() -> int:
     selected_tools = [t for t in TOOLS if allowed_families is None or t.family in allowed_families]
     selected_libs = [lib for lib in PYTHON_LIBS if allowed_families is None or lib[1] in allowed_families]
 
+    search_path = build_search_path()
     available: list[dict[str, object]] = []
     missing: list[dict[str, object]] = []
 
     for spec in selected_tools:
-        found_path = None
-        for candidate in spec.binaries:
-            found_path = shutil.which(candidate)
-            if found_path:
-                break
+        found_path = find_binary(spec, search_path)
         if found_path:
             entry: dict[str, object] = {
                 "name": spec.name,
