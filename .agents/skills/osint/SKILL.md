@@ -5,13 +5,14 @@ description: >-
   technical infrastructure, digital selectors and public personas, organizations
   and corporate/charity registries, web archives and historical timelines,
   breaches and vulnerability exposure, public blockchains and open finance,
-  multilingual/multi-script sources, media, documents, and geolocation. Use when
-  verifying claims, mapping public footprints, pivoting between open-source
-  leads, correlating entities, or auditing unknowns from publicly accessible
-  evidence. Skip for private internal codebase analysis or tasks requiring
-  unauthorized access.
+  academic publications, patents, court judgments and statutes, aviation and
+  maritime telemetry, multilingual/multi-script sources, media, documents, and
+  geolocation. Use when verifying claims, mapping public footprints, pivoting
+  between open-source leads, correlating entities, or auditing unknowns from
+  publicly accessible evidence. Skip for private internal codebase analysis or
+  tasks requiring unauthorized access.
 metadata:
-  version: "0.8.1"
+  version: "0.9.0"
 ---
 
 # OSINT Investigation Framework
@@ -76,6 +77,8 @@ load unrelated modules.
 | Deleted/edited pages, Wayback/CDX diffing, Common Crawl, historical continuity (`T1` vs. `T2`) | [references/archives-historical.md](references/archives-historical.md) |
 | Data breach metadata, passive IP/web exposure, CVE/KEV/OSV advisories, ransomware leak claims | [references/breaches-and-exposure.md](references/breaches-and-exposure.md) |
 | Bitcoin/EVM blockchain addresses, tx tracing, ENS/SNS, smart contracts, DeFi, open crowdfunding/grants | [references/financial-crypto.md](references/financial-crypto.md) |
+| Researchers, papers, DOIs, ORCID/ROR, NSF/CORDIS grants, clinical trials, patents, court judgments, statutes | [references/academic-legal-patents.md](references/academic-legal-patents.md) |
+| Aircraft tails, ICAO24 hex, ADS-B telemetry, airports, ships, IMO/MMSI/MID, open AIS, ports | [references/transport-telemetry.md](references/transport-telemetry.md) |
 | Non-English jurisdictions, non-Latin scripts, transliteration variants, native legal/registry queries | [references/multilingual-search.md](references/multilingual-search.md) |
 | Detecting & invoking installed local OSINT CLI tools cleanly (`--json` / `-silent` flags & mode rules) | [references/local-tools.md](references/local-tools.md) |
 | Entity merging/disambiguation, conflicting sources, access-wall fallbacks, authority disputes, or full evidence reports | [references/epistemics-and-verification.md](references/epistemics-and-verification.md) |
@@ -88,9 +91,8 @@ only comparing first-party web legal notices without statutory registry checks.
 Skip `pivot-and-workflows.md` for single-archetype tasks or when the user
 already supplied fixed questions rather than open-ended multi-hop exploration.)*
 
-For domains not yet covered by a dedicated module (such as aviation/maritime
-telemetry, deep academic/patent/court dockets, or jurisdiction-specific portal
-packs), apply the core loop and epistemic rules here plus
+For domains not yet covered by a dedicated module (such as jurisdiction-specific
+local portal packs), apply the core loop and epistemic rules here plus
 [references/epistemics-and-verification.md](references/epistemics-and-verification.md).
 
 ## Core Investigation Loop

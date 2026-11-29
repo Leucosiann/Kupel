@@ -106,6 +106,8 @@ grant record.
 | Headquarters/office addresses, published PDFs, facility photos | Document metadata, satellite/street geolocation | [media-and-location.md](media-and-location.md) |
 | Prior legal names, entity transitions, historical footers | Continuity and change analysis over time | [archives-historical.md](archives-historical.md) / [pivot-and-workflows.md](pivot-and-workflows.md) |
 | Published crypto treasury/donation wallets or OpenCollective host | On-chain balances, flows, open grant ledger | [financial-crypto.md](financial-crypto.md) |
+| Corporate patents, R&D grants, clinical trials, or litigation/enforcement | Inventor/assignee families, NSF/CORDIS grants, court judgments | [academic-legal-patents.md](academic-legal-patents.md) |
+| Corporate aircraft, shipping SPV, or maritime operator/manager | Tail/ICAO24, IMO/MMSI flag history & live telemetry | [transport-telemetry.md](transport-telemetry.md) |
 | Non-English legal entity or local-script registry name | Native-language registry terms, Wikidata/GLEIF aliases | [multilingual-search.md](multilingual-search.md) |
 
 ---

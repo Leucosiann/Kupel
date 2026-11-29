@@ -28,6 +28,8 @@ whether the edge is **Observed** (direct link/record) or **Inferred**
 | Deleted URL / Old Page | Wayback CDX (`id_` raw replay), Common Crawl, historical DNS/CT | Prior owner, removed contacts, edited legal/bio text | `archives-historical` | `A3` (historical state only!) |
 | Domain / IP / Email | HIBP catalog, XposedOrNot, InternetDB, URLScan, CISA KEV, OSV | Breach history, open services, candidate CVEs, threat claims | `breaches-and-exposure` | `A1` (KEV/OSV) / `A4` / `A5` (ransomware) |
 | Crypto Address / ENS / Grant | `mempool.space`, Blockscout v2, OpenCollective, `/donate` pages | On-chain flows, treasury/fiscal host, verified `A2` attribution | `financial-crypto` / `organizations` | `A1` (ledger) / `Inferred` (ownership) |
+| Researcher / Patent / Case | ORCID, ROR, OpenAlex, CrossRef, NSF/CORDIS, Google Patents, UK Case Law, HUDOC | Verified author/inventor graph, assignee lineage, judgments | `academic-legal-patents` / `organizations` | `A1` (grants/judgments) / `A2` / `A4` |
+| Tail / ICAO24 / IMO / MMSI | `adsb.lol`, `adsb.fi`, OpenSky, `hexdb`, Digitraffic AIS, VesselFinder | Live telemetry, airframe/hull identity, owner/SPV/flag history | `transport-telemetry` / `organizations` / `media-and-location` | `A1` (gov AIS) / `A4` / `Inferred` (beneficial user) |
 | Non-English Name / Org / Sign | Native legal terms, diacritic/script variants, Wikidata/GLEIF | Native `A1`/`A2` registries, local gazettes, regional indexes | `multilingual-search` → target module | Depends on retrieved primary source |
 
 ---

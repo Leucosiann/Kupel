@@ -8,7 +8,7 @@
 
 **Give your agent live-verified open-source APIs, optional local OSINT CLIs, and an evidence-first investigation spine—with zero mandatory setup.**
 
-[![Version](https://img.shields.io/badge/version-v0.8.1-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Version](https://img.shields.io/badge/version-v0.9.0-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_%7C_Codex_%7C_Cursor-111827?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Zero Mandatory Deps](https://img.shields.io/badge/dependencies-zero_required-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
 [![Live Evals](https://img.shields.io/badge/live_agent_evals-8%2F8_passed-0EA5E9?style=flat-square)](docs/VALIDATION.md)
@@ -29,7 +29,7 @@ Inspired by the modular, evidence-first discipline of [REA (`morluto/rea`)](http
 - **Bring-Your-Own-Tools (Optional Local CLIs):** Runs out of the box with zero installs via public APIs, and automatically leverages installed local OSINT CLIs (`exiftool`, `ffmpeg`, `yt-dlp`, `subfinder`, `maigret`, `gau`, etc.) via a fast one-call readiness probe (`check_tools.py`).
 - **Evidence-First Epistemic Spine:** Separates **Observed**, **Derived**, **Inferred**, and **Unknown** facts with sequential `[E#]` tags, UTC timestamps, and 5-tier source authority (`A1`–`A5`)—catching circular reporting and AI search-summary hallucinations.
 - **Built for Real OSINT Failure Modes:** Enforces **Coverage ≠ Absence**, 5-verdict **Entity Resolution** (preventing name/handle collisions and multi-tenant CDN/PaaS conflation), and a **Fallback Ladder** for login walls, `403`/WAF blocks, CAPTCHAs, and `502` outages.
-- **Progressive Disclosure:** Compact `SKILL.md` (`160` lines) loads only the specific `references/*.md` module(s) required for the seed at hand.
+- **Progressive Disclosure:** Compact `SKILL.md` (`162` lines) loads only the specific `references/*.md` module(s) required for the seed at hand.
 
 ---
 
@@ -86,6 +86,8 @@ python .agents/skills/osint/scripts/check_tools.py
 | **[`archives-historical.md`](.agents/skills/osint/references/archives-historical.md)** | Web Archives & History | Wayback CDX (`collapse=digest`, `warc/revisit` filter), gzip-safe raw `id_` replay + `X-Archive-Orig-*` headers, Availability API, **Common Crawl** Index & WARC byte-range, URLScan DOM history, domain continuity checks |
 | **[`breaches-and-exposure.md`](.agents/skills/osint/references/breaches-and-exposure.md)** | Breach & Exposure | **HIBP** breach catalog, **XposedOrNot**, **Shodan InternetDB**, **URLScan**, **CISA KEV**, **MITRE CVE**, **OSV.dev**, **Ransomware.live** (`A5` claim verification), backport/unloaded-module CVE & API-scrape traps |
 | **[`financial-crypto.md`](.agents/skills/osint/references/financial-crypto.md)** | Blockchain & Open Finance | Key-free **Mempool.space** (BTC), **Blockscout v2** (ETH/L2s) + **public L2 JSON-RPC** fallbacks, **DeFiLlama**, **OpenCollective** GraphQL, forward/reverse ENS checks, omnibus/mixer/homoglyph-poisoning guards |
+| **[`academic-legal-patents.md`](.agents/skills/osint/references/academic-legal-patents.md)** | Research, Patents & Law | **OpenAlex**, **CrossRef**, **ORCID**, **ROR v2**, **arXiv**, **PubMed** / **Europe PMC**, **DataCite**, **NSF** / **CORDIS** / **ClinicalTrials v2**, **Google Patents**, **UK Case Law**, **HUDOC ECHR**, **EU Cellar SPARQL**, **Federal Register** |
+| **[`transport-telemetry.md`](.agents/skills/osint/references/transport-telemetry.md)** | Aviation & Maritime | Open **adsb.lol** & **adsb.fi** (incl. `mil`/`ladd`/`pia`), **OpenSky**, **hexdb**, **OurAirports**, Finnish **Digitraffic AIS (`A1`)**, **VesselFinder**, **UN/LOCODE**, IMO/MMSI/ICAO24 validation, trustee/SPV & spoofing guards |
 | **[`multilingual-search.md`](.agents/skills/osint/references/multilingual-search.md)** | Cross-Lingual OSINT | Native commercial & nonprofit registry tables (TR/DE/FR/NL/ES/RU/AR), diacritic/transliteration/name-order variants, Wikidata & GLEIF code resolvers, regional engines (Yandex, Naver, Baidu, Seznam) |
 | **[`local-tools.md`](.agents/skills/osint/references/local-tools.md)** | Local CLI Playbook | Non-interactive JSON/quiet recipes for **28 CLIs** & **4 Python libs** (`local-only` / `passive` / `target-touching`) with direct API fallbacks |
 | **[`epistemics-and-verification.md`](.agents/skills/osint/references/epistemics-and-verification.md)** | Core Spine | 4 epistemic states, `A1`–`A5` authority scale, AI-summary guardrails, 5-verdict Entity Resolution, contradiction handling, 7-blocker Fallback Ladder |
@@ -143,10 +145,10 @@ Full details and exact `v0.1.0 → v0.8.1` fixes are documented in [docs/VALIDAT
 └── .agents/
     └── skills/
         └── osint/
-            ├── SKILL.md                             # Concise entry point (160 lines)
+            ├── SKILL.md                             # Concise entry point (162 lines)
             ├── scripts/
             │   └── check_tools.py                   # Zero-dependency CLI & Python readiness probe
-            ├── references/                          # 11 on-demand modules (7 domain + 4 cross-cutting)
+            ├── references/                          # 13 on-demand modules (9 domain + 4 cross-cutting)
             └── resources/                           # Module blueprint & compact report template
 ```
 
@@ -156,7 +158,6 @@ Full details and exact `v0.1.0 → v0.8.1` fixes are documented in [docs/VALIDAT
 
 Next planned capability expansions (tracked in [docs/TODO.md](docs/TODO.md)):
 
-- **Phase 3 (Remaining) — Specialist Families:** `academic-legal-patents.md` (OpenAlex, CrossRef, arXiv, PubMed, patents, court dockets) and `transport-telemetry.md` (ADS-B aviation & open AIS maritime).
 - **Phase 4 — Pluggable Regional Packs:** Hybrid (dork + browser + global mirror) jurisdiction packs (`references/regions/tr.md`, `eu.md`, `us.md`).
 - **Phase 5 — Lightweight Helper Scripts & Multi-Model Evals:** Zero-dependency passive helper scripts (`wayback_fetch.py`, `domain_triage.py`, `media_meta.py`) and cross-model benchmarks.
 
