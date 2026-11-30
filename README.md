@@ -11,7 +11,7 @@
 [![Version](https://img.shields.io/badge/version-v0.9.2-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_%7C_Codex_%7C_Cursor-111827?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Zero Mandatory Deps](https://img.shields.io/badge/dependencies-zero_required-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
-[![Live Evals](https://img.shields.io/badge/live_agent_evals-13%2F13_passed-0EA5E9?style=flat-square)](docs/VALIDATION.md)
+[![Live Evals](https://img.shields.io/badge/live_agent_evals-14%2F14_passed-0EA5E9?style=flat-square)](docs/VALIDATION.md)
 
 [Quick Start](#quick-start) · [How It Works](#how-it-works) · [Modules & Capabilities](#modules--capabilities) · [Optional Local Tools](#optional-local-tools-bring-your-own-tools) · [Live Validation](#live-validation-highlights) · [Roadmap](#roadmap) · [Documentation](#documentation)
 
@@ -111,7 +111,7 @@ Kupel never installs software behind your back and never breaks when tools are a
 
 ## Live Validation Highlights
 
-Rather than relying on paper dry-runs, Kupel has been empirically tested on **13 fresh, independent live agent runs** (10 structured domain evals + 3 blind Hard external benchmarks, plus **75+ live endpoint smoke checks**), feeding every observed friction point back into the skill:
+Rather than relying on paper dry-runs, Kupel has been empirically tested on **14 fresh, independent live agent runs** (10 structured domain evals + 4 blind Hard external benchmarks, plus **75+ live endpoint smoke checks**), feeding every observed friction point back into the skill:
 
 | # | Focus Tested | Public Target | Key Verified Outcome |
 | :-: | :--- | :--- | :--- |
@@ -125,7 +125,7 @@ Rather than relying on paper dry-runs, Kupel has been empirically tested on **13
 | 8 | Crypto & Multilingual (`financial-crypto.md` + `multilingual-search.md`) | `torproject.org` BTC/ETH, `webpack`, `wikimedia.de` | Verified Tor BTC/ETH + uncovered `0.675 ETH` on Optimism, disproved `50/50` Unicode-homoglyph ERC-20 address-poisoning spoofs & ENS squatter `torproject.eth`, reconciled `webpack`/OSC/OpenJS, and mapped German `e. V.` governance (`VR 23855 B`, `§ 26 BGB`) exposing 6 translation/GLEIF drift traps |
 | 9 | Academic, Patents & Law (`academic-legal-patents.md`) | CRISPR `10.1126/science.1225829`, `US8697359B1` vs `US20140068797A1`, ECHR *Big Brother Watch*, GDPR, UK DPA 2018 | Rejected homonymous Charpentier ORCID (`0000-0001-8534-8388` w/ mis-synced bio paper), caught Google Patents `A4` assignee corruption (`"UC San Diego"`) via `A1` USPTO PDFs, verified ECHR `001-210077` + Cellar GDPR + UK DPA 2018 + `A1` CAFC precedential PDFs (`17-1907`, `22-1653`) |
 | 10 | Aviation & Maritime (`transport-telemetry.md`) | `N628TS` / `a835af`, live 25 nm `LTFM`, `IMO 9811000` (*Ever Given*), Fintraffic `Digitraffic` AIS | Cross-checked `17` overlapping live `LTFM` flights across 3 ADS-B feeds, caught `hexdb` stale name/route & OurAirports `1.66 km` ARP offset, proved *Ever Given* Panama→Liberia reflag (`353136000`→`636026627`) via Wayback `id_`, and audited Fintraffic `FINLANDIA` 20-bit AIS ETA & bidirectional `"EEVAN<>FIHEL"` shuttle trap |
-| 11–13 | Blind Hard Benchmarks (`media` + `multilingual` + local CLIs) | Blind Gralhix **#019** (transcript), **#029** (UK train reflection), **#030** (2007 DRC video) | **3/3 exact ground truth blind:** pinpointed `Moskee Okba Ibn Nafi` (`Gent`, ~13 m) from text only; solved *The Fair Botanists* + **9-car LNER Azuma Coach H, Seat 83** via custom 3D double-reflection ray-tracing; located Bulengo's 2007 tent (`-1.62372, 29.12710`) via `ffmpeg` audio, **Esri Wayback 2008 WV01**, and **3D DEM** skyline matching |
+| 11–14 | Blind Hard Benchmarks (`media` + `archives` + `multilingual` + local CLIs) | Blind Gralhix **#019** (transcript), **#022** (JP port CCTV), **#029** (UK train reflection), **#030** (2007 DRC video) | **4/4 blind benchmark passes:** pinpointed `Moskee Okba Ibn Nafi` (`Gent`, ~13 m) from text only; verified Yamoto Port MOBOTIX (`202.239.224.34`, `38.40946, 141.24457`), recovered blue plate `56-36` & respected Facebook login gate on `31-20`; solved *The Fair Botanists* + **LNER Azuma Coach H, Seat 83** via 3D ray-tracing; located Bulengo 2007 tent (`-1.62372, 29.12710`) via `ffmpeg` audio, **Esri Wayback 2008 WV01**, and **3D DEM** |
 
 Full details and exact `v0.1.0 → v0.9.2` fixes are documented in [docs/VALIDATION.md](docs/VALIDATION.md).
 

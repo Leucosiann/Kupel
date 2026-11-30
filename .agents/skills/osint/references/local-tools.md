@@ -63,7 +63,7 @@ context-efficient (summary-first for large outputs!).
 | **`exiftool`** | Local-only | `exiftool -j -G1 -a -u <file>` *(returns full JSON with group names & unknown tags)* | Python PNG/JPEG/PDF header parsing (`PIL`/`pypdf`) |
 | **`ffprobe`** | Local-only | `ffprobe -v quiet -print_format json -show_format -show_streams <video>` | Container byte inspection |
 | **`ffmpeg`** | Local-only | `ffmpeg -i <video> -vf "fps=1/5" -q:v 2 frame_%03d.jpg` *(keyframes)* or `ffmpeg -i <video> -vn -q:a 4 audio.mp3` *(raw audio for speech verification)* | Inspect provided still frames |
-| **`yt-dlp`** | Passive | `yt-dlp --dump-single-json --skip-download <url>` *(when downloading/merging streams on Windows via `check_tools.py` paths, pass `--ffmpeg-location <ffmpeg_dir>`)* | YouTube oEmbed + `i.ytimg.com` thumbnails |
+| **`yt-dlp`** | Passive | `yt-dlp --dump-single-json --skip-download <url>` *(on Windows, pass `--js-runtimes node` when YouTube EJS requires JS and `--ffmpeg-location <ffmpeg_dir>` for merging; inspect `sb0` storyboard sheets in JSON before downloading long videos)* | YouTube oEmbed + `i.ytimg.com` thumbnails |
 | **`pdftotext` / `pdfinfo`** | Local-only | `pdfinfo <file.pdf>` and `pdftotext <file.pdf> -` | Python `pypdf` |
 | **`tesseract`** | Local-only | `tesseract <image_or_scan.png> stdout -l eng` *(great for scanned company-registry PDFs & street signs)* | Multimodal visual inspection (`read_file`) |
 | **`zbarimg`** | Local-only | `zbarimg --quiet <image>` *(decode QR/barcodes)* | Python / visual crop |
