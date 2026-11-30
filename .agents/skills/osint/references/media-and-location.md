@@ -192,9 +192,10 @@ Check for common distortion/fabrication signals before endorsing authenticity:
     explicitly as high-confidence `Inferred` supported by the official `A2`/`A3`
     template.
 - **Operational passive API fallbacks (when primary endpoints time out):**
-  - Overpass API timeout → OpenStreetMap v0.6 bbox REST API + Nominatim.
+  - Overpass API timeout/502 → OpenStreetMap v0.6 bbox REST API (keep bbox span `≤0.01°` in dense cities to avoid `HTTP 400` node limits) + Photon (`photon.komoot.io`) when Nominatim returns `403` + OpenTopoMap when `tile.openstreetmap.org` returns `418`.
+  - Google Earth lacks historical high-res satellite coverage → query **Esri World Imagery Wayback** (`waybackconfig.json` + WMTS tiles + metadata layers) for archival sub-meter captures (e.g., WorldView/QuickBird) and **AWS Terrarium 30 m DEM** tiles for quantitative 3D mountain skyline projection.
   - Wayback CDX 503/timeout → Wayback Availability API (`/wayback/available`).
-  - YouTube full-page block/noise → YouTube oEmbed + `i.ytimg.com` thumbnails.
+  - YouTube auto-captions mangle foreign place names or drop secondary-language speech → extract the raw audio track via `ffmpeg -i <video> -vn -q:a 4 audio.mp3` and inspect/transcribe directly; when watch HTML is noisy, use YouTube oEmbed + `i.ytimg.com` thumbnails.
 
 ---
 
@@ -216,8 +217,9 @@ verification, geolocation, and chronolocation:
 
 | Capability | Direct Endpoint / Source | Auth / Notes |
 | :--- | :--- | :--- |
-| **Geocoding & Reverse Geocoding** | `https://photon.komoot.io/api/?q=<query>` (and `/reverse?lon=<lon>&lat=<lat>`)<br>`https://nominatim.openstreetmap.org/search?q=<query>&format=json` (custom `User-Agent`) | Key-free GeoJSON/JSON (`A4`) |
-| **OSM Feature & Proximity Queries** | `https://overpass-api.de/api/interpreter` (alt mirror: `https://overpass.kumi.systems/api/interpreter`)<br>Bbox fallback: `https://api.openstreetmap.org/api/0.6/map.json?bbox=<minLon>,<minLat>,<maxLon>,<maxLat>` | Key-free (`A4`); use `around:<meters>` in Overpass QL to intersect 2–3 landmarks |
+| **Geocoding & Reverse Geocoding** | `https://photon.komoot.io/api/?q=<query>` (and `/reverse?lon=<lon>&lat=<lat>`)<br>`https://nominatim.openstreetmap.org/search?q=<query>&format=json` (custom `User-Agent`) | Key-free GeoJSON/JSON (`A4`); prefer Photon if Nominatim returns `403` |
+| **OSM Feature & Proximity Queries** | `https://overpass-api.de/api/interpreter` (alt mirror: `https://overpass.kumi.systems/api/interpreter`)<br>Bbox fallback: `https://api.openstreetmap.org/api/0.6/map.json?bbox=<minLon>,<minLat>,<maxLon>,<maxLat>` | Key-free (`A4`); keep v0.6 bbox `≤0.01°` in dense cities to avoid `HTTP 400` |
+| **Archival Satellite & 3D Terrain** | Esri Wayback index: `https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json`<br>Wayback tile: `https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/<release>/<z>/<y>/<x>`<br>AWS 30 m DEM: `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/<z>/<x>/<y>.png`<br>Topo tiles: `https://a.tile.opentopomap.org/<z>/<x>/<y>.png` | Key-free (`A3`/`A1`/`A4`): sub-meter historical imagery missing from Google Earth + 3D skyline DEM (`elev_m = R*256 + G + B/256 - 32768`) |
 | **Geotagged Reference Photos** | `https://commons.wikimedia.org/w/api.php?action=query&list=geosearch&gscoord=<lat>\|<lon>&gsradius=500&gsnamespace=6&format=json` (custom `User-Agent`)<br>Street imagery: Google Street View, Mapillary, KartaView, Yandex Panoramas | Key-free (`A5` provenance; visual geometry match is `Derived`) |
 | **Historical Hourly Weather (Chronolocation)** | `https://archive-api.open-meteo.com/v1/archive?latitude=<lat>&longitude=<lon>&start_date=YYYY-MM-DD&end_date=YYYY-MM-DD&hourly=temperature_2m,cloud_cover,precipitation,snowfall` | Key-free JSON (`A4`): verifies overcast/rain/snow/temp back decades |
 | **Video Metadata & Thumbnails** | `https://www.youtube.com/oembed?url=<video_url>&format=json`<br>`https://i.ytimg.com/vi/<video_id>/maxresdefault.jpg` (or `hqdefault.jpg`) | Key-free (`A2`); works even when full watch HTML is noisy |

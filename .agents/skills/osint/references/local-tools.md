@@ -14,12 +14,14 @@ Before guessing whether tools exist on `PATH`, run the zero-dependency probe:
 
 ```bash
 python .agents/skills/osint/scripts/check_tools.py --json
-# Or scope to one family (core | infrastructure | selectors | media | organizations | archives):
+# Or scope to one family (core | infrastructure | selectors | media | organizations | archives | breaches | academic | transport):
 python .agents/skills/osint/scripts/check_tools.py --family infrastructure --json
 ```
 
-Read `installed_cli` and `installed_python_libs`, then invoke only installed
-tools using the non-interactive, machine-readable flags below.
+Read `installed_cli` and `installed_python_libs`, then invoke installed tools
+via the exact `path` returned by `check_tools.py` (on Windows, `check_tools.py`
+reads the live Registry `PATH` so newly installed WinGet/pip binaries are found
+even before restarting a shell) using the non-interactive flags below.
 
 ---
 
@@ -60,8 +62,8 @@ context-efficient (summary-first for large outputs!).
 | :--- | :--- | :--- | :--- |
 | **`exiftool`** | Local-only | `exiftool -j -G1 -a -u <file>` *(returns full JSON with group names & unknown tags)* | Python PNG/JPEG/PDF header parsing (`PIL`/`pypdf`) |
 | **`ffprobe`** | Local-only | `ffprobe -v quiet -print_format json -show_format -show_streams <video>` | Container byte inspection |
-| **`ffmpeg`** | Local-only | `ffmpeg -i <video> -vf "fps=1/5" -q:v 2 frame_%03d.jpg` *(extract keyframes for visual inspection)* | Inspect provided still frames |
-| **`yt-dlp`** | Passive | `yt-dlp --dump-single-json --skip-download <url>` *(rich upload date, channel ID, tags, geo, description without downloading video)* | YouTube oEmbed + `i.ytimg.com` thumbnails |
+| **`ffmpeg`** | Local-only | `ffmpeg -i <video> -vf "fps=1/5" -q:v 2 frame_%03d.jpg` *(keyframes)* or `ffmpeg -i <video> -vn -q:a 4 audio.mp3` *(raw audio for speech verification)* | Inspect provided still frames |
+| **`yt-dlp`** | Passive | `yt-dlp --dump-single-json --skip-download <url>` *(when downloading/merging streams on Windows via `check_tools.py` paths, pass `--ffmpeg-location <ffmpeg_dir>`)* | YouTube oEmbed + `i.ytimg.com` thumbnails |
 | **`pdftotext` / `pdfinfo`** | Local-only | `pdfinfo <file.pdf>` and `pdftotext <file.pdf> -` | Python `pypdf` |
 | **`tesseract`** | Local-only | `tesseract <image_or_scan.png> stdout -l eng` *(great for scanned company-registry PDFs & street signs)* | Multimodal visual inspection (`read_file`) |
 | **`zbarimg`** | Local-only | `zbarimg --quiet <image>` *(decode QR/barcodes)* | Python / visual crop |
@@ -81,4 +83,5 @@ context-efficient (summary-first for large outputs!).
   2. `passive` (`subfinder`, `amass -passive`, `gau`, `waybackurls`, `yt-dlp --dump-single-json`, `whois`, `dig`, `maigret`): queries third-party open indexes/public profiles without scanning target infrastructure.
   3. `target-touching` (`httpx`, `whatweb`, `nmap`, `nuclei`, `holehe`): sends direct requests or login/reset probes to target systems — match the user's stated scope before running.
 - **Keep large CLI outputs out of raw context:** Pipe high-volume outputs (`subfinder`, `gau`, `amass`) to a file or summarize counts/prefixes first, then cite the exact command and UTC date in the Evidence Ledger (`[E#]`).
+- **Windows PowerShell JSON piping caveat:** Piping CLI JSON (`yt-dlp`, `exiftool`) directly into `python -c` in PowerShell can prepend a UTF-8 BOM (`\ufeff`, breaking `json.loads()`) and mangle quotes/`&`; invoke CLIs from Python `subprocess` (or strip `\ufeff`) and prefer small scratch `.py` scripts over complex inline one-liners.
 - **Installation guidance for the user:** Never auto-install missing CLIs silently. If a missing tool would meaningfully accelerate the user's task, continue via API fallback and optionally point the user to [docs/LOCAL-TOOLS.md](../../../../docs/LOCAL-TOOLS.md).

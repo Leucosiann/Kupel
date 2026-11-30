@@ -8,10 +8,10 @@
 
 **Ajanınıza canlı doğrulanmış açık kaynak API'ları, opsiyonel yerel OSINT CLI reçeteleri ve kanıt temelli bir soruşturma omurgası kazandırın — zorunlu kurulum olmadan.**
 
-[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.9.1-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.9.2-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_%7C_Codex_%7C_Cursor-111827?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Zorunlu Bağımlılık Yok](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-s%C4%B1f%C4%B1r_zorunlu-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
-[![Canlı Testler](https://img.shields.io/badge/canl%C4%B1_ajan_testi-10%2F10_ba%C5%9Far%C4%B1l%C4%B1-0EA5E9?style=flat-square)](docs/VALIDATION.md)
+[![Canlı Testler](https://img.shields.io/badge/canl%C4%B1_ajan_testi-13%2F13_ba%C5%9Far%C4%B1l%C4%B1-0EA5E9?style=flat-square)](docs/VALIDATION.md)
 
 [Hızlı Başlangıç](#hızlı-başlangıç) · [Nasıl Çalışır?](#nasıl-çalışır) · [Modüller ve Yetenekler](#modüller-ve-yetenekler) · [Opsiyonel Yerel Araçlar](#opsiyonel-yerel-araçlar-bring-your-own-tools) · [Canlı Doğrulama](#canlı-doğrulama-özeti) · [Yol Haritası](#yol-haritası) · [Dokümantasyon](#dokümantasyon)
 
@@ -81,7 +81,7 @@ python .agents/skills/osint/scripts/check_tools.py
 | :--- | :--- | :--- |
 | **[`infrastructure.md`](.agents/skills/osint/references/infrastructure.md)** | Yapısal / Teknik | DoH DNS (`A`..`CAA`/`DS`/`_atproto`), thin→registrar RDAP, `crt.sh` & CertSpotter CT, **Shodan InternetDB**, **URLScan**, HackerTarget, RIPEstat, PeeringDB, npm/PyPI/Crates/Docker Hub, CDN/PaaS ayrımı |
 | **[`selectors-and-people.md`](.agents/skills/osint/references/selectors-and-people.md)** | Belirsiz / Kimlik | Entropi & çakışma savunması, GitHub API + `.patch` commit e-postası, **Keybase** & OpenPGP HKP, Bluesky/Mastodon/WebFinger, HN Algolia, Stack Exchange, Gravatar, ORCID/OpenAlex, **WhatsMyName** JSON, WordPress API, soft vs. hard authwall |
-| **[`media-and-location.md`](.agents/skills/osint/references/media-and-location.md)** | Görsel / Bağlamsal | SHA-256 & EXIF/PDF/video metaverisi, görsel ayrıştırma, ≥3 nirengili konum hunisi, hazır **Overpass QL** şablonu, Photon/Nominatim, Wikimedia GeoSearch, **Open-Meteo Geçmiş Hava Durumu API**, güneş geometrisi, oklüzyon uyarısı |
+| **[`media-and-location.md`](.agents/skills/osint/references/media-and-location.md)** | Görsel / Bağlamsal | SHA-256 & EXIF/PDF/video metaverisi, görsel ayrıştırma, ≥3 nirengili konum hunisi, **Overpass QL**, Photon/OpenTopoMap, **Esri World Imagery Wayback**, **AWS 30 m DEM** (3B ufuk çizgisi), Wikimedia GeoSearch, **Open-Meteo Geçmiş Hava Durumu**, güneş geometrisi |
 | **[`organizations.md`](.agents/skills/osint/references/organizations.md)** | Kurumlar & Vakıflar | **GLEIF LEI** + Level 2 konsolidasyon ağaçları, **SEC EDGAR** REST/EFTS, IRS EO BMF & TEOS XML (`Range`), ProPublica, UK Companies House & Charity Commission, **EU VIES VAT**, **LittleSis**, **USASpending (`POST`)**, borsaya kote PSC muafiyeti & TR-1/13D, taranmış PDF fallback'i |
 | **[`archives-historical.md`](.agents/skills/osint/references/archives-historical.md)** | Web Arşivleri & Tarihçe | Wayback CDX (`collapse=digest`, `warc/revisit` filtresi), gzip-güvenli ham `id_` replay + `X-Archive-Orig-*` başlıkları, Availability API, **Common Crawl** Index & WARC byte-range, URLScan DOM geçmişi, süreklilik testi |
 | **[`breaches-and-exposure.md`](.agents/skills/osint/references/breaches-and-exposure.md)** | Sızıntı & Maruziyet | **HIBP** ihlal kataloğu, **XposedOrNot**, **Shodan InternetDB**, **URLScan**, **CISA KEV**, **MITRE CVE**, **OSV.dev**, **Ransomware.live** (`A5` doğrulama), backport/unloaded-module CVE & API-scrape savunması |
@@ -111,7 +111,7 @@ Kupel hiçbir yazılımı izinsiz kurmaz ve araçlar eksik olduğunda çalışma
 
 ## Canlı Doğrulama Özeti
 
-Kâğıt üstü senaryolar yerine **10 bağımsız canlı ajan testi** (ve **70+ açık API uç noktasının canlı erişim kontrolü**) çalıştırılmış, yakalanan tüm gerçek sürtünmeler skill'e geri işlenmiştir:
+Kâğıt üstü senaryolar yerine **13 bağımsız canlı ajan testi** (10 alan değerlendirmesi + 3 kör Hard dış benchmark ve **75+ açık API uç noktasının canlı erişim kontrolü**) çalıştırılmış, yakalanan tüm gerçek sürtünmeler skill'e geri işlenmiştir:
 
 | # | Test Edilen Alan | Kamuya Açık Hedef | Öne Çıkan Doğrulanmış Sonuç |
 | :-: | :--- | :--- | :--- |
@@ -125,8 +125,9 @@ Kâğıt üstü senaryolar yerine **10 bağımsız canlı ajan testi** (ve **70+
 | 8 | Kripto & Çok Dilli (`financial-crypto.md` + `multilingual-search.md`) | `torproject.org` BTC/ETH, `webpack`, `wikimedia.de` | Tor BTC/ETH doğruladı + Optimism'de `0.675 ETH` yakaladı, `50/50` Unicode-homoglyph ERC-20 address-poisoning sahteciliğini ve `torproject.eth` squatter'ını çürüttü, `webpack`/OSC/OpenJS sınırını ve Alman `e. V.` yönetişimini (`VR 23855 B`, `§ 26 BGB`) 6 çeviri/GLEIF kaymasıyla birlikte çıkardı |
 | 9 | Akademi, Patent & Hukuk (`academic-legal-patents.md`) | CRISPR `10.1126/science.1225829`, `US8697359B1` vs `US20140068797A1`, AİHM *Big Brother Watch*, GDPR, UK DPA 2018 | İsimdaş Charpentier ORCID'sini (`0000-0001-8534-8388`) eledi, Google Patents `A4` assignee bozulmasını (`"UC San Diego"`) `A1` USPTO PDF'leriyle yakaladı, AİHM `001-210077` + EU Cellar GDPR + UK DPA 2018 + `A1` CAFC temyiz PDF'lerini (`17-1907`, `22-1653`) doğruladı |
 | 10 | Havacılık & Denizcilik (`transport-telemetry.md`) | `N628TS` / `a835af`, canlı 25 nm `LTFM`, `IMO 9811000` (*Ever Given*), Fintraffic `Digitraffic` AIS | 3 ADS-B kaynağında `17` kesişen canlı `LTFM` uçağını doğruladı, `hexdb` bayat isim/rota ve OurAirports `1.66 km` ARP sapmasını yakaladı, *Ever Given* Panama→Liberya bayrak değişimini Wayback `id_` ile kanıtladı ve `FINLANDIA` 20-bit AIS ETA + çift yönlü `"EEVAN<>FIHEL"` tuzağını çözdü |
+| 11–13 | Kör Hard Benchmark'lar (`media` + `multilingual` + yerel CLI'lar) | Kör Gralhix **#019** (transkript), **#029** (UK tren yansıması), **#030** (2007 DRC video) | **3/3 kör tam isabet:** salt metinden `Moskee Okba Ibn Nafi` (`Gent`, ~13 m); kendi yazdığı 3B çift-yansıma ışın izlemesiyle *The Fair Botanists* + **9 vagonlu LNER Azuma Coach H, Seat 83**; `ffmpeg` ses + **Esri Wayback 2008 WV01** + **3B DEM** ile Bulengo 2007 çadırı (`-1.62372, 29.12710`) |
 
-Tüm test detayları ve `v0.1.0 → v0.9.1` düzeltmeleri [docs/VALIDATION.md](docs/VALIDATION.md) dosyasındadır.
+Tüm test detayları ve `v0.1.0 → v0.9.2` düzeltmeleri [docs/VALIDATION.md](docs/VALIDATION.md) dosyasındadır.
 
 ---
 

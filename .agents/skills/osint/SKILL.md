@@ -12,7 +12,7 @@ description: >-
   publicly accessible evidence. Skip for private internal codebase analysis or
   tasks requiring unauthorized access.
 metadata:
-  version: "0.9.1"
+  version: "0.9.2"
 ---
 
 # OSINT Investigation Framework

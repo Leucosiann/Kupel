@@ -8,10 +8,10 @@
 
 **Give your agent live-verified open-source APIs, optional local OSINT CLIs, and an evidence-first investigation spine—with zero mandatory setup.**
 
-[![Version](https://img.shields.io/badge/version-v0.9.1-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
+[![Version](https://img.shields.io/badge/version-v0.9.2-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_%7C_Codex_%7C_Cursor-111827?style=flat-square)](.agents/skills/osint/SKILL.md)
 [![Zero Mandatory Deps](https://img.shields.io/badge/dependencies-zero_required-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
-[![Live Evals](https://img.shields.io/badge/live_agent_evals-10%2F10_passed-0EA5E9?style=flat-square)](docs/VALIDATION.md)
+[![Live Evals](https://img.shields.io/badge/live_agent_evals-13%2F13_passed-0EA5E9?style=flat-square)](docs/VALIDATION.md)
 
 [Quick Start](#quick-start) · [How It Works](#how-it-works) · [Modules & Capabilities](#modules--capabilities) · [Optional Local Tools](#optional-local-tools-bring-your-own-tools) · [Live Validation](#live-validation-highlights) · [Roadmap](#roadmap) · [Documentation](#documentation)
 
@@ -81,7 +81,7 @@ python .agents/skills/osint/scripts/check_tools.py
 | :--- | :--- | :--- |
 | **[`infrastructure.md`](.agents/skills/osint/references/infrastructure.md)** | Structural / Technical | DoH DNS (`A`..`CAA`/`DS`/`_atproto`), thin→registrar RDAP, `crt.sh` & CertSpotter CT, **Shodan InternetDB**, **URLScan**, HackerTarget, RIPEstat, PeeringDB, npm/PyPI/Crates/Docker Hub, CDN/PaaS classification |
 | **[`selectors-and-people.md`](.agents/skills/osint/references/selectors-and-people.md)** | Ambiguous / Identity | Entropy & collision defense, GitHub API + `.patch` commit emails, **Keybase** & OpenPGP HKP, Bluesky/Mastodon/WebFinger, HN Algolia, Stack Exchange, Gravatar, ORCID/OpenAlex, **WhatsMyName** JSON, WordPress API, soft vs. hard authwalls |
-| **[`media-and-location.md`](.agents/skills/osint/references/media-and-location.md)** | Visual / Contextual | SHA-256 & EXIF/PDF/video metadata, visual decomposition, ≥3-landmark geolocation funnel, **Overpass QL** templates, Photon/Nominatim, Wikimedia GeoSearch, **Open-Meteo Historical Weather API**, solar geometry, occlusion guard |
+| **[`media-and-location.md`](.agents/skills/osint/references/media-and-location.md)** | Visual / Contextual | SHA-256 & EXIF/PDF/video metadata, visual decomposition, ≥3-landmark geolocation funnel, **Overpass QL**, Photon/OpenTopoMap, **Esri World Imagery Wayback**, **AWS 30 m DEM** (3D skylines), Wikimedia GeoSearch, **Open-Meteo Historical Weather**, solar geometry |
 | **[`organizations.md`](.agents/skills/osint/references/organizations.md)** | Corporate & Charity | **GLEIF LEI** + Level 2 parent trees, **SEC EDGAR** REST/EFTS, IRS EO BMF & TEOS XML (`Range`), ProPublica, UK Companies House & Charity Commission, **EU VIES VAT**, **LittleSis**, **USASpending (`POST`)**, listed-issuer PSC exemptions & TR-1/13D, scanned-PDF fallbacks |
 | **[`archives-historical.md`](.agents/skills/osint/references/archives-historical.md)** | Web Archives & History | Wayback CDX (`collapse=digest`, `warc/revisit` filter), gzip-safe raw `id_` replay + `X-Archive-Orig-*` headers, Availability API, **Common Crawl** Index & WARC byte-range, URLScan DOM history, domain continuity checks |
 | **[`breaches-and-exposure.md`](.agents/skills/osint/references/breaches-and-exposure.md)** | Breach & Exposure | **HIBP** breach catalog, **XposedOrNot**, **Shodan InternetDB**, **URLScan**, **CISA KEV**, **MITRE CVE**, **OSV.dev**, **Ransomware.live** (`A5` claim verification), backport/unloaded-module CVE & API-scrape traps |
@@ -111,7 +111,7 @@ Kupel never installs software behind your back and never breaks when tools are a
 
 ## Live Validation Highlights
 
-Rather than relying on paper dry-runs, Kupel has been empirically tested on **10 fresh, independent live agent runs** (plus **70+ live endpoint smoke checks**), feeding every observed friction point back into the skill:
+Rather than relying on paper dry-runs, Kupel has been empirically tested on **13 fresh, independent live agent runs** (10 structured domain evals + 3 blind Hard external benchmarks, plus **75+ live endpoint smoke checks**), feeding every observed friction point back into the skill:
 
 | # | Focus Tested | Public Target | Key Verified Outcome |
 | :-: | :--- | :--- | :--- |
@@ -125,8 +125,9 @@ Rather than relying on paper dry-runs, Kupel has been empirically tested on **10
 | 8 | Crypto & Multilingual (`financial-crypto.md` + `multilingual-search.md`) | `torproject.org` BTC/ETH, `webpack`, `wikimedia.de` | Verified Tor BTC/ETH + uncovered `0.675 ETH` on Optimism, disproved `50/50` Unicode-homoglyph ERC-20 address-poisoning spoofs & ENS squatter `torproject.eth`, reconciled `webpack`/OSC/OpenJS, and mapped German `e. V.` governance (`VR 23855 B`, `§ 26 BGB`) exposing 6 translation/GLEIF drift traps |
 | 9 | Academic, Patents & Law (`academic-legal-patents.md`) | CRISPR `10.1126/science.1225829`, `US8697359B1` vs `US20140068797A1`, ECHR *Big Brother Watch*, GDPR, UK DPA 2018 | Rejected homonymous Charpentier ORCID (`0000-0001-8534-8388` w/ mis-synced bio paper), caught Google Patents `A4` assignee corruption (`"UC San Diego"`) via `A1` USPTO PDFs, verified ECHR `001-210077` + Cellar GDPR + UK DPA 2018 + `A1` CAFC precedential PDFs (`17-1907`, `22-1653`) |
 | 10 | Aviation & Maritime (`transport-telemetry.md`) | `N628TS` / `a835af`, live 25 nm `LTFM`, `IMO 9811000` (*Ever Given*), Fintraffic `Digitraffic` AIS | Cross-checked `17` overlapping live `LTFM` flights across 3 ADS-B feeds, caught `hexdb` stale name/route & OurAirports `1.66 km` ARP offset, proved *Ever Given* Panama→Liberia reflag (`353136000`→`636026627`) via Wayback `id_`, and audited Fintraffic `FINLANDIA` 20-bit AIS ETA & bidirectional `"EEVAN<>FIHEL"` shuttle trap |
+| 11–13 | Blind Hard Benchmarks (`media` + `multilingual` + local CLIs) | Blind Gralhix **#019** (transcript), **#029** (UK train reflection), **#030** (2007 DRC video) | **3/3 exact ground truth blind:** pinpointed `Moskee Okba Ibn Nafi` (`Gent`, ~13 m) from text only; solved *The Fair Botanists* + **9-car LNER Azuma Coach H, Seat 83** via custom 3D double-reflection ray-tracing; located Bulengo's 2007 tent (`-1.62372, 29.12710`) via `ffmpeg` audio, **Esri Wayback 2008 WV01**, and **3D DEM** skyline matching |
 
-Full details and exact `v0.1.0 → v0.9.1` fixes are documented in [docs/VALIDATION.md](docs/VALIDATION.md).
+Full details and exact `v0.1.0 → v0.9.2` fixes are documented in [docs/VALIDATION.md](docs/VALIDATION.md).
 
 ---
 

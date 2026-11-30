@@ -54,10 +54,11 @@ Before downloading raw HTML snapshots, map the capture distribution cheaply:
   `https://web.archive.org/web/<YYYYMMDDhhmmss>id_/<original_url>` instead of
   the default toolbar URL. The `id_` flag returns unmodified archived bytes
   without Wayback's banner injection or rewritten outbound HTML links.
-  - **Decompress raw gzip payloads:** Wayback `id_` frequently serves raw
-    `gzip`-compressed bytes (`Content-Encoding: gzip`, magic `\x1f\x8b`); use
-    `curl --compressed` or inspect/decompress before parsing so raw HTML is not
-    misread as empty/garbled.
+  - **Decompress raw gzip payloads (HTML *and* PDFs):** Wayback `id_` frequently
+    serves raw `gzip`-compressed bytes (`Content-Encoding: gzip`, magic
+    `\x1f\x8b`) for both HTML pages and archived binary files like PDFs; use
+    `curl --compressed` or `gzip.decompress()` before passing bytes to HTML
+    parsers or `pypdf`.
   - **Capture `X-Archive-Orig-*` headers:** Log `X-Archive-Orig-Server`,
     `X-Archive-Orig-X-Powered-By`, `X-Archive-Orig-Via`, `X-Archive-Orig-CF-Ray`,
     `X-Archive-Orig-X-GitHub-Request-Id`, `X-Archive-Orig-Content-Security-Policy`,
