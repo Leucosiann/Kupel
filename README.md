@@ -8,8 +8,9 @@
 
 [![Website](https://img.shields.io/badge/website-kupel.wtf-18181B?style=flat-square)](https://kupel.wtf)
 [![Version](https://img.shields.io/badge/version-v0.9.2-2563EB?style=flat-square)](.agents/skills/osint/SKILL.md)
-[![Agent Skills](https://img.shields.io/badge/Agent_Skills-Antigravity_%7C_Claude_Code_%7C_Codex_%7C_Cursor-1E293B?style=flat-square)](.agents/skills/osint/SKILL.md)
-[![Zero Mandatory Deps](https://img.shields.io/badge/dependencies-zero_required-16A34A?style=flat-square)](docs/LOCAL-TOOLS.md)
+[![npm](https://img.shields.io/npm/v/kupel?style=flat-square&label=npm&color=CB3837)](https://www.npmjs.com/package/kupel)
+[![PyPI](https://img.shields.io/pypi/v/kupel?style=flat-square&label=PyPI&color=3775A9)](https://pypi.org/project/kupel/)
+[![crates.io](https://img.shields.io/crates/v/kupel?style=flat-square&label=crates.io&color=DEA584)](https://crates.io/crates/kupel)
 [![Live Evals](https://img.shields.io/badge/live_evals-14%2F14_passed-0EA5E9?style=flat-square)](docs/VALIDATION.md)
 
 <br>
@@ -67,13 +68,17 @@ git clone https://github.com/Leucosiann/Kupel.git
 cd Kupel
 ```
 
-**Via npm / PyPI CLI (`kupel`):**
+**Via npm / PyPI / crates.io CLI (`kupel`):**
 ```bash
 # Node.js (zero runtime deps)
 npx kupel init          # or: npx kupel init -g
 
 # Python (zero runtime deps)
 pip install kupel
+kupel init              # or: kupel init -g
+
+# Rust / Cargo (zero runtime deps)
+cargo install kupel
 kupel init              # or: kupel init -g
 ```
 
