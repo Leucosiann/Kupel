@@ -11,7 +11,7 @@ scratch/
 *.tmp
 *.log
 
-# Python & npm packaging artifacts
+# Python, npm & Rust packaging artifacts
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -20,3 +20,5 @@ build/
 .pytest_cache/
 node_modules/
 *.tgz
+/target/
+Cargo.lock
