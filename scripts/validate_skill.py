@@ -17,7 +17,8 @@ def github_slug(heading: str) -> str:
 def main() -> int:
     ws = pathlib.Path(__file__).resolve().parent.parent
     skill_root = ws / ".agents" / "skills" / "osint"
-    md_files = sorted(p for p in ws.rglob("*.md") if ".git" not in p.parts)
+    ignored = {".git", "target", "dist", "build", "node_modules"}
+    md_files = sorted(p for p in ws.rglob("*.md") if not (ignored & set(p.parts)))
 
     headings: dict[pathlib.Path, set[str]] = {}
     line_counts: dict[pathlib.Path, int] = {}
