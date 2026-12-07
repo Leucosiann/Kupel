@@ -46,14 +46,38 @@
 
 ## Hızlı Başlangıç
 
-### 1. Ajan Çalışma Alanına Klonlayın
+### 1. Skill'i Tek Komutla Kurun
 
-Depoyu doğrudan klonlayın veya `.agents/skills/osint/` klasörünü ajanınızın okuduğu mevcut projenize kopyalayın:
+[`skills.sh`](https://skills.sh) üzerinden doğrudan mevcut çalışma alanınıza (veya `-g` ile tüm projelere global olarak) kurun:
 
+```bash
+# Proje içi kurulum (.agents/skills/osint/)
+npx skills add Leucosiann/Kupel
+
+# Global kurulum (tüm projelerde geçerli)
+npx skills add Leucosiann/Kupel -g
+```
+
+<details>
+<summary>Alternatif kurulum yolları (CLI / git clone)</summary>
+
+**Manuel klonlama:**
 ```bash
 git clone https://github.com/Leucosiann/Kupel.git
 cd Kupel
 ```
+
+**npm / PyPI CLI (`kupel`) üzerinden:**
+```bash
+# Node.js (sıfır bağımlılık)
+npx kupel init          # veya: npx kupel init -g
+
+# Python (sıfır bağımlılık)
+pip install kupel
+kupel init              # veya: kupel init -g
+```
+
+</details>
 
 ### 2. Opsiyonel Yerel Araçları Kontrol Edin (Salt Okunur)
 
@@ -61,6 +85,8 @@ Makinenizde halihazırda kurulu yerel OSINT CLI'larını ve Python kütüphanele
 
 ```bash
 python .agents/skills/osint/scripts/check_tools.py
+# veya pip/npx kuruluysa:
+kupel check
 ```
 
 ### 3. Örnek İstemler

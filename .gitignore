@@ -10,3 +10,13 @@ desktop.ini
 scratch/
 *.tmp
 *.log
+
+# Python & npm packaging artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+node_modules/
+*.tgz

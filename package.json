@@ -1,0 +1,43 @@
+{
+  "name": "kupel",
+  "version": "0.9.2",
+  "description": "Focus-agnostic OSINT investigation skill and CLI for AI agents — live-verified open APIs, optional local CLIs, and an evidence-first epistemic spine.",
+  "type": "module",
+  "bin": {
+    "kupel": "bin/kupel.mjs"
+  },
+  "files": [
+    ".agents/skills/osint/",
+    "bin/kupel.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": "Leucosiann",
+  "homepage": "https://kupel.wtf",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Leucosiann/Kupel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Leucosiann/Kupel/issues"
+  },
+  "keywords": [
+    "osint",
+    "open-source-intelligence",
+    "ai-agents",
+    "agent-skills",
+    "claude-code",
+    "cursor",
+    "codex",
+    "antigravity",
+    "geolocation",
+    "threat-intelligence",
+    "investigation",
+    "verification",
+    "skills"
+  ]
+}

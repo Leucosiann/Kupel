@@ -46,14 +46,38 @@ Most OSINT prompt collections turn into stale link dumps or bury agents under ri
 
 ## Quick Start
 
-### 1. Clone into an Agent Workspace
+### 1. Install the Skill (One Command)
 
-Clone the repository directly, or copy `.agents/skills/osint/` into an existing project that your AI agent reads:
+Install directly into your current workspace (or globally with `-g`) using [`skills.sh`](https://skills.sh):
 
+```bash
+# Project-local install (.agents/skills/osint/)
+npx skills add Leucosiann/Kupel
+
+# Global install across all projects
+npx skills add Leucosiann/Kupel -g
+```
+
+<details>
+<summary>Alternative install methods (CLI / git clone)</summary>
+
+**Manual clone:**
 ```bash
 git clone https://github.com/Leucosiann/Kupel.git
 cd Kupel
 ```
+
+**Via npm / PyPI CLI (`kupel`):**
+```bash
+# Node.js (zero runtime deps)
+npx kupel init          # or: npx kupel init -g
+
+# Python (zero runtime deps)
+pip install kupel
+kupel init              # or: kupel init -g
+```
+
+</details>
 
 ### 2. Probe Optional Local Tools (Read-Only)
 
@@ -61,6 +85,8 @@ Check which optional OSINT CLIs and Python libraries are already available on yo
 
 ```bash
 python .agents/skills/osint/scripts/check_tools.py
+# or, if installed via pip/npx:
+kupel check
 ```
 
 ### 3. Example Prompts
